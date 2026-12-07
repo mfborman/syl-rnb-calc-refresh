@@ -29,11 +29,11 @@
 			var rate = parseFloat($("#resultMoveRate" + s + i).text());
 			row.attr("data-sev", sev).attr("data-type", $(me + " .move" + i + " select.move-type").val() || "");
 			row[0].style.setProperty("--ai", (rate > 0 ? rate : 0) + "%");
-			// Foe's HP bar: the hit takes from the right end of current HP, min roll first, then up to the max roll.
+			// Foe's HP bar after the hit: damage comes off the right end of current HP, min roll first, then up to the max roll.
 			var bar = row.children(".rf-hp");
 			if (!bar.length) bar = $('<span class="rf-hp" aria-hidden="true"></span>').appendTo(row);
 			var leftLo = clamp(foeHp - (d ? d[0] : 0)), leftHi = clamp(foeHp - (d ? d[1] : 0));
-			bar.attr("data-now", band(foeHp)).attr("data-after", band(leftHi));
+			bar.attr("data-after", band(leftHi));
 			bar[0].style.setProperty("--cur", foeHp + "%");
 			bar[0].style.setProperty("--left-lo", leftLo + "%");
 			bar[0].style.setProperty("--left-hi", leftHi + "%");

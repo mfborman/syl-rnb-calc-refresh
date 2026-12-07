@@ -223,8 +223,8 @@ function performCalculations() {
 	bestResult.change();
 	$("#resultHeaderL").text(p1.name + "'s moves vs. " + p2.name);
 	$("#resultHeaderR").text(p2.name + "'s moves vs. " + p1.name);
-	$("#resultHealthL").text(p2.name + "'s Health");
-	$("#resultHealthR").text(p1.name + "'s Health");
+	$("#resultHealthL").text("Foe " + p2.name + "'s Health");
+	$("#resultHealthR").text("Foe " + p1.name + "'s Health");
 }
 
 // calc colors
