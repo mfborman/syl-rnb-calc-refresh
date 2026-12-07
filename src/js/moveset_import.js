@@ -237,6 +237,8 @@ function getStats(currentPoke, rows, offset) {
 	var currentNature;
 	currentPoke.level = 100;
 	for (var x = offset; x < offset + 9; x++) {
+		// A set's stat lines end at its first move or the blank line before the next set; reading on picked up the next set's Ability/Level.
+		if (!rows[x] || !rows[x].trim() || rows[x].trim()[0] === "-") break;
 		var currentRow = rows[x] ? rows[x].split(/[/:]/) : '';
 		var evs = {};
 		var ivs = {};
