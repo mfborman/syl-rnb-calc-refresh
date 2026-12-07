@@ -2,6 +2,8 @@
 
 This project is a fork of https://github.com/SylmarDev/syl-rnb-calc/tree/main created to add additional quality of life changes to the calculator as well as a visual overhaul.
 
+View CHANGELOG.md for a complete chronological list of updates made in this project
+
 **All information below this point is readme info from the forked project. This project maintains the same MIT License as listed below**
 
 # Syl R&B Calc
