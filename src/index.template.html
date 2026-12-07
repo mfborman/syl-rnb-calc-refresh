@@ -7,6 +7,7 @@
     <link type="text/css" rel="stylesheet" href="./js/vendor/select2/select2.css" />
     <link type="text/css" rel="stylesheet" href="./css/main.css?" />
     <link type="text/css" rel="stylesheet" href="./css/vendor/bootstrap.css" />
+    <link type="text/css" rel="stylesheet" href="./css/results-first.css?" />
     <link type="text/css" rel="stylesheet" href="./css/dark-theme.css" id="dark-theme-styles">
     <script defer src="https://analytics.sylmar.dev/script.js" data-website-id="439a9f71-dbd6-4abf-8b55-a3593e3c88a8"></script>
     <script>
@@ -35,7 +36,7 @@
     </script>
 </head>
 
-<body class="dark-theme">
+<body class="dark-theme rf">
     <nav><div class="header"><div class="header-color"><div class="header-inner">
     </div></div></div></nav>
 
@@ -57,7 +58,7 @@
         <h2>Export All</h2>
         <button id="massExport-copy" class="btn-copy" title="Copy to clipboard">    
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/>
+            <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1z"/>
             <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0z"/>
           </svg>
           Copy
@@ -131,7 +132,7 @@
 
 <div class="wrapper">
     <div aria-label="Settings" role="region">
-        <span class="title-text">Pok&eacute;mon Damage Calculator</span>
+        <span class="title-text">Run &amp; Bun Damage Calculator</span>
         <span class="genSelection" aria-labelledby="selectGenInstruction" role="radiogroup" title="Select the generation.">
             <span class="visually-hidden" id="selectGenInstruction">Select the generation.</span>
             <input class="gen visually-hidden" type="radio" name="gen" value="8" id="gen8" checked="checked" />
@@ -148,13 +149,26 @@
             <input class="mode visually-hidden" type="radio" name="mode" id="all-vs-one" />
             <input class="mode visually-hidden" type="radio" name="mode" id="randoms" />
         </span>
+        <span class="rf-head-links">
+            <a href="#settings" class="rf-head-link">Settings</a>
+            <button id="show-changelog" type="button">Changelog</button>
+            <button id="show-credits" type="button">Credits</button>
+            <button type="button" id="dark-theme-toggle"></button>
+        </span>
     </div>
     <hr />
     <div aria-label="Move selection" class="move-result-group" role="region" title="Select a move to show detailed results.">
         <div  aria-labelledby="resultHeaderL" class="move-result-subgroupL" id="move-result-subgroupL" role="radiogroup">
-            <div class="result-move-header"><span id="resultHeaderL">Pok&eacute;mon 1's Moves (select one to show detailed results)</span>
+            <div class="result-move-header">
+                <img class="rf-plate-sprite" alt="">
+                <span id="resultHeaderL">Pok&eacute;mon 1's moves</span>
+                <span class="rf-plate">
+                    <span class="rf-plate-hp" title="Current HP"><span class="rf-hpbar"><span></span></span><span class="rf-plate-hptext"></span></span>
+                    <span class="rf-plate-spe" title="Final Speed stat"></span>
+                    <span class="rf-plate-first"></span>
+                </span>
             </div>
-            <div>
+            <div class="rf-row">
                 <input class="result-move visually-hidden" type="radio" name="resultMove" id="resultMoveL1" checked="checked" aria-describedby="resultDamageL1" />
                 <label class="btn btn-xxxwide btn-top" for="resultMoveL1">Loading...</label>
                 <span id="resultDamageL1">??? - ???%</span>
@@ -162,7 +176,7 @@
                 <label class="btn small-crit-btn" for="critTopL1" title="Force this attack to be a critical hit?">Crit</label>
                 <button class="btn-range-add" id="rangeL1" data-side="L" data-idx="1" title="Add to Range Compare"></button>
             </div>
-            <div>
+            <div class="rf-row">
                 <input class="result-move visually-hidden" type="radio" name="resultMove" id="resultMoveL2" aria-describedby="resultDamageL2" />
                 <label class="btn btn-xxxwide btn-mid" for="resultMoveL2">Loading...</label>
                 <span id="resultDamageL2">??? - ???%</span>
@@ -170,7 +184,7 @@
                 <label class="btn small-crit-btn" for="critTopL2" title="Force this attack to be a critical hit?">Crit</label>
                 <button class="btn-range-add" id="rangeL2" data-side="L" data-idx="2" title="Add to Range Compare"></button>
             </div>
-            <div>
+            <div class="rf-row">
                 <input class="result-move visually-hidden" type="radio" name="resultMove" id="resultMoveL3" aria-describedby="resultDamageL3" />
                 <label class="btn btn-xxxwide btn-mid" for="resultMoveL3">Loading...</label>
                 <span id="resultDamageL3">??? - ???%</span>
@@ -178,7 +192,7 @@
                 <label class="btn small-crit-btn" for="critTopL3" title="Force this attack to be a critical hit?">Crit</label>
                 <button class="btn-range-add" id="rangeL3" data-side="L" data-idx="3" title="Add to Range Compare"></button>
             </div>
-            <div>
+            <div class="rf-row">
                 <input class="result-move visually-hidden" type="radio" name="resultMove" id="resultMoveL4" aria-describedby="resultDamageL4" />
                 <label class="btn btn-xxxwide btn-bottom" for="resultMoveL4">Loading...</label>
                 <span id="resultDamageL4">??? - ???%</span>
@@ -188,9 +202,16 @@
             </div>
         </div>
         <div aria-labelledby="resultHeaderR" class="move-result-subgroupR" id="move-result-subgroupR" role="radiogroup">
-            <div class="result-move-header"><span id="resultHeaderR">Pok&eacute;mon 2's Moves (select one to show detailed results)</span>
+            <div class="result-move-header">
+                <img class="rf-plate-sprite" alt="">
+                <span id="resultHeaderR">Pok&eacute;mon 2's moves</span>
+                <span class="rf-plate">
+                    <span class="rf-plate-hp" title="Current HP"><span class="rf-hpbar"><span></span></span><span class="rf-plate-hptext"></span></span>
+                    <span class="rf-plate-spe" title="Final Speed stat"></span>
+                    <span class="rf-plate-first"></span>
+                </span>
             </div>
-            <div>
+            <div class="rf-row">
                 <button class="btn-range-add" id="rangeR1" data-side="R" data-idx="1" title="Add to Range Compare"></button>
                 <input aria-describedby="criticalHitInstruction" class="result-move visually-hidden top-crit" type="checkbox" id="critTopR1" />
                 <label class="btn small-crit-btn" for="critTopR1" title="Force this attack to be a critical hit?">Crit</label>
@@ -199,7 +220,7 @@
                 <span id="resultDamageR1" class="resultDamageR">??? - ???%</span>
                 <span id="resultMoveRateR1" class="resultMoveRateR">??%</span>
             </div>
-            <div>
+            <div class="rf-row">
                 <button class="btn-range-add" id="rangeR2" data-side="R" data-idx="2" title="Add to Range Compare"></button>
                 <input aria-describedby="criticalHitInstruction" class="result-move visually-hidden top-crit" type="checkbox" id="critTopR2" />
                 <label class="btn small-crit-btn" for="critTopR2" title="Force this attack to be a critical hit?">Crit</label>
@@ -208,7 +229,7 @@
                 <span id="resultDamageR2" class="resultDamageR">??? - ???%</span>
                 <span id="resultMoveRateR2" class="resultMoveRateR">??%</span>
             </div>
-            <div>
+            <div class="rf-row">
                 <button class="btn-range-add" id="rangeR3" data-side="R" data-idx="3" title="Add to Range Compare"></button>
                 <input aria-describedby="criticalHitInstruction" class="result-move visually-hidden top-crit" type="checkbox" id="critTopR3" />
                 <label class="btn small-crit-btn" for="critTopR3" title="Force this attack to be a critical hit?">Crit</label>
@@ -217,7 +238,7 @@
                 <span id="resultDamageR3" class="resultDamageR">??? - ???%</span>
                 <span id="resultMoveRateR3" class="resultMoveRateR">??%</span>
             </div>
-            <div>
+            <div class="rf-row">
                 <button class="btn-range-add" id="rangeR4" data-side="R" data-idx="4" title="Add to Range Compare"></button>
                 <input aria-describedby="criticalHitInstruction" class="result-move visually-hidden top-crit" type="checkbox" id="critTopR4" />
                 <label class="btn small-crit-btn" for="critTopR4" title="Force this attack to be a critical hit?">Crit</label>
@@ -231,7 +252,7 @@
     </div>
     <div id="aiOptionsAndDisclaims">
         <div id="aiOptions" aria-labelledby="aiOptions" class="ai-options-subgroup" role="checkboxgroup">
-                <div class="result-move-header"><span id="aiOptionsHeader">Ai Options</span></div>
+                <div class="result-move-header"><span id="aiOptionsHeader">AI options</span></div>
                 <div class="row">
                     <div class="col" id="firstTurnOutOpt">
                         <label class="unselectable" for="firstTurnOutAiOpt">First Turn Out:</label>
@@ -318,8 +339,16 @@
             <span id="damageValues">(If you see this message for more than a few seconds, try enabling JavaScript.)</span>
             <span class="tooltipText" id="smallTooltipText">Copied</span>
         </div>
+        <div class="rf-key" aria-label="How to read the damage bars">
+            <span>Bars show each move's damage as a share of the target's max HP; the tick marks its current HP.</span>
+            <span class="rf-key-item" data-sev="ko">KO from current HP</span>
+            <span class="rf-key-item" data-sev="maybe">May KO</span>
+            <span class="rf-key-item" data-sev="half">Half or more</span>
+            <span class="rf-key-item" data-sev="chip">Less</span>
+        </div>
     </div>
     <div class="left-side-pannel side-pannel">
+        <span class="rf-tools-label">Show</span>
         <button data-set="i-f-type" class="l-side-button">
             <i class="s-arrow arrowdown"></i>
             <span>Type</span>
@@ -337,7 +366,7 @@
             <span>Moves</span>
         </button>
     </div>
-    <div class="panel">
+    <div class="panel rf-left">
         <div aria-label="trainer-poks" role="region">
             <fieldset class="poke-info" id="trainer-mons">
                 <legend class="team-legend">
@@ -366,7 +395,7 @@
         </div>
         <div aria-label="Pok&eacute;mon 1" role="region">
             <fieldset class="poke-info" id="p1">
-                <legend align="center">Pok&eacute;mon 1
+                <legend align="center">Pok&eacute;mon 1 <span class="rf-side-tag">Player</span>
                     <img id="p1mon" src="" alt="">
                 </legend>
                 <input type="text" class="set-selector calc-trigger player" />
@@ -967,14 +996,14 @@
             </fieldset>
         </div> 
     </div>
-    <div class="panel">
+    <div class="panel rf-mid">
         <div aria-label="Field information" role="region">
             <fieldset class="field-info" id="fieldInfo">
                 <legend align="center">Field
                     <img id="monSingle" src="https://raw.githubusercontent.com/May8th1995/sprites/master/Minun.png" alt="">
                     <img id="monDouble" src="https://raw.githubusercontent.com/May8th1995/sprites/master/Plusle.png" alt="" hidden>
                 </legend>
-                <div aria-labelledby="selectBattleFormatInstruction" class="gen-specific g3 g4 g5 g6 g7 g8 g9" role="radiogroup" style="width: 10.6em; margin: 0 auto 5px;" title="Select the battle format.">
+                <div aria-labelledby="selectBattleFormatInstruction" class="gen-specific g3 g4 g5 g6 g7 g8 g9" role="radiogroup" title="Select the battle format.">
                     <span class="visually-hidden" id="selectBattleFormatInstruction">Select the battle format.</span>
                     <input class="visually-hidden calc-trigger" type="radio" name="format" value="Singles" id="singles-format" />
                     <label class="btn btn-left" for="singles-format">Singles</label>
@@ -988,7 +1017,7 @@
                     <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Misty" id="misty" /><label class="btn btn-xxxwide btn-right" for="misty">Misty Terrain</label>
                     <input class="visually-hidden terrain-trigger calc-trigger" type="checkbox" name="terrain" value="Psychic" id="psychic" /><label class="btn btn-xxxwide btn-mid" for="psychic">Psychic Terrain</label>
                 </div>
-					 <div aria-labelledby="selectRuinInstruction" class="gen-specific g9 format-specific doubles" role="group" style="margin: 5px auto auto;" title="Select the ruin abilities from other Pok&eacute;mon on the field.">
+					 <div aria-labelledby="selectRuinInstruction" class="gen-specific g9 format-specific doubles" role="group" title="Select the ruin abilities from other Pok&eacute;mon on the field.">
                     <span class="visually-hidden" id="selectRuinInstruction">Select the active Ruin abilities from other Poke&eacute;mon on the field.</span>
                     <input class="visually-hidden calc-trigger" type="checkbox" name="ruin" value="Beads" id="beads" />
 						  <label class="btn btn-xxxwide btn-left" for="beads">Beads of Ruin</label>
@@ -1002,7 +1031,7 @@
                 <hr class="gen-specific g6 g7 g8 g9" />
                 <div aria-labelledby="selectWeatherInstruction" role="radiogroup">
                     <span class="visually-hidden" id="selectWeatherInstruction">Select the current weather condition.</span>
-                    <div class="gen-specific g3 g4 g5 g6 g7 g8 hide" style="width: 22.2em; margin: 5px auto;" title="Select the current weather condition.">
+                    <div class="gen-specific g3 g4 g5 g6 g7 g8 hide" title="Select the current weather condition.">
                         <input class="visually-hidden calc-trigger" type="radio" name="weather" value="" id="clear" checked="checked" />
                         <label class="btn btn-small btn-left" for="clear">None</label>
                         <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Sun" id="sun" />
@@ -1014,7 +1043,7 @@
                         <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Hail" id="hail" />
                         <label class="btn btn-small btn-right" for="hail">Hail</label>
                     </div>
-                    <div class="gen-specific g9" style="width: 22.2em; margin: 5px auto;" title="Select the current weather condition.">
+                    <div class="gen-specific g9" title="Select the current weather condition.">
                         <input class="visually-hidden calc-trigger" type="radio" name="weather" value="" id="clear" checked="checked" />
                         <label class="btn btn-small btn-left" for="clear">None</label>
                         <input class="visually-hidden calc-trigger" type="radio" name="weather" value="Sun" id="sun" />
@@ -1035,7 +1064,7 @@
                         <label class="btn btn-xxxwide btn-right" for="strong-winds">Strong Winds</label>
                     </div>
                   </div>
-                <div aria-labelledby="selectGscWeatherInstruction" class="gen-specific g2 hide" role="radiogroup" style="width: 17.8em; margin: 0 auto 5px;" title="Select the current weather condition.">
+                <div aria-labelledby="selectGscWeatherInstruction" class="gen-specific g2 hide" role="radiogroup" title="Select the current weather condition.">
                     <span class="visually-hidden" id="selectGscWeatherInstruction">Select the current weather condition.</span>
                     <input class="visually-hidden calc-trigger" type="radio" name="gscWeather" value="" id="gscClear" checked="checked" />
                     <label class="btn btn-small btn-left" for="gscClear">None</label>
@@ -1046,7 +1075,7 @@
                     <input class="visually-hidden calc-trigger" type="radio" name="gscWeather" value="Sand" id="gscSand" />
                     <label class="btn btn-small btn-right" for="gscSand">Sand</label>
                 </div>
-                <div class="gen-specific g5 g6 g7 g8 g9" style="width: 22.2em; margin: 5px auto; display: inline-block;">
+                <div class="gen-specific g5 g6 g7 g8 g9">
                     <span hidden id="magicRoomInstruction">Is Magic Room in effect?</span>
                     <span hidden id="wonderRoomInstruction">Is Wonder Room in effect?</span>
                     <span hidden id="trickRoomInstruction">Is Trick Room in effect?</span>
@@ -1057,7 +1086,7 @@
                     <input aria-describedby="wonderRoomInstruction" class="visually-hidden calc-trigger" type="checkbox" id="trickroom" />
                     <label class="btn btn-xxxwide btn-mid" for="trickroom">Trick Room</label>
                 </div>
-                <div class="gen-specific g4 g5 g6 g7 g8 g9" style="width: 5.3em; margin: 5px auto;" title="Is gravity in effect?">
+                <div class="gen-specific g4 g5 g6 g7 g8 g9" title="Is gravity in effect?">
                     <span hidden id="gravityInstruction">Is gravity in effect?</span>
                     <input aria-describedby="gravityInstruction" class="visually-hidden calc-trigger" type="checkbox" id="gravity" />
                     <label class="btn" for="gravity">Gravity</label>
@@ -1327,10 +1356,10 @@
             </fieldset>
         </div>
     </div>
-    <div class="panel">
+    <div class="panel rf-right">
         <div aria-label="trainer-poks" role="region">
             <fieldset class="poke-info" id="opp-trainer-mons">
-                <legend align="center"> OPPOSING TEAM</legend>
+                <legend align="center">Opposing team</legend>
                 <div class="trainer-poks">
                     <div class="trainer-pok-list-opposing">
                         <div class="trainer-pok-container"> 
@@ -1343,12 +1372,12 @@
                 <hr>
                 <button type="button" id="previous-trainer"> Previous Trainer</button>
                 <button type="button" id="next-trainer"> Next Trainer</button>
-                <button type="button" id="reset-trainer" style="float: right">🚚</button>
+                <button type="button" id="reset-trainer" style="float: right" title="Reset to the first trainer and clear imported sets" aria-label="Reset to the first trainer and clear imported sets">🚚</button>
             </fieldset>
         </div>
         <div aria-label="Pok&eacute;mon 2" role="region">
             <fieldset class="poke-info" id="p2">
-                <legend align="center">Pok&eacute;mon 2
+                <legend align="center">Pok&eacute;mon 2 <span class="rf-side-tag">AI</span>
                     <img id="p2mon" src="" alt="">
                 </legend>
                 <input type="text" class="set-selector calc-trigger opposing" />
@@ -1875,6 +1904,7 @@
         </div>
     </div>
     <div class="right-side-pannel side-pannel">
+        <span class="rf-tools-label">Show</span>
         <button data-set="i-f-o-type" class="r-side-button">
             <i class="s-arrow arrowdown"></i>
             <span>Type</span>
@@ -1979,14 +2009,15 @@
     <script type="text/javascript" src="./js/data/rnb_tables.js?"></script>
     <script type="text/javascript" src="./js/save_import.js?"></script>
     <script type="text/javascript" src="./js/range_compare.js?"></script>
+    <script type="text/javascript" src="./js/result_view.js?"></script>
 </div>
 
-<div class="credits">Run and Bun AI %, Range Compare, and Quality of Life work done by PrincessSylmar. <br>Modified by dekzeh, ForwardFeed, Originaly Created by Honko, maintained by Austin and Kris, Special thanks to Hzla
+<div class="credits" id="settings">
+    <h2 class="rf-foot-title">Settings</h2>
+    <p class="rf-attrib">Run and Bun AI %, Range Compare, and Quality of Life work done by PrincessSylmar. <br>Modified by dekzeh, ForwardFeed, Originaly Created by Honko, maintained by Austin and Kris, Special thanks to Hzla</p>
     <ul>
         <li><a href="https://github.com/SylmarDev/syl-rnb-calc/tree/main" class="links-lighten" target="_blank">Modification Repository</a></li>
         <li><a href="https://github.com/SylmarDev/syl-rnb-calc/issues/new" class="links-lighten" target="_blank">Report an issue</a></li>
-        <li><button id="show-changelog">Show Changelog</button></li>
-        <li><button id="show-credits">Show Credits</button></li>
         <li>
             <label class="unselectable" for="enableDebugLogging">Enable Debug Logging</label>
             <input class="" type="checkbox" name="enableDebugLogging" id="enableDebugLogging" aria-describedby="aiOption" />
@@ -2021,7 +2052,6 @@
         </li>
         <li><a href="https://twitch.tv/princesssylmar" class="links-lighten" target="_blank">My twitch :3</a></li>
     </ul>    
-        <button type="button" id="dark-theme-toggle"></button>
         <script type="text/javascript" src="./js/dark-theme-toggle.js?"></script>
     </div>
 </body>

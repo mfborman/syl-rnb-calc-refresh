@@ -221,8 +221,8 @@ function performCalculations() {
 
 	bestResult.prop("checked", true);
 	bestResult.change();
-	$("#resultHeaderL").text(p1.name + "'s Moves (select one to show detailed results)");
-	$("#resultHeaderR").text(p2.name + "'s Moves (select one to show detailed results)");
+	$("#resultHeaderL").text(p1.name + "'s moves vs. " + p2.name);
+	$("#resultHeaderR").text(p2.name + "'s moves vs. " + p1.name);
 }
 
 // calc colors
