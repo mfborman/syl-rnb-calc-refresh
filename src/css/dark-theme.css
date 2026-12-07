@@ -307,3 +307,24 @@ input.select2-input {
     font-size: 16px;
     line-height: 1.215;
 }
+/* Results-first tokens (index.html only; other pages never read --rf-*) */
+:root {
+    --rf-page: #0F141B;
+    --rf-surface: #19202A;
+    --rf-surface-2: #212A36;
+    --rf-line: #323D4C;
+    --rf-line-strong: #586679;
+    --rf-ink: #E5EAF1;
+    --rf-ink-2: #A5B0BF;
+    --rf-link: #8AB6FF;
+    --rf-focus: #8AB6FF;
+    --rf-warn: #FF8A80;
+    --rf-on: #E5EAF1;
+    --rf-on-ink: #10151C;
+    --rf-p1: #8AB6FF;
+    --rf-p2: #E3A6F5;
+    --rf-side-ink: #10151C;
+    --rf-board: #18243C;
+    --rf-board-2: #22355A;
+    --rf-board-line: #34476F;
+}

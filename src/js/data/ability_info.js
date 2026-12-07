@@ -37,7 +37,7 @@ var ABILITY_INFO = {
 	"Cotton Down": {"url": "https://www.smogon.com/dex/ss/abilities/cotton-down/", "desc": "If this Pokemon is hit, it lowers the Speed of all other Pokemon on the field 1 stage."},
 	"Curious Medicine": {"url": "https://www.smogon.com/dex/ss/abilities/curious-medicine/", "desc": "On switch-in, this Pokemon's allies have their stat stages reset to 0."},
 	"Cursed Body": {"url": "https://www.smogon.com/dex/ss/abilities/cursed-body/", "desc": "If this Pokemon is hit by an attack, there is a 30% chance that move gets disabled."},
-	"Cute Charm": {"url": "https://www.smogon.com/dex/ss/abilities/cute-charm/", "desc": "30% chance of infatuating Pokemon of the opposite gender if they make contact."},
+	"Cute Charm": {"url": "https://www.smogon.com/dex/ss/abilities/cute-charm/", "desc": "30% chance a Pokemon making contact with this Pokemon will become infatuated."},
 	"Damp": {"url": "https://www.smogon.com/dex/ss/abilities/damp/", "desc": "Prevents Explosion/Mind Blown/Misty Explosion/Self-Destruct/Aftermath while active."},
 	"Dancer": {"url": "https://www.smogon.com/dex/ss/abilities/dancer/", "desc": "After another Pokemon uses a dance move, this Pokemon uses the same move."},
 	"Dark Aura": {"url": "https://www.smogon.com/dex/ss/abilities/dark-aura/", "desc": "While this Pokemon is active, a Dark move used by any Pokemon has 1.33× power."},

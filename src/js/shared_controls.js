@@ -214,7 +214,8 @@ function drawHealthBar(poke, max, current) {
 	for (var i = 0; i < unwantedColors.length; i++) {
 		healthbar.removeClass("hp-" + unwantedColors[i]);
 	}
-	healthbar.css("background", "linear-gradient(to right, " + fillColor + " " + fillPercent + "%, white 0%");
+	// --hp-* let a page theme the bar (index.html matches it to the results board); other pages get the plain colours.
+	healthbar.css("background", "linear-gradient(to right, var(--hp-" + fillColor + ", " + fillColor + ") " + fillPercent + "%, var(--hp-track, transparent) 0%");
 }
 // TODO: these HP inputs should really be input type=number with min=0, step=1, constrained by max=maxHP or 100
 $(".current-hp").on("focus", function () { $(this).select(); }).keyup(function () {
