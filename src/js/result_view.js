@@ -10,6 +10,8 @@
 		return [m[1] * k, m[2] * k];
 	}
 	function clamp(n) { return Math.max(0, Math.min(100, n)); }
+	// Same thresholds as drawHealthBar on the Pokémon card (and the games): >50% green, >20% yellow, else red.
+	function band(pct) { return pct > 50 ? "high" : pct > 20 ? "mid" : "low"; }
 	// The calc reads .current-hp (the % box is rounded), so bars and plates use it too.
 	function hp(poke) {
 		var cur = parseInt($(poke + " .current-hp").val(), 10), max = parseInt($(poke + " .max-hp").first().text(), 10);
@@ -26,10 +28,15 @@
 			var sev = !d || d[1] <= 0 ? "none" : d[0] >= foeHp ? "ko" : d[1] >= foeHp ? "maybe" : d[1] * 2 >= foeHp ? "half" : "chip";
 			var rate = parseFloat($("#resultMoveRate" + s + i).text());
 			row.attr("data-sev", sev).attr("data-type", $(me + " .move" + i + " select.move-type").val() || "");
-			row[0].style.setProperty("--lo", clamp(d ? d[0] : 0) + "%");
-			row[0].style.setProperty("--hi", clamp(d ? d[1] : 0) + "%");
-			row[0].style.setProperty("--hp", (foeHp < 100 ? foeHp : 200) + "%"); // 200% keeps the tick off the bar at full HP
 			row[0].style.setProperty("--ai", (rate > 0 ? rate : 0) + "%");
+			// Foe's HP bar: the hit takes from the right end of current HP, min roll first, then up to the max roll.
+			var bar = row.children(".rf-hp");
+			if (!bar.length) bar = $('<span class="rf-hp" aria-hidden="true"></span>').appendTo(row);
+			var leftLo = clamp(foeHp - (d ? d[0] : 0)), leftHi = clamp(foeHp - (d ? d[1] : 0));
+			bar.attr("data-now", band(foeHp)).attr("data-after", band(leftHi));
+			bar[0].style.setProperty("--cur", foeHp + "%");
+			bar[0].style.setProperty("--left-lo", leftLo + "%");
+			bar[0].style.setProperty("--left-hi", leftHi + "%");
 			rows.push(row);
 			rates.push(rate > 0 ? rate : 0);
 		}
@@ -41,7 +48,7 @@
 		var poke = s === "L" ? "#p1" : "#p2";
 		var head = $("#move-result-subgroup" + s + " .result-move-header");
 		var h = hp(poke);
-		head.find(".rf-hpbar > span").css("width", h.pct + "%").attr("data-hp", h.pct > 50 ? "high" : h.pct > 20 ? "mid" : "low");
+		head.find(".rf-hpbar > span").css("width", h.pct + "%").attr("data-hp", band(h.pct));
 		head.find(".rf-plate-hptext").text(h.cur + " / " + h.max + " HP");
 		head.find(".rf-plate-spe").text("Spe " + $(poke + " .sp .totalMod").text());
 		head.find(".rf-plate-first").text(first);

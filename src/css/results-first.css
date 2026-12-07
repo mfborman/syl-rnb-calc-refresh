@@ -29,16 +29,19 @@
     --rf-board-p2: #E3A6F5;
     --rf-track: #2A3A5E;
     --rf-sev-ko: #FF5D5D;
-    --rf-sev-ko-soft: rgba(255, 93, 93, .42);
     --rf-sev-maybe: #FF9D42;
-    --rf-sev-maybe-soft: rgba(255, 157, 66, .42);
     --rf-sev-half: #F3C94E;
-    --rf-sev-half-soft: rgba(243, 201, 78, .40);
     --rf-sev-chip: #8C9DB8;
-    --rf-sev-chip-soft: rgba(140, 157, 184, .40);
     --rf-hp-high: #4CD47A;
     --rf-hp-mid: #F3C94E;
     --rf-hp-low: #FF5D5D;
+    /* one HP bar look for the card, the result plates and the result rows */
+    --hp-green: var(--rf-hp-high);
+    --hp-yellow: var(--rf-hp-mid);
+    --hp-red: var(--rf-hp-low);
+    --hp-track: var(--rf-track);
+    --rf-dmg-sure: #F1F4F9;
+    --rf-dmg-roll: #8E99B0; /* opaque, so the shade reads the same over any HP colour */
 
     --rf-font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --rf-data: Bahnschrift, "DIN Alternate", "Barlow", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
@@ -178,7 +181,7 @@ body.rf {
     font-variant-numeric: tabular-nums;
 }
 .rf .rf-plate-hp { display: inline-flex; align-items: center; gap: .45rem; }
-.rf .rf-hpbar { display: inline-block; width: 92px; height: 8px; border-radius: 4px; background: var(--rf-track); overflow: hidden; }
+.rf .rf-hpbar { display: inline-block; width: 92px; height: 10px; border-radius: 5px; background: var(--rf-track); overflow: hidden; }
 .rf .rf-hpbar > span { display: block; height: 100%; width: 100%; background: var(--rf-hp-high); }
 .rf .rf-hpbar > span[data-hp="mid"] { background: var(--rf-hp-mid); }
 .rf .rf-hpbar > span[data-hp="low"] { background: var(--rf-hp-low); }
@@ -188,13 +191,14 @@ body.rf {
 .rf #move-result-subgroupR .rf-plate-first { color: var(--rf-board-p2); }
 
 /* column captions: own row under the header, same height on both lists */
-.rf #move-result-subgroupL::before, .rf #move-result-subgroupR::before, .rf #move-result-subgroupR::after {
+.rf #move-result-subgroupL::before, .rf #move-result-subgroupR::before, .rf #move-result-subgroupR::after, .rf .rf-col-health {
     grid-row: 2;
     font: 500 11.5px/1.6 var(--rf-font);
     color: var(--rf-board-ink-2);
 }
 .rf #move-result-subgroupL::before, .rf #move-result-subgroupR::after { content: "Damage"; grid-column: dmg; }
 .rf #move-result-subgroupR::before { content: "AI chooses"; grid-column: ai; text-align: right; }
+.rf .rf-col-health { grid-column: bar; font-weight: 600; color: var(--rf-board-ink); }
 
 .rf .rf-row {
     grid-column: 1 / -1;
@@ -205,27 +209,36 @@ body.rf {
     margin: 1px -6px;
     padding: 3px 6px;
     border-radius: 8px;
-    --sev: var(--rf-sev-chip);
-    --sev-soft: var(--rf-sev-chip-soft);
 }
-.rf .rf-row[data-sev="ko"] { --sev: var(--rf-sev-ko); --sev-soft: var(--rf-sev-ko-soft); }
-.rf .rf-row[data-sev="maybe"] { --sev: var(--rf-sev-maybe); --sev-soft: var(--rf-sev-maybe-soft); }
-.rf .rf-row[data-sev="half"] { --sev: var(--rf-sev-half); --sev-soft: var(--rf-sev-half-soft); }
 .rf .rf-row:hover { background: rgba(255, 255, 255, .04); }
 .rf .rf-row:has(> .result-move:checked) { background: var(--rf-board-2); box-shadow: inset 0 0 0 1px var(--rf-board-line); }
 
-/* damage bar: solid to the min roll, translucent to the max roll, white tick at the target's current HP */
-.rf .rf-row::before {
-    content: "";
+/* foe's HP bar, drawn like the card's: current HP in its colour. The overlay fades in what the hit leaves:
+   remaining HP recoloured by the band it drops into, then damage up to the max roll (faded) and the min roll (solid),
+   taken from the right end of current HP. */
+.rf .rf-hp {
     grid-column: bar;
     grid-row: 1;
+    position: relative;
     height: 10px;
     border-radius: 5px;
-    background:
-        linear-gradient(90deg, transparent calc(var(--hp, 200%) - 1px), var(--rf-board-ink) 0 calc(var(--hp, 200%) + 1px), transparent 0),
-        linear-gradient(90deg, var(--sev) var(--lo, 0%), var(--sev-soft) 0 var(--hi, 0%), transparent 0),
-        var(--rf-track);
+    overflow: hidden;
+    background: linear-gradient(90deg, var(--now) var(--cur, 100%), transparent 0), var(--hp-track);
 }
+.rf .rf-hp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, var(--after) var(--left-hi, 100%), var(--rf-dmg-roll) 0 var(--left-lo, 100%), var(--rf-dmg-sure) 0 var(--cur, 100%), transparent 0);
+    animation: rf-dmg-flash 2s ease-in-out infinite;
+}
+.rf .rf-hp[data-now="high"] { --now: var(--hp-green); }
+.rf .rf-hp[data-now="mid"] { --now: var(--hp-yellow); }
+.rf .rf-hp[data-now="low"] { --now: var(--hp-red); }
+.rf .rf-hp[data-after="high"] { --after: var(--hp-green); }
+.rf .rf-hp[data-after="mid"] { --after: var(--hp-yellow); }
+.rf .rf-hp[data-after="low"] { --after: var(--hp-red); }
+@keyframes rf-dmg-flash { 0%, 100% { opacity: 0; } 40%, 75% { opacity: 1; } }
 .rf .rf-row::after {
     content: "";
     grid-column: sev;
@@ -349,7 +362,8 @@ body.rf {
 .rf .rf-key-item::before { content: ""; width: 22px; height: 8px; border-radius: 4px; background: var(--rf-sev-chip); }
 .rf .rf-key-item[data-sev="ko"]::before { background: var(--rf-sev-ko); }
 .rf .rf-key-item[data-sev="maybe"]::before { background: var(--rf-sev-maybe); }
-.rf .rf-key-item[data-sev="half"]::before { background: var(--rf-sev-half); }
+.rf .rf-key-item[data-dmg="sure"]::before { background: var(--rf-dmg-sure); }
+.rf .rf-key-item[data-dmg="roll"]::before { background: var(--rf-dmg-roll); }
 
 /* type stripe on result moves (standard game type colours) */
 .rf .rf-row[data-type="Normal"] { --type: #A8A77A; }
@@ -499,7 +513,7 @@ body.rf {
 .rf .i-f-hp, .rf .i-f-o-hp { color: var(--rf-ink-2); }
 .rf .poke-info .current-hp, .rf .poke-info .percent-hp { font-weight: 600; color: var(--rf-ink); }
 .rf .poke-info .max-hp { width: auto; font-weight: 600; color: var(--rf-ink); }
-.rf .hpbar { height: 8px; margin-top: 3px; border: 1px solid var(--rf-line-strong); border-radius: 4px; }
+.rf .hpbar { height: 10px; margin-top: 3px; border: 0; border-radius: 5px; }
 .rf .poke-info [class^="move"].i-f-move, .rf .poke-info [class^="move"].i-f-o-move {
     display: flex;
     flex-wrap: wrap;
@@ -662,9 +676,10 @@ body.rf {
     .rf .move-result-group { padding: .8rem .7rem; }
     .rf #move-result-subgroupL { grid-template-columns: [move] minmax(0, 1fr) [sev] auto [dmg] auto [crit] auto [add] auto; }
     .rf #move-result-subgroupR { grid-template-columns: [move] minmax(0, 1fr) [sev] auto [dmg] auto [ai] auto [crit] auto [add] auto; }
-    .rf .rf-row::before { grid-column: 1 / -1; grid-row: 2; margin-top: 3px; }
+    .rf .rf-hp { grid-column: 1 / -1; grid-row: 2; margin-top: 3px; }
     .rf .rf-plate { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
     .rf .syl { animation: none; }
+    .rf .rf-hp::after { animation: none; }
 }

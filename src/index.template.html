@@ -168,6 +168,7 @@
                     <span class="rf-plate-first"></span>
                 </span>
             </div>
+            <span class="rf-col-health" id="resultHealthL">Pok&eacute;mon 2's Health</span>
             <div class="rf-row">
                 <input class="result-move visually-hidden" type="radio" name="resultMove" id="resultMoveL1" checked="checked" aria-describedby="resultDamageL1" />
                 <label class="btn btn-xxxwide btn-top" for="resultMoveL1">Loading...</label>
@@ -211,6 +212,7 @@
                     <span class="rf-plate-first"></span>
                 </span>
             </div>
+            <span class="rf-col-health" id="resultHealthR">Pok&eacute;mon 1's Health</span>
             <div class="rf-row">
                 <button class="btn-range-add" id="rangeR1" data-side="R" data-idx="1" title="Add to Range Compare"></button>
                 <input aria-describedby="criticalHitInstruction" class="result-move visually-hidden top-crit" type="checkbox" id="critTopR1" />
@@ -340,11 +342,11 @@
             <span class="tooltipText" id="smallTooltipText">Copied</span>
         </div>
         <div class="rf-key" aria-label="How to read the damage bars">
-            <span>Bars show each move's damage as a share of the target's max HP; the tick marks its current HP.</span>
+            <span>Each bar is the target's HP. The flashing part is what the move takes off, and the rest shows the HP colour it leaves.</span>
+            <span class="rf-key-item" data-dmg="sure">Guaranteed damage</span>
+            <span class="rf-key-item" data-dmg="roll">Up to max roll</span>
             <span class="rf-key-item" data-sev="ko">KO from current HP</span>
             <span class="rf-key-item" data-sev="maybe">May KO</span>
-            <span class="rf-key-item" data-sev="half">Half or more</span>
-            <span class="rf-key-item" data-sev="chip">Less</span>
         </div>
     </div>
     <div class="left-side-pannel side-pannel">
