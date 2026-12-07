@@ -40,8 +40,8 @@
     --hp-yellow: var(--rf-hp-mid);
     --hp-red: var(--rf-hp-low);
     --hp-track: var(--rf-track);
-    --rf-dmg-sure: #3D8BFF;
-    --rf-dmg-roll: #2F5DA6;
+    --rf-dmg-sure: #A48DFF;
+    --rf-dmg-roll: #5D4FA0;
 
     --rf-font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --rf-data: Bahnschrift, "DIN Alternate", "Barlow", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
@@ -214,7 +214,7 @@ body.rf {
 .rf .rf-row:has(> .result-move:checked) { background: var(--rf-board-2); box-shadow: inset 0 0 0 1px var(--rf-board-line); }
 
 /* foe's HP bar after the hit, in the card's HP colours: what's left (recoloured to the band it drops into), then the
-   damage in blue ending at current HP (dim up to the max roll, bright for the min roll), with a faint arrow pointing
+   damage in violet ending at current HP (dim up to the max roll, bright for the min roll), with a faint arrow pointing
    the way the hit eats into the bar. */
 .rf .rf-hp {
     grid-column: bar;
