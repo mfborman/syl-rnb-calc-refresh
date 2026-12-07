@@ -2566,3 +2566,20 @@ $(document).on("change keyup mouseenter focusin", "select.ability, select.item",
 $(document).on("mouseenter focusin", ".ability-details, .item-details", function () {
 	updateInfoLink($(this).siblings("select.ability, select.item"));
 });
+// Move hover summary (data in js/data/move_info.js, index.html only); "" when there is none.
+function moveTip(name) {
+	var info = typeof MOVE_INFO !== "undefined" && MOVE_INFO[name];
+	return info ? name + ": " + info.desc : "";
+}
+// The move box is a select2 widget, so the tooltip goes on its container. Refreshed on hover, like the links above.
+$(document).on("mouseenter focusin", ".i-f-move, .i-f-o-move", function () {
+	var link = $(this).children(".move-details");
+	if (!link.length) return;
+	var name = $(this).children("select.move-selector").val();
+	var info = typeof MOVE_INFO !== "undefined" && MOVE_INFO[name];
+	var tip = moveTip(name);
+	$(this).children("div.move-selector").attr("title", tip);
+	link.attr("title", tip || "No move selected");
+	if (info) link.attr("href", info.url);
+	else link.removeAttr("href");
+});

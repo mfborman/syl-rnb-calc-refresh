@@ -99,7 +99,7 @@ function initAiOptionsPersistence() {
 
 function showAIPercentages() {
 	// show percentages
-	$(".resultMoveRateR").each(function () {
+	$(".resultMoveRateR, .rf-ignore").each(function () {
 		$(this).show();
 	});
 
@@ -110,7 +110,7 @@ function showAIPercentages() {
 
 function hideAiPercentages() {
 	// hide percentages
-	$(".resultMoveRateR").each(function () {
+	$(".resultMoveRateR, .rf-ignore").each(function () {
 		$(this).hide();
 	});
 
@@ -133,6 +133,14 @@ function performCalculations() {
 	if (critRateLabelsVisible() && typeof updateCritRateLabelsFromPokemon === "function") {
 		updateCritRateLabelsFromPokemon(p1, p2, p1field, p2field);
 	}
+	// "Ignore" ticked on an AI move: the AI % is worked out as if that slot were (No Move); shown damage is unchanged.
+	var aiResults = [damageResults[0], damageResults[1].map(function (result, i) {
+		var box = $("#ignoreMoveR" + (i + 1));
+		if (box.data("move") !== p2.moves[i].name) box.prop("checked", false); // a tick only sticks to the move it was ticked for
+		box.data("move", p2.moves[i].name);
+		if (!box.is(":checked")) return result;
+		return calc.calculate(gen, p2, p1, new calc.Move(gen, "(No Move)", {ability: p2.ability, item: p2.item}), p2field);
+	})];
 	
 	p1 = damageResults[0][0].attacker;
 	p2 = damageResults[1][0].attacker;
@@ -164,7 +172,7 @@ function performCalculations() {
 		p1.maxDamages.sort(function (firstMove, secondMove) {
 			return secondMove.maxDamage - firstMove.maxDamage;
 		});
-		$(resultLocations[0][i].move + " + label").text(p1.moves[i].name.replace("Hidden Power", "HP"));
+		$(resultLocations[0][i].move + " + label").text(p1.moves[i].name.replace("Hidden Power", "HP")).attr("title", moveTip(p1.moves[i].name));
 		$(resultLocations[0][i].damage).text(result.moveDesc(notation));
 
 		// P2
@@ -178,7 +186,7 @@ function performCalculations() {
 		p2.maxDamages.sort(function (firstMove, secondMove) {
 			return secondMove.maxDamage - firstMove.maxDamage;
 		});
-		$(resultLocations[1][i].move + " + label").text(p2.moves[i].name.replace("Hidden Power", "HP"));
+		$(resultLocations[1][i].move + " + label").text(p2.moves[i].name.replace("Hidden Power", "HP")).attr("title", moveTip(p2.moves[i].name));
 		//console.log(result); // debug
 		$(resultLocations[1][i].damage).text(result.moveDesc(notation));
 		//$(resultLocations[1][i].moveRate).text(result.moveRate(notation)); // TODO: one day....
@@ -201,7 +209,7 @@ function performCalculations() {
 	var runAIPercentageCode = !($("#disableAiMovePercentage").is(":checked"));
 
 	if (runAIPercentageCode) {
-		var moveRates = calc.generateMoveDist(damageResults, aiOptions);
+		var moveRates = calc.generateMoveDist(aiResults, aiOptions);
 
 		for (var i = 0; i < moveRates.length; i++) {
 			$("#resultMoveRateR" + (i + 1)).text((moveRates[i] * 100).toFixed(2) + "%");

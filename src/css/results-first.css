@@ -153,7 +153,7 @@ body.rf {
     align-content: start;
 }
 .rf #move-result-subgroupR {
-    grid-template-columns: [move] minmax(7rem, 11rem) [bar] minmax(4rem, 1fr) [sev] 3.6rem [dmg] fit-content(13rem) [ai] auto [crit] auto [add] auto;
+    grid-template-columns: [move] minmax(7rem, 11rem) [bar] minmax(4rem, 1fr) [sev] 3.6rem [dmg] fit-content(13rem) [ignore] auto [ai] auto [crit] auto [add] auto;
 }
 .rf .move-result-group .result-move-header {
     grid-column: 1 / -1;
@@ -197,13 +197,13 @@ body.rf {
     color: var(--rf-board-ink-2);
 }
 .rf #move-result-subgroupL::before, .rf #move-result-subgroupR::after { content: "Damage"; grid-column: dmg; }
-.rf #move-result-subgroupR::before { content: "AI chooses"; grid-column: ai; text-align: right; }
+.rf #move-result-subgroupR::before { content: "AI chooses"; grid-column: ignore / crit; text-align: right; }
 .rf .rf-col-health { grid-column: bar / dmg; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; color: var(--rf-board-ink); }
 
 .rf .rf-row {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: [move] 11rem [bar] 1fr [sev] 3.6rem [dmg] 9rem [ai] auto [crit] auto [add] auto;
+    grid-template-columns: [move] 11rem [bar] 1fr [sev] 3.6rem [dmg] 9rem [ignore] auto [ai] auto [crit] auto [add] auto;
     grid-template-columns: subgrid;
     align-items: center;
     margin: 1px -6px;
@@ -296,6 +296,8 @@ body.rf {
     box-shadow: inset 0 0 0 1px var(--rf-board-line);
 }
 .rf .rf-row.rf-top > .resultMoveRateR { background: var(--rf-board-p2); color: #1F0B27; box-shadow: none; font-weight: 700; }
+.rf .rf-row > .rf-ignore { grid-column: ignore; grid-row: 1; display: inline-flex; align-items: center; gap: 3px; font: 500 11.5px/1.2 var(--rf-font); color: var(--rf-board-ink-2); cursor: pointer; white-space: nowrap; }
+.rf .rf-row:has(.ignore-move:checked) > .resultMoveRateR { opacity: .45; }
 
 .rf .move-result-group .small-crit-btn {
     grid-column: crit;
