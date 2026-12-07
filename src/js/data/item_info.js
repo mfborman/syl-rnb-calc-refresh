@@ -207,7 +207,7 @@ var ITEM_INFO = {
 	"Light Ball": {"url": "https://www.smogon.com/dex/ss/items/light-ball/", "desc": "If held by a Pikachu, its Attack and Sp. Atk are doubled."},
 	"Light Clay": {"url": "https://www.smogon.com/dex/ss/items/light-clay/", "desc": "Holder's use of Aurora Veil, Light Screen, or Reflect lasts 8 turns instead of 5."},
 	"Lopunnite": {"url": "https://www.smogon.com/dex/ss/items/lopunnite/", "desc": "If held by a Lopunny, this item allows it to Mega Evolve in battle."},
-	"Love Ball": {"url": "https://www.smogon.com/dex/ss/items/love-ball/", "desc": "Poke Ball for catching Pokemon that are the opposite gender of your Pokemon."},
+	"Love Ball": {"url": "https://www.smogon.com/dex/ss/items/love-ball/", "desc": "Poke Ball for catching Pokemon of the same species as your Pokemon."},
 	"Love Sweet": {"url": "https://www.smogon.com/dex/ss/items/love-sweet/", "desc": "Evolves Milcery into Alcremie when held and spun around."},
 	"Lucarionite": {"url": "https://www.smogon.com/dex/ss/items/lucarionite/", "desc": "If held by a Lucario, this item allows it to Mega Evolve into Mega Lucario in battle."},
 	"Lucky Punch": {"url": "https://www.smogon.com/dex/ss/items/lucky-punch/", "desc": "If held by a Chansey, its critical hit ratio is raised by 2 stages."},
