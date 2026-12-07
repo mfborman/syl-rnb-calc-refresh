@@ -1,0 +1,34 @@
+# Changelog
+
+Changes to this fork of the Run & Bun damage calculator, newest first.
+Each PR adds its changes under **Unreleased**; when it merges they move under a heading with the date and PR number.
+
+The calculator's in-app Changelog (`src/js/data/changelog.js`) is the upstream version history and is kept separately.
+
+## Unreleased
+
+### Added
+- Move tooltips: hovering a move on a Pokémon card, or a move button on the results board, shows Smogon's Sword/Shield short description of that move. The descriptions cover all 846 moves in the calc (`src/js/data/move_info.js`).
+- A **Details** link next to each move on the Pokémon cards, opening the move's Smogon dex page.
+- An **Ignore** checkbox next to each of the AI's moves in the "AI chooses" column. When it is ticked, the AI move % is worked out as if that move were (No Move); the move's damage is still shown. The tick clears itself if the move in that slot changes.
+
+### Fixed
+- Importing a save file or a pasted team could give a Pokémon the ability of the Pokémon listed after it, and with only one move its level too, whenever it knew two or fewer moves. For example, a Budew followed by a Salandit was imported with Corrosion instead of Poison Point.
+
+## 2026-12-07: UI redesign ([#2](https://github.com/mfborman/syl-rnb-calc-refresh/pull/2))
+
+### Changed
+- Results-first layout. The move results are now the focus of the page: a dark matchup board lists each move with a damage bar, a type stripe, a KO / may KO tag against the target's current HP, and an AI-choice meter.
+- HP and Speed plates sit above each side's moves and show who moves first or whether there is a speed tie. The detailed result line is now a verdict strip below the board, coloured by how hard the selected move hits.
+- Each move's bar shows the foe's HP after that move. The remaining HP is drawn in the green / yellow / red band it drops into, and the damage is drawn in violet: solid for the minimum roll, dim up to the maximum roll. A "Foe X's Health" caption sits over the bars and a short key sits under the verdict.
+- The Player and AI cards sit side by side below the board, with the field between them. The header holds Settings, Changelog, Credits and the theme toggle.
+- Result headers read "X's moves vs. Y".
+- Field: both sides' Spikes, Toxic Spikes and screen controls use the same order and layout. The AI side's controls used to be mirrored.
+- The health-bar track is transparent instead of white.
+- Cute Charm's description no longer mentions a gender condition.
+
+### Fixed
+- The malformed clipboard icon.
+
+### Also shipped with this release ([#1](https://github.com/mfborman/syl-rnb-calc-refresh/pull/1), merged just before)
+- Hover summaries and a **Details** link to Smogon's dex for abilities and held items.
