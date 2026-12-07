@@ -1,7 +1,7 @@
 # Changelog
 
 Changes to this fork of the Run & Bun damage calculator, newest first.
-Each PR adds its changes under **Unreleased**; when it merges they move under a heading with the date and PR number.
+Each PR adds its changes under **Unreleased**, and the Changelog check on PRs fails without them (see `CLAUDE.md`). When a set of changes ships, **Unreleased** becomes a heading with the date and PR number.
 
 The calculator's in-app Changelog (`src/js/data/changelog.js`) is the upstream version history and is kept separately.
 
@@ -11,6 +11,7 @@ The calculator's in-app Changelog (`src/js/data/changelog.js`) is the upstream v
 - Move tooltips: hovering a move on a Pokémon card, or a move button on the results board, shows Smogon's Sword/Shield short description of that move. The descriptions cover all 846 moves in the calc (`src/js/data/move_info.js`).
 - A **Details** link next to each move on the Pokémon cards, opening the move's Smogon dex page.
 - An **Ignore** checkbox next to each of the AI's moves in the "AI chooses" column. When it is ticked, the AI move % is worked out as if that move were (No Move); the move's damage is still shown. The tick clears itself if the move in that slot changes.
+- This changelog, and a **Changelog** check on PRs that fails unless `CHANGELOG.md` is updated or the PR has the `skip-changelog` label.
 
 ### Fixed
 - Importing a save file or a pasted team could give a Pokémon the ability of the Pokémon listed after it, and with only one move its level too, whenever it knew two or fewer moves. For example, a Budew followed by a Salandit was imported with Corrosion instead of Poison Point.
