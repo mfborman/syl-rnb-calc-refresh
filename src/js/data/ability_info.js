@@ -182,7 +182,7 @@ var ABILITY_INFO = {
 	"Refrigerate": {"url": "https://www.smogon.com/dex/ss/abilities/refrigerate/", "desc": "This Pokemon's Normal-type moves become Ice type and have 1.2× power."},
 	"Regenerator": {"url": "https://www.smogon.com/dex/ss/abilities/regenerator/", "desc": "This Pokemon restores 1/3 of its maximum HP, rounded down, when it switches out."},
 	"Ripen": {"url": "https://www.smogon.com/dex/ss/abilities/ripen/", "desc": "When this Pokemon eats certain Berries, the effects are doubled."},
-	"Rivalry": {"url": "https://www.smogon.com/dex/ss/abilities/rivalry/", "desc": "This Pokemon's attacks do 1.25× damage."},
+	"Rivalry": {"url": "https://www.smogon.com/dex/ss/abilities/rivalry/", "desc": "This Pokemon's attacks do 1.25× on same gender targets; 0.75× on opposite gender."},
 	"Rock Head": {"url": "https://www.smogon.com/dex/ss/abilities/rock-head/", "desc": "This Pokemon does not take recoil damage besides Struggle/Life Orb/crash damage."},
 	"Rough Skin": {"url": "https://www.smogon.com/dex/ss/abilities/rough-skin/", "desc": "Pokemon making contact with this Pokemon lose 1/8 of their max HP."},
 	"Run Away": {"url": "https://www.smogon.com/dex/ss/abilities/run-away/", "desc": "No competitive use."},
