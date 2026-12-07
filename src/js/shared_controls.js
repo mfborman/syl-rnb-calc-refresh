@@ -2545,3 +2545,23 @@ $("#mainResult").click(function () {
 		}, 2000);
 	});
 });
+// Ability/item "Details" link + hover summary (data in js/data/ability_info.js and item_info.js).
+// Refreshed on hover/focus too, because sets are often loaded with .val() which fires no change event.
+function updateInfoLink(select) {
+	var isAbility = select.hasClass("ability");
+	var link = select.siblings(isAbility ? ".ability-details" : ".item-details");
+	if (!link.length) return; // only index.html has the links and loads the data files
+	var name = select.val();
+	var info = name && (isAbility ? ABILITY_INFO : ITEM_INFO)[name];
+	var tip = info ? name + ": " + info.desc : "";
+	select.attr("title", tip);
+	link.attr("title", tip || "No " + (isAbility ? "ability" : "item") + " selected");
+	if (info && info.url) link.attr("href", info.url);
+	else link.removeAttr("href");
+}
+$(document).on("change keyup mouseenter focusin", "select.ability, select.item", function () {
+	updateInfoLink($(this));
+});
+$(document).on("mouseenter focusin", ".ability-details, .item-details", function () {
+	updateInfoLink($(this).siblings("select.ability, select.item"));
+});

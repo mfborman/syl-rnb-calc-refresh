@@ -1426,3 +1426,8 @@ body.rc-selecting-target .trainer-pok-opposing {
     white-space: nowrap;
     text-align: left;
 }
+.info-link {
+	margin-left: 4px;
+	font-size: 0.85em;
+	cursor: pointer;
+}
