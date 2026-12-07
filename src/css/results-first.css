@@ -360,8 +360,6 @@ body.rf {
 .rf .rf-key > span:first-child { margin-right: .5rem; }
 .rf .rf-key-item { display: inline-flex; align-items: center; gap: .4rem; }
 .rf .rf-key-item::before { content: ""; width: 22px; height: 8px; border-radius: 4px; background: var(--rf-sev-chip); }
-.rf .rf-key-item[data-sev="ko"]::before { background: var(--rf-sev-ko); }
-.rf .rf-key-item[data-sev="maybe"]::before { background: var(--rf-sev-maybe); }
 .rf .rf-key-item[data-dmg="sure"]::before { background: var(--rf-dmg-sure); }
 .rf .rf-key-item[data-dmg="roll"]::before { background: var(--rf-dmg-roll); }
 
