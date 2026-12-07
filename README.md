@@ -1,3 +1,9 @@
+# What is this specific project?
+
+This project is a fork of https://github.com/SylmarDev/syl-rnb-calc/tree/main created to add additional quality of life changes to the calculator as well as a visual overhaul.
+
+-------- All information below this point is readme info from the forked project. This project maintains the same MIT License as listed below --------
+
 # Syl R&B Calc
 
 This is a fork of the damage calculator for Pokemon Run and Bun, created by dekzeh. It adds configurable AI move prediction percentages, a range visualizer tool, as well as many quality of life changes and bug fixes. The working version is hosted [here](https://rnbcalc.sylmar.dev).
