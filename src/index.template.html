@@ -342,7 +342,7 @@
             <span class="tooltipText" id="smallTooltipText">Copied</span>
         </div>
         <div class="rf-key" aria-label="How to read the damage bars">
-            <span>Each bar is the foe's HP after the move. Violet, with the arrow, is the damage taken off its current HP; the rest shows the HP colour it is left in.</span>
+            <span>Each bar represents the foe's HP after a move, with Violet illustrating the possible range of damage done.</span>
             <span class="rf-key-item" data-dmg="sure">Guaranteed damage</span>
             <span class="rf-key-item" data-dmg="roll">Up to max roll</span>
         </div>
@@ -1114,6 +1114,7 @@
                         <tr class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                             <div hidden id="selectSpikeInstruction">Are there Spikes on this side of the field?</div>
                             <td><div aria-labelledby="selectSpikeInstruction" class="left" role="radiogroup" title="Are there Spikes on this side of the field?">
+                                <span class="rf-cond" aria-hidden="true">Spikes</span>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesL" value="0" id="spikesL0" checked="checked" />
                                 <label class="btn btn-xsmall btn-left" for="spikesL0">0</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesL" value="1" id="spikesL1" />
@@ -1121,36 +1122,39 @@
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesL" value="2" id="spikesL2" />
                                 <label class="btn btn-xsmall btn-mid" for="spikesL2">2</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesL" value="3" id="spikesL3" />
-                                <label class="btn btn-wide btn-right" for="spikesL3">3 Spikes</label>
+                                <label class="btn btn-xsmall btn-right" for="spikesL3">3</label>
                             </div></td>
                             <td><div aria-labelledby="selectSpikeInstruction" class="right" role="radiogroup" title="Are there Spikes on this side of the field?">
-                                <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="3" id="spikesR3" />
-                                <label class="btn btn-wide btn-left" for="spikesR3">3 Spikes</label>
-                                <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="2" id="spikesR2" />
-                                <label class="btn btn-xsmall btn-mid" for="spikesR2">2</label>
+                                <span class="rf-cond" aria-hidden="true">Spikes</span>
+                                <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="0" id="spikesR0" checked="checked" />
+                                <label class="btn btn-xsmall btn-left" for="spikesR0">0</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="1" id="spikesR1" />
                                 <label class="btn btn-xsmall btn-mid" for="spikesR1">1</label>
-                                <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="0" id="spikesR0" checked="checked" />
-                                <label class="btn btn-xsmall btn-right" for="spikesR0">0</label>
+                                <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="2" id="spikesR2" />
+                                <label class="btn btn-xsmall btn-mid" for="spikesR2">2</label>
+                                <input class="visually-hidden calc-trigger" type="radio" name="spikesR" value="3" id="spikesR3" />
+                                <label class="btn btn-xsmall btn-right" for="spikesR3">3</label>
                             </div></td>
                         </tr>
                         <tr class="gen-specific g3 g4 g5 g6 g7 g8 g9">
                             <div hidden id="selectTSpikeInstruction">Are there Toxic Spikes on this side of the field?</div>
                             <td><div aria-labelledby="selectTSpikeInstruction" class="left" role="radiogroup" title="Are there Toxic Spikes on this side of the field?">
+                                <span class="rf-cond" aria-hidden="true">Toxic Spikes</span>
                                 <input class="visually-hidden calc-trigger" type="radio" name="tspikesL" value="0" id="tspikesL0" checked="checked" />
                                 <label class="btn btn-xsmall btn-left" for="tspikesL0">0</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="tspikesL" value="1" id="tspikesL1" />
                                 <label class="btn btn-xsmall btn-mid" for="tspikesL1">1</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="tspikesL" value="2" id="tspikesL2" />
-                                <label class="btn btn-wide btn-right btn-tspikes" for="tspikesL2">2 Toxic Spikes</label>
+                                <label class="btn btn-xsmall btn-right" for="tspikesL2">2</label>
                             </div></td>
                             <td><div aria-labelledby="selectTSpikeInstruction" class="right" role="radiogroup" title="Are there Toxic Spikes on this side of the field?">
-                                <input class="visually-hidden calc-trigger" type="radio" name="tspikesR" value="2" id="tspikesR2" />
-                                <label class="btn btn-wide btn-left btn-tspikes" for="tspikesR2">2 Toxic Spikes</label>
+                                <span class="rf-cond" aria-hidden="true">Toxic Spikes</span>
+                                <input class="visually-hidden calc-trigger" type="radio" name="tspikesR" value="0" id="tspikesR0" checked="checked" />
+                                <label class="btn btn-xsmall btn-left" for="tspikesR0">0</label>
                                 <input class="visually-hidden calc-trigger" type="radio" name="tspikesR" value="1" id="tspikesR1" />
                                 <label class="btn btn-xsmall btn-mid" for="tspikesR1">1</label>
-                                <input class="visually-hidden calc-trigger" type="radio" name="tspikesR" value="0" id="tspikesR0" checked="checked" />
-                                <label class="btn btn-xsmall btn-right" for="tspikesR0">0</label>
+                                <input class="visually-hidden calc-trigger" type="radio" name="tspikesR" value="2" id="tspikesR2" />
+                                <label class="btn btn-xsmall btn-right" for="tspikesR2">2</label>
                             </div></td>
                         </tr>
                         <tr class="gen-specific g2">
@@ -1172,10 +1176,10 @@
                                 <label class="btn btn-xwide btn-right" for="lightScreenL">Light Screen</label>
                             </div></td>
                             <td><div class="right" title="Is this Pok&eacute;mon protected by Reflect and/or Light Screen?">
-                                <input aria-describedby="selectScreenInstruction" class="visually-hidden calc-trigger" type="checkbox" id="lightScreenR" />
-                                <label class="btn btn-xwide btn-left" for="lightScreenR">Light Screen</label>
                                 <input aria-describedby="selectScreenInstruction" class="visually-hidden calc-trigger" type="checkbox" id="reflectR" />
-                                <label class="btn btn-right" for="reflectR">Reflect</label>
+                                <label class="btn btn-left" for="reflectR">Reflect</label>
+                                <input aria-describedby="selectScreenInstruction" class="visually-hidden calc-trigger" type="checkbox" id="lightScreenR" />
+                                <label class="btn btn-xwide btn-right" for="lightScreenR">Light Screen</label>
                             </div></td>
                         </tr>
                         <tr class="gen-specific g2 g3 g4 g5 g6 g7 g8 g9">

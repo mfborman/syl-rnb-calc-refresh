@@ -526,7 +526,7 @@ body.rf {
 .rf .field-info, .rf .poke-import { width: auto; text-align: center; }
 .rf .field-info > div { margin: 0 0 .35rem; }
 .rf .field-info .btn { font-size: 12px; }
-.rf table.field { width: 100%; margin-top: .2rem; border-collapse: collapse; }
+.rf table.field { width: 100%; margin-top: .2rem; border-collapse: collapse; table-layout: fixed; }
 .rf table.field td { padding: 1px 0; vertical-align: top; }
 .rf table.field thead .visually-hidden {
     position: static;
@@ -538,7 +538,12 @@ body.rf {
     font: 600 12px/1.3 var(--rf-font);
 }
 .rf table.field thead th:first-child { text-align: left; color: var(--rf-p1); }
-.rf table.field thead th:last-child { text-align: right; color: var(--rf-p2); }
+.rf table.field thead th:last-child { text-align: left; color: var(--rf-p2); }
+/* side conditions: both sides laid out the same way (equal columns, left-aligned, same order) */
+.rf table.field td:last-child, .rf table.field th:last-child { padding-left: .7rem; border-left: 1px solid var(--rf-line); }
+.rf table.field td:first-child, .rf table.field th:first-child { padding-right: .7rem; }
+.rf table.field td > div { float: none; display: flex; flex-wrap: wrap; align-items: center; }
+.rf table.field .rf-cond { flex: 0 0 100%; margin: 3px 0 0 1px; text-align: left; font: 600 12px/1.3 var(--rf-font); color: var(--rf-ink-2); }
 .rf table.field td:first-child .visually-hidden:checked + .btn { background: var(--rf-p1); border-color: var(--rf-p1); color: var(--rf-side-ink); }
 .rf table.field td:last-child .visually-hidden:checked + .btn { background: var(--rf-p2); border-color: var(--rf-p2); color: var(--rf-side-ink); }
 
