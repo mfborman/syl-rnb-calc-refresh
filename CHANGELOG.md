@@ -10,13 +10,16 @@ The calculator's in-app Changelog (`src/js/data/changelog.js`) is the upstream v
 ### Added
 - Move tooltips: hovering a move on a Pokémon card, or a move button on the results board, shows Smogon's Sword/Shield short description of that move. The descriptions cover all 846 moves in the calc (`src/js/data/move_info.js`).
 - A **Details** link next to each move on the Pokémon cards, opening the move's Smogon dex page.
-- An **Ignore** checkbox next to each of the AI's moves in the "AI chooses" column. When it is ticked, the AI move % is worked out as if that move were (No Move); the move's damage is still shown. The tick clears itself if the move in that slot changes.
+- An ignore checkbox next to each of the AI's moves in the "AI chooses" column (hover it for "Ignore Move in AI calculation"). When it is ticked, the AI move % is worked out as if that move were (No Move); the move's damage is still shown. The tick clears itself if the move in that slot changes.
 - This changelog, and a **Changelog** check on PRs that fails unless `CHANGELOG.md` is updated or the PR has the `skip-changelog` label.
 
 ### Changed
 - In the light theme, the results board (both move lists and the result line under them) is now light too, instead of staying dark navy. The dark theme looks the same as before.
+- On the results board, recoil, recovery and crash-damage notes now sit in smaller text under a move's damage instead of after it, and the AI's ignore checkbox no longer has an "Ignore" label. That leaves much more room for the health bars, mostly on the AI side (on a 1400px-wide window they go from about 53px to 140px).
+- Ticking an AI move's ignore checkbox now greys out that move's whole row on the results board, not just its AI %.
 
 ### Fixed
+- The **Moves** button in a Pokémon card's "Show" filter now hides and shows that card's moves, like Type, Stats and HP do. Before, the moves stayed visible.
 - Importing a save file or a pasted team could give a Pokémon the ability of the Pokémon listed after it, and with only one move its level too, whenever it knew two or fewer moves. For example, a Budew followed by a Salandit was imported with Corrosion instead of Poison Point.
 
 ## 2026-12-07: UI redesign ([#2](https://github.com/mfborman/syl-rnb-calc-refresh/pull/2))
