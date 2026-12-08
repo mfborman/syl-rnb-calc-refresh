@@ -191,6 +191,53 @@ body.rf {
 .rf #move-result-subgroupL .rf-plate-first { color: var(--rf-board-p1); }
 .rf #move-result-subgroupR .rf-plate-first { color: var(--rf-board-p2); }
 
+/* Speed capsule at the top centre of the two-column board: both Speed stats, the half that moves first filled in its
+   side's colour. It replaces the plates' Speed and "Moves first"; the stacked board keeps those. */
+.rf .rf-speed { display: none; }
+@media (min-width: 1280px) {
+    .rf .move-result-group { position: relative; --speed-w: 150px; }
+    .rf .move-result-group .rf-plate-spe, .rf .move-result-group .rf-plate-first { display: none; }
+    .rf #move-result-subgroupL .result-move-header { padding-right: calc(var(--speed-w) / 2 - 1.25rem + 8px); }
+    .rf #move-result-subgroupR .result-move-header { padding-left: calc(var(--speed-w) / 2 - 1.25rem + 8px); }
+    .rf .rf-speed {
+        position: absolute;
+        top: calc(1rem + 1px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: var(--speed-w);
+        height: 26px;
+        display: flex;
+        border-radius: 999px;
+        box-shadow: inset 0 0 0 1.5px var(--rf-board-line);
+        font: 600 14px/1 var(--rf-data);
+        font-variant-numeric: tabular-nums;
+        color: var(--rf-board-ink-2);
+    }
+    .rf .rf-speed-num { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .rf .rf-speed-num[data-side="L"] { border-radius: 999px 0 0 999px; }
+    .rf .rf-speed-num[data-side="R"] { border-radius: 0 999px 999px 0; }
+    .rf .rf-speed-label { align-self: center; padding: 0 10px; font: 600 9.5px/1 var(--rf-font); text-transform: uppercase; letter-spacing: .04em; }
+    .rf .rf-speed[data-first="L"] [data-side="L"] { background: var(--rf-board-p1); color: var(--rf-side-ink); font-weight: 700; }
+    .rf .rf-speed[data-first="R"] [data-side="R"] { background: var(--rf-board-p2); color: var(--rf-side-ink); font-weight: 700; }
+    .rf .rf-speed[data-first="L"] [data-side="L"]::before { content: "\25C0"; font-size: 8px; }
+    .rf .rf-speed[data-first="R"] [data-side="R"]::after { content: "\25B6"; font-size: 8px; }
+    /* sits on the header's bottom line */
+    .rf .rf-speed[data-tr]::after {
+        content: "Trick Room";
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 2px 7px;
+        border-radius: 999px;
+        font: 600 10px/1 var(--rf-font);
+        white-space: nowrap;
+        color: var(--rf-board-ink-2);
+        background: var(--rf-board);
+        box-shadow: inset 0 0 0 1px var(--rf-board-line);
+    }
+}
+
 /* column captions: own row under the header, same height on both lists */
 .rf #move-result-subgroupL::before, .rf #move-result-subgroupR::before, .rf #move-result-subgroupR::after, .rf .rf-col-health {
     grid-row: 2;

@@ -56,6 +56,17 @@
 		head.find(".rf-plate-sprite").attr("src", src || "").toggle(!!src);
 	}
 
+	// The Speed capsule at the top of the board: both Speed stats, the side that moves first filled in.
+	function paintSpeed(spe, first) {
+		var box = $("#rfSpeed"), tr = $("#trickroom").is(":checked");
+		var name = function (s) { return $("#resultHeader" + s).text().split("'s moves")[0]; };
+		box.attr("data-first", first).attr("data-tr", tr ? "on" : null);
+		box.children("[data-side=L]").text(spe[0]);
+		box.children("[data-side=R]").text(spe[1]);
+		box.attr("aria-label", "Speed: " + name("L") + " " + spe[0] + ", " + name("R") + " " + spe[1] + (tr ? ", Trick Room" : "") + ". " +
+			(first === "tie" ? "Speed tie." : name(first) + " moves first."));
+	}
+
 	function paint() {
 		paintMoves("L");
 		paintMoves("R");
@@ -64,6 +75,7 @@
 		var tie = spe[0] === spe[1], p1First = (spe[0] > spe[1]) !== $("#trickroom").is(":checked");
 		paintPlate("L", tie ? "Speed tie" : p1First ? "Moves first" : "");
 		paintPlate("R", tie ? "Speed tie" : p1First ? "" : "Moves first");
+		paintSpeed(spe, tie ? "tie" : p1First ? "L" : "R");
 		var picked = $("input[name=resultMove]:checked").closest(".rf-row");
 		$(".main-result-group").attr("data-sev", picked.attr("data-sev") || "none");
 	}

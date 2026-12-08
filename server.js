@@ -34,7 +34,6 @@ app.use((req, res, next) => {
 
     if (!restrictionsInPlace || allowedIps.includes(userIp)) {
         // If the IP is trusted, serve the main site.
-        console.log(`Connection from trusted IP: ${userIp}. Serving main site.`);
         return distStatic(req, res, next);
     } else {
         // If the IP is not trusted, serve the untrusted site.
