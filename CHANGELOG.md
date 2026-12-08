@@ -13,6 +13,9 @@ The calculator's in-app Changelog (`src/js/data/changelog.js`) is the upstream v
 - An **Ignore** checkbox next to each of the AI's moves in the "AI chooses" column. When it is ticked, the AI move % is worked out as if that move were (No Move); the move's damage is still shown. The tick clears itself if the move in that slot changes.
 - This changelog, and a **Changelog** check on PRs that fails unless `CHANGELOG.md` is updated or the PR has the `skip-changelog` label.
 
+### Changed
+- In the light theme, the results board (both move lists and the result line under them) is now light too, instead of staying dark navy. The dark theme looks the same as before.
+
 ### Fixed
 - Importing a save file or a pasted team could give a Pokémon the ability of the Pokémon listed after it, and with only one move its level too, whenever it knew two or fewer moves. For example, a Budew followed by a Salandit was imported with Corrosion instead of Poison Point.
 
