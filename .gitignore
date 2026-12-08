@@ -10,3 +10,5 @@ scripts/__pycache__
 .vscode
 .env
 .scratch/
+# Claude Code local settings (per-machine paths and permissions)
+.claude/
