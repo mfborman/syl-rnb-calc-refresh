@@ -119,6 +119,14 @@ function hideAiPercentages() {
 	$("#move-result-subgroupR").attr("class", "move-result-subgroup-aiPercentageless");
 }
 
+// "27.2 - 32.1% (9 - 10.6% recoil damage)": the recoil / recovery / crash notes after the damage go in their own
+// span, which the results board shows as a smaller line under the damage. The element's text stays the same.
+function setDamageText(selector, desc) {
+	var i = desc.indexOf(" (");
+	$(selector).text(i < 0 ? desc : desc.slice(0, i));
+	if (i >= 0) $(selector).append($('<span class="rf-dmg-extra"></span>').text(desc.slice(i)));
+}
+
 var damageResults;
 function performCalculations() {
 	// console.log("perform calcs called"); // DEBUG
@@ -173,7 +181,7 @@ function performCalculations() {
 			return secondMove.maxDamage - firstMove.maxDamage;
 		});
 		$(resultLocations[0][i].move + " + label").text(p1.moves[i].name.replace("Hidden Power", "HP")).attr("title", moveTip(p1.moves[i].name));
-		$(resultLocations[0][i].damage).text(result.moveDesc(notation));
+		setDamageText(resultLocations[0][i].damage, result.moveDesc(notation));
 
 		// P2
 		result = damageResults[1][i];
@@ -188,7 +196,7 @@ function performCalculations() {
 		});
 		$(resultLocations[1][i].move + " + label").text(p2.moves[i].name.replace("Hidden Power", "HP")).attr("title", moveTip(p2.moves[i].name));
 		//console.log(result); // debug
-		$(resultLocations[1][i].damage).text(result.moveDesc(notation));
+		setDamageText(resultLocations[1][i].damage, result.moveDesc(notation));
 		//$(resultLocations[1][i].moveRate).text(result.moveRate(notation)); // TODO: one day....
 
 		// BOTH
