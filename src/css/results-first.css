@@ -129,7 +129,7 @@ body.rf {
 }
 .rf .rf-head-links { margin-left: auto; display: flex; align-items: center; gap: .5rem; }
 .rf .rf-head-link { margin-right: .5rem; }
-.rf #show-changelog, .rf #show-credits { margin-top: 0; } /* beats dark-theme.css, which loads later */
+.rf #show-changelog { margin-top: 0; } /* beats dark-theme.css, which loads later */
 
 /* ---------- matchup board: move lists ---------- */
 .rf .move-result-group {
@@ -603,7 +603,7 @@ body.rf {
 .rf #range-target label { color: var(--rf-ink-2); font-weight: 600; margin-right: .3rem; }
 
 /* ---------- popups ---------- */
-.rf #changelog-popup, .rf #credits-popup, .rf #massExport-popup {
+.rf #changelog-popup, .rf #massExport-popup {
     width: min(46rem, 90vw);
     background: var(--rf-surface);
     color: var(--rf-ink);
@@ -611,11 +611,23 @@ body.rf {
     border-radius: 12px;
     box-shadow: 0 24px 64px rgba(8, 14, 26, .35);
 }
-.rf #changelog-popup h2, .rf #credits-popup h1, .rf #credits-popup h2:not(.syl), .rf #massExport-popup h2 { color: var(--rf-ink); font-family: var(--rf-data); }
-.rf #changelog-content, .rf #credits-content, .rf #massExport-div { color: var(--rf-ink); font: 14.5px/1.55 var(--rf-font); }
+.rf #changelog-popup h2, .rf #massExport-popup h2 { color: var(--rf-ink); font-family: var(--rf-data); }
+.rf #changelog-content, .rf #massExport-div { color: var(--rf-ink); font: 14.5px/1.55 var(--rf-font); }
 .rf #massExport-text { font: 13.5px/1.5 Consolas, "Cascadia Mono", monospace; }
-.rf #changelog-close, .rf #credits-close, .rf #massExport-close { color: var(--rf-ink-2); padding: 4px 10px; margin: -4px -10px 0 0; line-height: 1; } /* bigger hit area, same visual spot */
-.rf #changelog-close:hover, .rf #credits-close:hover, .rf #massExport-close:hover { color: var(--rf-ink); }
+.rf #changelog-close, .rf #massExport-close { color: var(--rf-ink-2); padding: 4px 10px; margin: -4px -10px 0 0; line-height: 1; } /* bigger hit area, same visual spot */
+.rf #changelog-close:hover, .rf #massExport-close:hover { color: var(--rf-ink); }
+
+/* Changelog & Credits: two tabs, then sections. h4/h5 also come from the rendered CHANGELOG.md */
+.rf .about-tabs { display: flex; gap: .25rem; margin: .6rem 0 0; border-bottom: 1px solid var(--rf-line); }
+.rf .about-tab { margin: 0 0 -1px; padding: 7px 14px; font: 600 13.5px/1.2 var(--rf-font); color: var(--rf-ink-2); background: transparent; border: 1px solid transparent; border-radius: 8px 8px 0 0; }
+.rf .about-tab:hover { color: var(--rf-ink); background: var(--rf-surface-2); border-color: transparent; }
+.rf .about-tab[aria-selected="true"] { color: var(--rf-ink); background: var(--rf-surface); border-color: var(--rf-line) var(--rf-line) var(--rf-surface); }
+.rf .about-tab:focus-visible { outline: 2px solid var(--rf-focus); outline-offset: -2px; }
+.rf #changelog-content ul { padding-left: 1.4rem; }
+.rf #changelog-content h3 { margin: 1.1rem 0 .35rem; font: 600 17px/1.3 var(--rf-data); color: var(--rf-ink); }
+.rf #changelog-content h4:not(.syl) { margin: .9rem 0 .25rem; font: 600 14.5px/1.3 var(--rf-data); color: var(--rf-ink); }
+.rf #changelog-content h5 { margin: .5rem 0 .15rem; font: 600 11.5px/1.3 var(--rf-font); text-transform: uppercase; letter-spacing: .05em; color: var(--rf-ink-2); }
+.rf #changelog-content code { padding: 0 3px; font: 12.5px Consolas, "Cascadia Mono", monospace; background: var(--rf-surface-2); border-radius: 3px; }
 .rf #massExport-copy { display: inline-flex; align-items: center; gap: 6px; width: auto; color: var(--rf-ink); background: var(--rf-surface-2); border-color: var(--rf-line-strong); }
 
 /* ---------- footer: settings ---------- */
