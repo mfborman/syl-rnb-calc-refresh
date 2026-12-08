@@ -3,7 +3,7 @@
 Changes to this fork of the Run & Bun damage calculator, newest first.
 Each PR adds its changes under **Unreleased**, and the Changelog check on PRs fails without them (see `CLAUDE.md`). When a set of changes ships, **Unreleased** becomes a heading with the date and PR number.
 
-The calculator's in-app Changelog (`src/js/data/changelog.js`) is the upstream version history and is kept separately.
+Everything from **Unreleased** down is shown in the calc's **Changelog & Credits** window, on its "This version" tab, so stick to `##` / `###` headings, `- ` bullets, `**bold**`, `` `code` `` and `[links](https://...)`. The "Original calc" tab shows upstream's version history from `src/js/data/changelog.js`, which is kept separately.
 
 ## Unreleased
 
@@ -15,6 +15,7 @@ The calculator's in-app Changelog (`src/js/data/changelog.js`) is the upstream v
 
 ### Changed
 - In the light theme, the results board (both move lists and the result line under them) is now light too, instead of staying dark navy. The dark theme looks the same as before.
+- The **Changelog** and **Credits** buttons are now one **Changelog & Credits** button. It opens a window with two tabs: "Original calc" has the original calc's changelog and credits, and "This version" has this changelog and the credits for this version's changes.
 
 ### Fixed
 - Importing a save file or a pasted team could give a Pokémon the ability of the Pokémon listed after it, and with only one move its level too, whenever it knew two or fewer moves. For example, a Budew followed by a Salandit was imported with Corrosion instead of Poison Point.

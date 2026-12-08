@@ -2391,8 +2391,13 @@ function showChangelog() {
 	$('#changelog-overlay').fadeIn(200);
 }
 
-function showCredits() {
-	$('#credits-overlay').fadeIn(150);
+function showAboutTab(tabId) {
+	$('.about-tab').each(function () {
+		var on = this.id === tabId;
+		$(this).attr({'aria-selected': on, tabindex: on ? 0 : -1});
+		$('#' + $(this).attr('aria-controls')).prop('hidden', !on);
+	});
+	$('#changelog-content').scrollTop(0);
 }
 
 function showMassExport() {
@@ -2506,9 +2511,24 @@ $(document).ready(function () {
       	showChangelog();
     });
 
-	$('#show-credits').on('click', function () {
-      	showCredits();
-    });
+	$('.about-tab').on('click', function () {
+		showAboutTab(this.id);
+	}).on('keydown', function (e) {
+		// arrow keys move between the two tabs, as in the ARIA tabs pattern
+		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+		var other = $('.about-tab').not(this)[0];
+		showAboutTab(other.id);
+		other.focus();
+	});
+
+	// "This version" shows the repo's CHANGELOG.md, which the build copies into dist
+	fetch('./CHANGELOG.md', {cache: 'no-cache'}).then(function (r) {
+		return r.ok ? r.text() : Promise.reject(r.status);
+	}).then(function (md) {
+		$('#fork-changelog').html(renderForkChangelog(md));
+	}, function () {
+		$('#fork-changelog').html('Couldn\'t load the changelog here. It\'s on GitHub: <a href="https://github.com/mfborman/syl-rnb-calc-refresh/blob/main/CHANGELOG.md" class="links-lighten" target="_blank" rel="noopener">CHANGELOG.md</a>');
+	});
 
     $('#changelog-close, #changelog-overlay').on('click', function (e) {
       if (e.target.id === 'changelog-close' || e.target.id === 'changelog-overlay') {
@@ -2522,12 +2542,6 @@ $(document).ready(function () {
     $('#massExport-close, #massExport-overlay').on('click', function (e) {
       if (e.target.id === 'massExport-close' || e.target.id === 'massExport-overlay') {
         $('#massExport-overlay').fadeOut(200);
-      }
-    });
-
-	$('#credits-close, #credits-overlay').on('click', function (e) {
-      if (e.target.id === 'credits-close' || e.target.id === 'credits-overlay') {
-        $('#credits-overlay').fadeOut(200);
       }
     });
 

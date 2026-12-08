@@ -41,12 +41,80 @@
     </div></div></div></nav>
 
 <div id="changelog-overlay">
-  <div id="changelog-popup">
+  <div id="changelog-popup" role="dialog" aria-labelledby="about-title">
     <span id="changelog-close">&times;</span>
-    <h2>Changelog</h2>
+    <h2 id="about-title">Changelog &amp; Credits</h2>
+    <div class="about-tabs" role="tablist">
+      <button type="button" class="about-tab" role="tab" id="about-tab-original" aria-controls="about-original" aria-selected="true">Original calc</button>
+      <button type="button" class="about-tab" role="tab" id="about-tab-fork" aria-controls="about-fork" aria-selected="false" tabindex="-1">This version</button>
+    </div>
     <div id="changelog-content">
-      <ul id="changelog-content-list">
-      </ul>
+      <div id="about-original" role="tabpanel" aria-labelledby="about-tab-original">
+        <p>The Run &amp; Bun calc by PrincessSylmar that this version is built on: <a href="https://github.com/SylmarDev/syl-rnb-calc" class="links-lighten" target="_blank" rel="noopener">SylmarDev/syl-rnb-calc</a></p>
+        <h3>Changelog</h3>
+        <ul id="changelog-content-list">
+        </ul>
+        <h3>Credits</h3>
+        <p>This website doesn't exist without...</p>
+        <h4 class="syl">PrincessSylmar</h4>
+        <h4>Contributors</h4>
+        <ul>
+            <li>midnightsps</li>
+            <li>bturuhand</li>
+            <li>HoopyFreud</li>
+            <li>shucaberry</li>
+            <li>thirdmunky</li>
+        </ul>
+        <h4>Designers</h4>
+        <ul>
+            <li>Berry</li>
+            <li>IB_Wing</li>
+            <li>thirdmunky</li>
+        </ul>
+        <h4>Issue Finders</h4>
+        <p>(dm me if I missed you there have been many)</p>
+        <ul>
+            <li>Berry</li>
+            <li>Jmash</li>
+            <li>dylanrae</li>
+            <li>rysace</li>
+            <li>cashxrt</li>
+            <li>Vylegon</li>
+            <li>ShockinglyGongas</li>
+            <li>nighthawk079</li>
+            <li>kasperges</li>
+            <li>RNGPuns</li>
+            <li>Kappaclystic</li>
+            <li>Lmjacks</li>
+        </ul>
+        <p>I'm standing on the</p>
+        <h4>Shoulders of Giants</h4>
+        <i>(responsible for previous calc work)</i>
+        <ul>
+            <li>dekzeh</li>
+            <li>ForwardFeed</li>
+            <li>Honko</li>
+            <li>Austin</li>
+            <li>Kris</li>
+            <li>Hzla</li>
+            <li>Shoutouts to the original <a href="https://github.com/smogon/damage-calc/contributors" class="links-lighten" target="_blank">Smogon Contributors</a></li>
+        </ul>
+        <h4>Special Thanks</h4>
+        <ul>
+            <li>My Mom</li>
+            <li>My Husband</li>
+        </ul>
+        <p>and of course all of you. Thank you! <3</p>
+      </div>
+      <div id="about-fork" role="tabpanel" aria-labelledby="about-tab-fork" hidden>
+        <p>What's new in this version of the calc: <a href="https://github.com/mfborman/syl-rnb-calc-refresh" class="links-lighten" target="_blank" rel="noopener">mfborman/syl-rnb-calc-refresh</a></p>
+        <h3>Changelog</h3>
+        <div id="fork-changelog">Loading...</div>
+        <h3>Credits</h3>
+        <ul>
+            <li><a href="https://github.com/mfborman" class="links-lighten" target="_blank" rel="noopener">mfborman</a>, for everything in this version's changelog</li>
+        </ul>
+      </div>
     </div>
   </div>
 </div>
@@ -71,65 +139,6 @@
     </div>
   </div>
 
-<div id="credits-overlay">
-    <div id="credits-popup">
-    <span id="credits-close">&times;</span>
-    <h1>Credits</h1>
-    <div id="credits-content">
-        <p>This website doesn't exist without...</p>
-        <h2 class="syl">PrincessSylmar</h2>
-        <h2>Contributors</h2>
-        <ul>
-            <li>midnightsps</li>
-            <li>bturuhand</li>
-            <li>HoopyFreud</li>
-            <li>shucaberry</li>
-            <li>thirdmunky</li>
-        </ul>
-        <h2>Designers</h2>
-        <ul>
-            <li>Berry</li>
-            <li>IB_Wing</li>
-            <li>thirdmunky</li>
-        </ul>
-        <h2>Issue Finders</h2>
-        <p>(dm me if I missed you there have been many)</p>
-        <ul>
-            <li>Berry</li>
-            <li>Jmash</li>
-            <li>dylanrae</li>
-            <li>rysace</li>
-            <li>cashxrt</li>
-            <li>Vylegon</li>
-            <li>ShockinglyGongas</li>
-            <li>nighthawk079</li>
-            <li>kasperges</li>
-            <li>RNGPuns</li>
-            <li>Kappaclystic</li>
-            <li>Lmjacks</li>
-        </ul>
-        <p>I'm standing on the</p>
-        <h2>Shoulders of Giants</h2>
-        <i>(responsible for previous calc work)</i>
-        <ul>
-            <li>dekzeh</li>
-            <li>ForwardFeed</li>
-            <li>Honko</li>
-            <li>Austin</li>
-            <li>Kris</li>
-            <li>Hzla</li>
-            <li>Shoutouts to the original <a href="https://github.com/smogon/damage-calc/contributors" class="links-lighten" target="_blank">Smogon Contributors</a></li>
-        </ul>
-        <h2>Special Thanks</h2>
-        <ul>
-            <li>My Mom</li>
-            <li>My Husband</li>
-        </ul>
-        <p>and of course all of you. Thank you! <3</p>
-    </div>
-  </div>
-</div>
-
 <div class="wrapper">
     <div aria-label="Settings" role="region">
         <span class="title-text">Run &amp; Bun Damage Calculator</span>
@@ -151,8 +160,7 @@
         </span>
         <span class="rf-head-links">
             <a href="#settings" class="rf-head-link">Settings</a>
-            <button id="show-changelog" type="button">Changelog</button>
-            <button id="show-credits" type="button">Credits</button>
+            <button id="show-changelog" type="button">Changelog &amp; Credits</button>
             <button type="button" id="dark-theme-toggle"></button>
         </span>
     </div>
@@ -1993,6 +2001,7 @@
     <script type="text/javascript" src="./js/data/sets/gen2.js?"></script>
     <script type="text/javascript" src="./js/data/sets/gen1.js?"></script>
     <script type="text/javascript" src="./js/data/changelog.js?"></script>
+    <script type="text/javascript" src="./js/fork_changelog.js?"></script>
     <script type="text/javascript" src="./js/data/name-search-overrides.js"></script>
     <script type="text/javascript" src="./js/data/ability_info.js?"></script>
     <script type="text/javascript" src="./js/data/item_info.js?"></script>
