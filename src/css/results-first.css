@@ -1,7 +1,6 @@
 /*
 * "Results-first" layout for index.html only (body.rf). randoms/honkalculate keep main.css as is.
 * Light tokens live here; dark-theme.css overrides the same tokens when the dark sheet is enabled.
-* The matchup board (move lists + verdict) is navy in both themes so its severity colours never change.
 */
 :root {
     --rf-page: #E5EAF0;
@@ -20,16 +19,18 @@
     --rf-p2: #8B3FA6;          /* AI side */
     --rf-side-ink: #FFFFFF;    /* text on a filled side colour */
 
-    --rf-board: #14213D;
-    --rf-board-2: #1E2F52;
-    --rf-board-line: #2F426B;
-    --rf-board-ink: #F1F4F9;
-    --rf-board-ink-2: #AAB7CC;
-    --rf-board-p1: #8AB6FF;
-    --rf-board-p2: #E3A6F5;
-    --rf-track: #2A3A5E;
+    /* matchup board (move lists + verdict) */
+    --rf-board: #FFFFFF;
+    --rf-board-2: #EAF0F8;
+    --rf-board-line: #D3DBE6;
+    --rf-board-ink: #16202C;
+    --rf-board-ink-2: #4A5767;
+    --rf-board-p1: #1F5FC4;
+    --rf-board-p2: #8B3FA6;
+    --rf-board-tint: 22, 32, 44; /* r, g, b of the hover wash */
+    --rf-track: #DCE3EC;
     --rf-sev-ko: #FF5D5D;
-    --rf-sev-maybe: #FF9D42;
+    --rf-sev-maybe: #A84E00;
     --rf-sev-half: #F3C94E;
     --rf-sev-chip: #8C9DB8;
     --rf-hp-high: #4CD47A;
@@ -40,8 +41,8 @@
     --hp-yellow: var(--rf-hp-mid);
     --hp-red: var(--rf-hp-low);
     --hp-track: var(--rf-track);
-    --rf-dmg-sure: #A48DFF;
-    --rf-dmg-roll: #5D4FA0;
+    --rf-dmg-sure: #7B61E6;
+    --rf-dmg-roll: #CBBFF7;
 
     --rf-font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --rf-data: Bahnschrift, "DIN Alternate", "Barlow", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
@@ -83,7 +84,7 @@ body.rf {
 }
 .rf button:hover { background: var(--rf-surface); border-color: var(--rf-ink-2); }
 .rf hr { border: 0; border-top: 1px solid var(--rf-line); margin: .6rem 0; }
-.rf .tooltipText { background: var(--rf-board-p1); color: #0B1530; font: 600 11px/1 var(--rf-font); width: auto; padding: 4px 8px; }
+.rf .tooltipText { background: var(--rf-board-p1); color: var(--rf-side-ink); font: 600 11px/1 var(--rf-font); width: auto; padding: 4px 8px; }
 
 /* ---------- page grid ---------- */
 .rf .wrapper {
@@ -210,7 +211,7 @@ body.rf {
     padding: 3px 6px;
     border-radius: 8px;
 }
-.rf .rf-row:hover { background: rgba(255, 255, 255, .04); }
+.rf .rf-row:hover { background: rgba(var(--rf-board-tint), .04); }
 .rf .rf-row:has(> .result-move:checked) { background: var(--rf-board-2); box-shadow: inset 0 0 0 1px var(--rf-board-line); }
 
 /* foe's HP bar after the hit, in the card's HP colours: what's left (recoloured to the band it drops into), then the
@@ -269,8 +270,8 @@ body.rf {
     text-overflow: ellipsis;
 }
 .rf .move-result-group .visually-hidden:focus + label.btn-xxxwide,
-.rf .move-result-group label.btn-xxxwide:hover { background: rgba(255, 255, 255, .06); color: var(--rf-board-ink); }
-.rf .move-result-group .visually-hidden:checked + label.btn-xxxwide { background: transparent; color: #FFFFFF; font-weight: 700; }
+.rf .move-result-group label.btn-xxxwide:hover { background: rgba(var(--rf-board-tint), .06); color: var(--rf-board-ink); }
+.rf .move-result-group .visually-hidden:checked + label.btn-xxxwide { background: transparent; color: var(--rf-board-ink); font-weight: 700; }
 .rf .move-result-group .visually-hidden:focus-visible + label { outline: 2px solid var(--rf-board-p1); outline-offset: 1px; }
 
 .rf .rf-row > [id^="resultDamage"] {
@@ -292,10 +293,10 @@ body.rf {
     font: 600 15px/1.2 var(--rf-data);
     font-variant-numeric: tabular-nums;
     color: var(--rf-board-ink);
-    background: linear-gradient(90deg, rgba(227, 166, 245, .30) var(--ai, 0%), transparent 0), rgba(255, 255, 255, .03);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--rf-board-p2) 30%, transparent) var(--ai, 0%), transparent 0), rgba(var(--rf-board-tint), .03);
     box-shadow: inset 0 0 0 1px var(--rf-board-line);
 }
-.rf .rf-row.rf-top > .resultMoveRateR { background: var(--rf-board-p2); color: #1F0B27; box-shadow: none; font-weight: 700; }
+.rf .rf-row.rf-top > .resultMoveRateR { background: var(--rf-board-p2); color: var(--rf-side-ink); box-shadow: none; font-weight: 700; }
 .rf .rf-row > .rf-ignore { grid-column: ignore; grid-row: 1; display: inline-flex; align-items: center; gap: 3px; font: 500 11.5px/1.2 var(--rf-font); color: var(--rf-board-ink-2); cursor: pointer; white-space: nowrap; }
 .rf .rf-row:has(.ignore-move:checked) > .resultMoveRateR { opacity: .45; }
 

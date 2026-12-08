@@ -327,4 +327,13 @@ input.select2-input {
     --rf-board: #18243C;
     --rf-board-2: #22355A;
     --rf-board-line: #34476F;
+    --rf-board-ink: #F1F4F9;
+    --rf-board-ink-2: #AAB7CC;
+    --rf-board-p1: #8AB6FF;
+    --rf-board-p2: #E3A6F5;
+    --rf-board-tint: 255, 255, 255;
+    --rf-track: #2A3A5E;
+    --rf-sev-maybe: #FF9D42;
+    --rf-dmg-sure: #A48DFF;
+    --rf-dmg-roll: #5D4FA0;
 }
