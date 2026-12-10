@@ -212,7 +212,12 @@ body.rf {
         font: 600 14px/1 var(--rf-data);
         font-variant-numeric: tabular-nums;
         color: var(--rf-board-ink-2);
+        border: 0;
+        padding: 0;
+        background: none;
+        cursor: pointer;
     }
+    .rf .rf-speed:hover { box-shadow: inset 0 0 0 1.5px var(--rf-board-ink-2); }
     .rf .rf-speed-num { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
     .rf .rf-speed-num[data-side="L"] { border-radius: 999px 0 0 999px; }
     .rf .rf-speed-num[data-side="R"] { border-radius: 0 999px 999px 0; }
