@@ -33,7 +33,7 @@ function createAiOptionsDict() {
 			dict[id] = $(this).is(":checked");
 		}
 	});
-	
+
 	// console.log(dict); // DEBUG
 	return dict;
 }
@@ -65,16 +65,16 @@ function applyAiOptionsDict(dict, triggerChange) {
 
 	$("#aiOptions :input").each(function () {
 		var id = $(this).attr('id');
-		if (dict.hasOwnProperty(id)) {
+		if (Object.hasOwn(dict, id)) {
 			$(this).prop('checked', !!dict[id]);
 			if (triggerChange) $(this).change();
 		}
 	});
-	
+
 	// Apply any checkboxes in the credits section or color coding section of index.template.html
 	$(".credits input[type='checkbox'], #cc-sets input[type='checkbox']").each(function () {
 		var id = $(this).attr('id');
-		if (id && dict.hasOwnProperty(id)) {
+		if (id && Object.hasOwn(dict, id)) {
 			$(this).prop('checked', !!dict[id]);
 			if (triggerChange) $(this).change();
 		}
@@ -149,7 +149,7 @@ function performCalculations() {
 		if (!box.is(":checked")) return result;
 		return calc.calculate(gen, p2, p1, new calc.Move(gen, "(No Move)", {ability: p2.ability, item: p2.item}), p2field);
 	})];
-	
+
 	p1 = damageResults[0][0].attacker;
 	p2 = damageResults[1][0].attacker;
 	var battling = [p1, p2];
@@ -159,9 +159,9 @@ function performCalculations() {
 	p2info.find(".sp .totalMod").text(p2.stats.spe);
 	var fastestSide = 'tie';
 	if (p1.stats.spe !== p2.stats.spe) {
-		var p1MovesFirst = p1field.isTrickRoom
-			? p1.stats.spe < p2.stats.spe
-			: p1.stats.spe > p2.stats.spe;
+		var p1MovesFirst = p1field.isTrickRoom ?
+			p1.stats.spe < p2.stats.spe :
+			p1.stats.spe > p2.stats.spe;
 		fastestSide = p1MovesFirst ? 0 : 1;
 	}
 
@@ -475,7 +475,7 @@ $(document).ready(function () {
 			// turn on ai options and disclaimers
 			showAiOptionsAndDisclaimers();
 			setAiOptionAndDisclaimVisibility('p2');
-			
+
 			showAIPercentages();
 		}
 	});
@@ -497,7 +497,7 @@ $(document).ready(function () {
 
 	updateRangeCompareVisibility($("#rangeCompare").is(":checked"));
 
-	$("#rangeCompare").change(function() {
+	$("#rangeCompare").change(function () {
 		var rangeCompare = $(this).is(":checked");
 		updateRangeCompareVisibility(rangeCompare);
 	});
@@ -535,13 +535,13 @@ $(document).ready(function () {
 			}
 		}
 	}
-	
-	$("#teamsOnTop").change(function() {
+
+	$("#teamsOnTop").change(function () {
 		var onTop = $(this).is(":checked");
-		
+
 		setBoxPosition(onTop);
 	});
-	
+
 	if ($("#teamsOnTop").is(":checked")) {
 		$("#teamsOnTop").change();
 	}
@@ -549,13 +549,13 @@ $(document).ready(function () {
 	setBoxPosition($("#teamsOnTop").is(":checked"));
 
 	// clear search if escape pressed
-	document.onkeydown = function(evt) {
+	document.onkeydown = function (evt) {
 		evt = evt || window.event;
-		isEscape = evt.key === 'Escape';
+		var isEscape = evt.key === 'Escape';
 		if (isEscape && $("#search").is(":focus")) {
 			$('#search').val('');
 		}
-	}
+	};
 
 	// Filters mons in players sections based on the search input.
 	$("#search").on('input keyup change', function () {
@@ -596,11 +596,11 @@ $(document).ready(function () {
 		if (window.NO_CALC) {
 			return;
 		}
-		
+
 		if (document.getElementById("cc-auto-refr").checked) {
 			window.refreshColorCode();
 		}
-				
+
 		performCalculations();
 	});
 
@@ -617,8 +617,8 @@ $("#mainResult").click(function () {
 	});
 });
 
-$("#damageValues").click(function() {
-	navigator.clipboard.writeText(`(${$("#damageValues").text().split('(')[1]}`).then(function() {
+$("#damageValues").click(function () {
+	navigator.clipboard.writeText(`(${$("#damageValues").text().split('(')[1]}`).then(function () {
 		document.getElementById('smallTooltipText').style.visibility = 'visible';
 		setTimeout(function () {
 			document.getElementById('smallTooltipText').style.visibility = 'hidden';

@@ -14,7 +14,7 @@
 	function band(pct) { return pct > 50 ? "high" : pct > 20 ? "mid" : "low"; }
 	// The calc reads .current-hp (the % box is rounded), so bars and plates use it too.
 	function hp(poke) {
-		var cur = parseInt($(poke + " .current-hp").val(), 10), max = parseInt($(poke + " .max-hp").first().text(), 10);
+		var cur = parseInt($(poke + " .current-hp").val()), max = parseInt($(poke + " .max-hp").first().text());
 		return {cur: cur, max: max, pct: max > 0 ? clamp(100 * cur / max) : 100};
 	}
 

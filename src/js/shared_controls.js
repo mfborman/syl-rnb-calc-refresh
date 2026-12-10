@@ -1,10 +1,10 @@
 var getCritRate = window.getCritRate;
 
 var zeroBPButNotStatus = ["Electro Ball", "Metal Burst", "Endeavor", "Bide",
-     "Seismic Toss", "Punishment", "Flail", "Reversal", "Gyro Ball", "Magnitude", "Heat Crash",
-      "Heavy Slam", "Present", "Natural Gift", "Beat Up", "Fissure", "Guillotine", "Horn Drill", "Super Fang",
-      "Low Kick", "Sheer Cold", "Final Gambit", "Mirror Coat", "Nature's Madness", "Psywave", "Night Shade", "Dragon Rage",
-      "Sonic Boom", "Spit Up", "Trump Card", "Grass Knot", "Wring Out", "Nature Power", "Pain Split", "Return"
+	"Seismic Toss", "Punishment", "Flail", "Reversal", "Gyro Ball", "Magnitude", "Heat Crash",
+	"Heavy Slam", "Present", "Natural Gift", "Beat Up", "Fissure", "Guillotine", "Horn Drill", "Super Fang",
+	"Low Kick", "Sheer Cold", "Final Gambit", "Mirror Coat", "Nature's Madness", "Psywave", "Night Shade", "Dragon Rage",
+	"Sonic Boom", "Spit Up", "Trump Card", "Grass Knot", "Wring Out", "Nature Power", "Pain Split", "Return"
 ];
 
 if (!Array.prototype.indexOf) {
@@ -57,20 +57,20 @@ var CALC_STATUS = {
 
 function legacyStatToStat(st) {
 	switch (st) {
-		case 'hp':
-			return "hp";
-		case 'at':
-			return "atk";
-		case 'df':
-			return "def";
-		case 'sa':
-			return "spa";
-		case 'sd':
-			return "spd";
-		case 'sp':
-			return "spe";
-		case 'sl':
-			return "spc";
+	case 'hp':
+		return "hp";
+	case 'at':
+		return "atk";
+	case 'df':
+		return "def";
+	case 'sa':
+		return "spa";
+	case 'sd':
+		return "spd";
+	case 'sp':
+		return "spe";
+	case 'sl':
+		return "spc";
 	}
 }
 
@@ -252,7 +252,7 @@ $(".ability").bind("keyup change", function () {
 	}
 
 	// TODO: Experimental ability change qol ?
-	// thought about making download set +1 by changing your levers but decided against it, 
+	// thought about making download set +1 by changing your levers but decided against it,
 	// just adding download to existing calc ability toggles above.
 });
 
@@ -270,42 +270,42 @@ function autosetWeather(ability, i) {
 		lastAutoWeather[1 - i] = "";
 	}
 	switch (ability) {
-		case "Drought":
-		case "Orichalcum Pulse":
-			lastAutoWeather[i] = "Sun";
-			$("#sun").prop("checked", true);
-			break;
-		case "Drizzle":
-			lastAutoWeather[i] = "Rain";
-			$("#rain").prop("checked", true);
-			break;
-		case "Sand Stream":
-			lastAutoWeather[i] = "Sand";
-			$("#sand").prop("checked", true);
-			break;
-		case "Snow Warning":
-			if (gen >= 9) {
-				lastAutoWeather[i] = "Snow";
-				$("#snow").prop("checked", true);
-			} else {
-				lastAutoWeather[i] = "Hail";
-				$("#hail").prop("checked", true);
-			}
-			break;
-		case "Desolate Land":
-			lastAutoWeather[i] = "Harsh Sunshine";
-			$("#harsh-sunshine").prop("checked", true);
-			break;
-		case "Primordial Sea":
-			lastAutoWeather[i] = "Heavy Rain";
-			$("#heavy-rain").prop("checked", true);
-			break;
-		case "Delta Stream":
-			lastAutoWeather[i] = "Strong Winds";
-			$("#strong-winds").prop("checked", true);
-			break;
-		default:
-			break;
+	case "Drought":
+	case "Orichalcum Pulse":
+		lastAutoWeather[i] = "Sun";
+		$("#sun").prop("checked", true);
+		break;
+	case "Drizzle":
+		lastAutoWeather[i] = "Rain";
+		$("#rain").prop("checked", true);
+		break;
+	case "Sand Stream":
+		lastAutoWeather[i] = "Sand";
+		$("#sand").prop("checked", true);
+		break;
+	case "Snow Warning":
+		if (gen >= 9) {
+			lastAutoWeather[i] = "Snow";
+			$("#snow").prop("checked", true);
+		} else {
+			lastAutoWeather[i] = "Hail";
+			$("#hail").prop("checked", true);
+		}
+		break;
+	case "Desolate Land":
+		lastAutoWeather[i] = "Harsh Sunshine";
+		$("#harsh-sunshine").prop("checked", true);
+		break;
+	case "Primordial Sea":
+		lastAutoWeather[i] = "Heavy Rain";
+		$("#heavy-rain").prop("checked", true);
+		break;
+	case "Delta Stream":
+		lastAutoWeather[i] = "Strong Winds";
+		$("#strong-winds").prop("checked", true);
+		break;
+	default:
+		break;
 	}
 }
 
@@ -320,30 +320,30 @@ function autosetTerrain(ability, i) {
 	// terrain input uses checkbox instead of radio, need to uncheck all first
 	$("input:checkbox[name='terrain']:checked").prop("checked", false);
 	switch (ability) {
-		case "Electric Surge":
-		case "Hadron Engine":
-			lastAutoTerrain[i] = "Electric";
-			$("#electric").prop("checked", true);
-			break;
-		case "Grassy Surge":
-			lastAutoTerrain[i] = "Grassy";
-			$("#grassy").prop("checked", true);
-			break;
-		case "Misty Surge":
-			lastAutoTerrain[i] = "Misty";
-			$("#misty").prop("checked", true);
-			break;
-		case "Psychic Surge":
-			lastAutoTerrain[i] = "Psychic";
-			$("#psychic").prop("checked", true);
-			break;
-		default:
-			lastAutoTerrain[i] = "";
-			var newTerrain = lastAutoTerrain[1 - i] !== "" ? lastAutoTerrain[1 - i] : lastManualTerrain;
-			if ("No terrain" !== newTerrain) {
-				$("input:checkbox[name='terrain'][value='" + newTerrain + "']").prop("checked", true);
-			}
-			break;
+	case "Electric Surge":
+	case "Hadron Engine":
+		lastAutoTerrain[i] = "Electric";
+		$("#electric").prop("checked", true);
+		break;
+	case "Grassy Surge":
+		lastAutoTerrain[i] = "Grassy";
+		$("#grassy").prop("checked", true);
+		break;
+	case "Misty Surge":
+		lastAutoTerrain[i] = "Misty";
+		$("#misty").prop("checked", true);
+		break;
+	case "Psychic Surge":
+		lastAutoTerrain[i] = "Psychic";
+		$("#psychic").prop("checked", true);
+		break;
+	default:
+		lastAutoTerrain[i] = "";
+		var newTerrain = lastAutoTerrain[1 - i] !== "" ? lastAutoTerrain[1 - i] : lastManualTerrain;
+		if ("No terrain" !== newTerrain) {
+			$("input:checkbox[name='terrain'][value='" + newTerrain + "']").prop("checked", true);
+		}
+		break;
 	}
 }
 
@@ -351,8 +351,8 @@ $("#p1 .item").bind("keyup change", function () {
 	autosetStatus("#p1", $(this).val());
 });
 
-var lastManualStatus = { "#p1": "Healthy" };
-var lastAutoStatus = { "#p1": "Healthy" };
+var lastManualStatus = {"#p1": "Healthy"};
+var lastAutoStatus = {"#p1": "Healthy"};
 function autosetStatus(p, item) {
 	var currentStatus = $(p + " .status").val();
 	if (item === "Flame Orb") {
@@ -562,7 +562,7 @@ function smogonAnalysis(pokemonName) {
 }
 
 function sortmons(a, b) {
-	return parseInt(a.split("[")[1].split("]")[0]) - parseInt(b.split("[")[1].split("]")[0])
+	return parseInt(a.split("[")[1].split("]")[0]) - parseInt(b.split("[")[1].split("]")[0]);
 }
 
 // GAUNTLETS
@@ -593,29 +593,29 @@ function positionInTwoDList(cri, li) {
 }
 
 function createOppTrPokRow(setName) {
-	CURRENT_TRAINER_POKS = get_trainer_poks(setName);
+	var CURRENT_TRAINER_POKS = get_trainer_poks(setName);
 	var next_poks = CURRENT_TRAINER_POKS.sort(sortmons);
 
 	var trpok_html = '<div class="trainer-pok-list-opposing">';
-	for (i in next_poks) {
+	for (var i in next_poks) {
 		if (next_poks[i][0].includes($('input.opposing').val())) {
 			continue;
 		}
-		var pok_name = next_poks[i].split("]")[1].split(" (")[0]
+		var pok_name = next_poks[i].split("]")[1].split(" (")[0];
 		if (pok_name == "Zygarde-10%") {
 			pok_name = "Zygarde-10%25";
 		}
 		if (pok_name.includes("Vivillon")) {
 			pok_name = "Vivillon";
 		}
-		
+
 		// this ruined my day
 		if (pok_name.includes("-Mega")) {
 			var base_name = pok_name.split("-Mega")[0];
 			var mega_data_id = CURRENT_TRAINER_POKS[i].split("]")[1];
-			trpok_html += `<img class="trainer-pok right-side" src="https://raw.githubusercontent.com/May8th1995/sprites/master/${base_name}.png" data-id="${mega_data_id}" data-base-name="${base_name}" title="${next_poks[i]}, ${next_poks[i]} BP">`
+			trpok_html += `<img class="trainer-pok right-side" src="https://raw.githubusercontent.com/May8th1995/sprites/master/${base_name}.png" data-id="${mega_data_id}" data-base-name="${base_name}" title="${next_poks[i]}, ${next_poks[i]} BP">`;
 		}
-		var pok = `<img class="trainer-pok right-side" src="https://raw.githubusercontent.com/May8th1995/sprites/master/${pok_name}.png" data-id="${CURRENT_TRAINER_POKS[i].split("]")[1]}" title="${next_poks[i]}, ${next_poks[i]} BP">`
+		var pok = `<img class="trainer-pok right-side" src="https://raw.githubusercontent.com/May8th1995/sprites/master/${pok_name}.png" data-id="${CURRENT_TRAINER_POKS[i].split("]")[1]}" title="${next_poks[i]}, ${next_poks[i]} BP">`;
 		trpok_html += pok;
 	}
 
@@ -627,7 +627,7 @@ function createOppTrPokRow(setName) {
 // takes jquery of the set selector
 function drawTrainers(fullSetName, isOpposing) {
 	var trName = fullSetName.split('(')[1].slice(0, -1);
-	if (isOpposing) {		
+	if (isOpposing) {
 		topPokemonIcon(fullSetName, $("#p2mon")[0]);
 		var trpok_html = "";
 
@@ -642,7 +642,7 @@ function drawTrainers(fullSetName, isOpposing) {
 			trpok_html += createOppTrPokRow(fullSetName);
 		}
 	} else {
-		topPokemonIcon(fullSetName, $("#p1mon")[0])
+		topPokemonIcon(fullSetName, $("#p1mon")[0]);
 	}
 
 	$('.trainer-pok-list-opposing').html(trpok_html);
@@ -946,7 +946,7 @@ $(".forme").change(function () {
 	} */
 });
 
-$("#p2 .forme").change(function(e) {
+$("#p2 .forme").change(function (e) {
 	if (!e.originalEvent) { return; }
 	// jump to forme by clicking its icon
 	var formeVal = $(this).val();
@@ -968,7 +968,7 @@ $("#p2 .forme").change(function(e) {
 	const fullSetName = container.find(".select2-chosen").first().text();
 	const pokemonName = fullSetName.substring(0, fullSetName.indexOf(" ("));
 	var setName = fullSetName.substring(fullSetName.indexOf("(") + 1, fullSetName.lastIndexOf(")"));
-	const options = $(this).children("option").map(function() { return $(this).text(); }).get();
+	const options = $(this).children("option").map(function () { return $(this).text(); }).get();
 
 	var isRandoms = $("#randoms").prop("checked");
 	var pokemonSets = isRandoms ? randdex[pokemonName] : setdex[pokemonName];
@@ -986,7 +986,7 @@ $("#p2 .forme").change(function(e) {
 			"Aqua Leader Archie", "Aqua Admin Shelly", "Aqua Admin Matt", "Winstrate Vito",
 			"Magma Admin Courtney"
 		]);
-		
+
 		// console.log(MEGA_BASE_ABILITIES[setName]); // DEBUG
 
 		// if forme is != mega
@@ -1027,8 +1027,8 @@ function correctHiddenPower(pokemon) {
 			var hpIVs = calc.Stats.getHiddenPowerIVs(GENERATION, m[1]);
 			if (!hpIVs) continue; // some impossible type was specified, ignore
 
-			pokemon.ivs = pokemon.ivs || { hp: 31, at: 31, df: 31, sa: 31, sd: 31, sp: 31 };
-			pokemon.dvs = pokemon.dvs || { hp: 15, at: 15, df: 15, sa: 15, sd: 15, sp: 15 };
+			pokemon.ivs = pokemon.ivs || {hp: 31, at: 31, df: 31, sa: 31, sd: 31, sp: 31};
+			pokemon.dvs = pokemon.dvs || {hp: 15, at: 15, df: 15, sa: 15, sd: 15, sp: 15};
 			for (var stat in hpIVs) {
 				pokemon.ivs[calc.Stats.shortForm(stat)] = hpIVs[stat];
 				pokemon.dvs[calc.Stats.shortForm(stat)] = calc.Stats.IVToDV(hpIVs[stat]);
@@ -1078,7 +1078,7 @@ function createPokemon(pokeInfo) {
 		for (var i = 0; i < 4; i++) {
 			var moveName = moveNames[i];
 			var isCrit = $('.move-crit')[i].checked;
-			pokemonMoves.push(new calc.Move(gen, moves[moveName] ? moveName : "(No Move)", { ability: ability, item: item, isCrit: isCrit, }));
+			pokemonMoves.push(new calc.Move(gen, moves[moveName] ? moveName : "(No Move)", {ability: ability, item: item, isCrit: isCrit,}));
 		}
 
 		if (isRandoms) {
@@ -1209,7 +1209,7 @@ function createField() {
 		weather = $("input:radio[name='weather']:checked").val();
 		spikes = [~~$("input:radio[name='spikesL']:checked").val(), ~~$("input:radio[name='spikesR']:checked").val()];
 	}
-	var tspikes = [~~$("input:radio[name='tspikesL']:checked").val(), ~~$("input:radio[name='tspikesR']:checked").val()]
+	var tspikes = [~~$("input:radio[name='tspikesL']:checked").val(), ~~$("input:radio[name='tspikesR']:checked").val()];
 	var steelsurge = [$("#steelsurgeL").prop("checked"), $("#steelsurgeR").prop("checked")];
 	var vinelash = [$("#vinelashL").prop("checked"), $("#vinelashR").prop("checked")];
 	var wildfire = [$("#wildfireL").prop("checked"), $("#wildfireR").prop("checked")];
@@ -1331,7 +1331,7 @@ var RANDDEX = [
 ];
 var gen, genWasChanged, notation, pokedex, setdex, randdex, typeChart, moves, abilities, items, calcHP, calcStat, GENERATION;
 
-TR_NAMES = get_trainer_names()
+var TR_NAMES = get_trainer_names();
 
 $(".gen").change(function () {
 	/*eslint-disable */
@@ -1547,145 +1547,145 @@ function getTerrainEffects() {
 	var className = $(this).prop("className");
 	className = className.substring(0, className.indexOf(" "));
 	switch (className) {
-		case "type1":
-		case "type2":
-		case "teraType":
-		case "teraToggle":
-		case "item":
-			var id = $(this).closest(".poke-info").prop("id");
-			var terrainValue = $("input:checkbox[name='terrain']:checked").val();
-			if (terrainValue === "Electric") {
-				$("#" + id).find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#" + id)));
-			} else if (terrainValue === "Misty") {
-				$("#" + id).find(".status").prop("disabled", isPokeInfoGrounded($("#" + id)));
-			}
-			break;
-		case "ability":
-			// with autoset, ability change may cause terrain change, need to consider both sides
-			var terrainValue = $("input:checkbox[name='terrain']:checked").val();
-			if (terrainValue === "Electric") {
-				$("#p1").find(".status").prop("disabled", false);
-				$("#p2").find(".status").prop("disabled", false);
-				$("#p1").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p1")));
-				$("#p2").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p2")));
-			} else if (terrainValue === "Misty") {
-				$("#p1").find(".status").prop("disabled", isPokeInfoGrounded($("#p1")));
-				$("#p2").find(".status").prop("disabled", isPokeInfoGrounded($("#p2")));
-			} else {
-				$("#p1").find("[value='Asleep']").prop("disabled", false);
-				$("#p1").find(".status").prop("disabled", false);
-				$("#p2").find("[value='Asleep']").prop("disabled", false);
-				$("#p2").find(".status").prop("disabled", false);
-			}
-			break;
-		default:
-			$("input:checkbox[name='terrain']").not(this).prop("checked", false);
-			if ($(this).prop("checked") && $(this).val() === "Electric") {
-				// need to enable status because it may be disabled by Misty Terrain before.
-				$("#p1").find(".status").prop("disabled", false);
-				$("#p2").find(".status").prop("disabled", false);
-				$("#p1").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p1")));
-				$("#p2").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p2")));
-			} else if ($(this).prop("checked") && $(this).val() === "Misty") {
-				$("#p1").find(".status").prop("disabled", isPokeInfoGrounded($("#p1")));
-				$("#p2").find(".status").prop("disabled", isPokeInfoGrounded($("#p2")));
-			} else {
-				$("#p1").find("[value='Asleep']").prop("disabled", false);
-				$("#p1").find(".status").prop("disabled", false);
-				$("#p2").find("[value='Asleep']").prop("disabled", false);
-				$("#p2").find(".status").prop("disabled", false);
-			}
-			break;
+	case "type1":
+	case "type2":
+	case "teraType":
+	case "teraToggle":
+	case "item":
+		var id = $(this).closest(".poke-info").prop("id");
+		var terrainValue = $("input:checkbox[name='terrain']:checked").val();
+		if (terrainValue === "Electric") {
+			$("#" + id).find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#" + id)));
+		} else if (terrainValue === "Misty") {
+			$("#" + id).find(".status").prop("disabled", isPokeInfoGrounded($("#" + id)));
+		}
+		break;
+	case "ability":
+		// with autoset, ability change may cause terrain change, need to consider both sides
+		var terrainValue = $("input:checkbox[name='terrain']:checked").val();
+		if (terrainValue === "Electric") {
+			$("#p1").find(".status").prop("disabled", false);
+			$("#p2").find(".status").prop("disabled", false);
+			$("#p1").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p1")));
+			$("#p2").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p2")));
+		} else if (terrainValue === "Misty") {
+			$("#p1").find(".status").prop("disabled", isPokeInfoGrounded($("#p1")));
+			$("#p2").find(".status").prop("disabled", isPokeInfoGrounded($("#p2")));
+		} else {
+			$("#p1").find("[value='Asleep']").prop("disabled", false);
+			$("#p1").find(".status").prop("disabled", false);
+			$("#p2").find("[value='Asleep']").prop("disabled", false);
+			$("#p2").find(".status").prop("disabled", false);
+		}
+		break;
+	default:
+		$("input:checkbox[name='terrain']").not(this).prop("checked", false);
+		if ($(this).prop("checked") && $(this).val() === "Electric") {
+			// need to enable status because it may be disabled by Misty Terrain before.
+			$("#p1").find(".status").prop("disabled", false);
+			$("#p2").find(".status").prop("disabled", false);
+			$("#p1").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p1")));
+			$("#p2").find("[value='Asleep']").prop("disabled", isPokeInfoGrounded($("#p2")));
+		} else if ($(this).prop("checked") && $(this).val() === "Misty") {
+			$("#p1").find(".status").prop("disabled", isPokeInfoGrounded($("#p1")));
+			$("#p2").find(".status").prop("disabled", isPokeInfoGrounded($("#p2")));
+		} else {
+			$("#p1").find("[value='Asleep']").prop("disabled", false);
+			$("#p1").find(".status").prop("disabled", false);
+			$("#p2").find("[value='Asleep']").prop("disabled", false);
+			$("#p2").find(".status").prop("disabled", false);
+		}
+		break;
 	}
 }
 
 function loadDefaultLists() {
-    $(".set-selector").select2({
-        formatResult: function (object) {
-            if ($("#randoms").prop("checked")) {
-                return object.pokemon;
-            } else {
-                return object.set ? ("&nbsp;&nbsp;&nbsp;" + object.set) : ("<b>" + object.text + "</b>");
-            }
-        },
-        query: function (query) {
-            var pageSize = 30;
-            var results = [];
-            var options = getSetOptions();
-            for (var i = 0; i < options.length; i++) {
-                var option = options[i];
-                var pokeName = option.pokemon.toUpperCase();
-                var setName = option.set ? option.set.toUpperCase() : "";
-                var tokens = query.term ? query.term.toUpperCase().split(" ") : [];
-                var matchesPoke = !tokens.length || tokens.every(function (term) {
-                    return pokeName.indexOf(term) === 0 || pokeName.indexOf("-" + term) >= 0 || pokeName.indexOf(" " + term) >= 0;
-                });
-                var matchesSet = !!option.set && tokens.length && tokens.every(function (term) {
-                    return setName.indexOf(term) === 0 || setName.indexOf("-" + term) >= 0 || setName.indexOf(" " + term) >= 0;
-                });
-                if (!query.term || matchesPoke || matchesSet) {
-                    if ($("#randoms").prop("checked")) {
-                        if (option.id) results.push(option);
-                    } else {
-                        results.push(option);
-                    }
-                }
-            }
-            // If searching, deduplicate by set name when matching by set (trainer/party), and pick the first mon (smallest index)
-            if (query.term && !$("#randoms").prop("checked")) {
-                var tokens = query.term.toUpperCase().split(" ");
-                var bySetBest = {};
-                var seenBestId = {};
-                for (var r = 0; r < results.length; r++) {
-                    var opt = results[r];
-                    var setNameUpper = opt.set ? opt.set.toUpperCase() : "";
-                    if (!opt.set || setNameUpper === "BLANK SET") continue; // don't dedupe headers or Blank Set
-                    var matchesSet = tokens.every(function (term) {
-                        return setNameUpper.indexOf(term) === 0 || setNameUpper.indexOf("-" + term) >= 0 || setNameUpper.indexOf(" " + term) >= 0;
-                    });
-                    if (!matchesSet) continue;
-                    var idx = Infinity;
-                    try {
-                        if (window.setdex && setdex[opt.pokemon] && setdex[opt.pokemon][opt.set] && typeof setdex[opt.pokemon][opt.set].index !== 'undefined') {
-                            idx = setdex[opt.pokemon][opt.set].index;
-                        }
-                    } catch (e) { /* ignore lookup issues */ }
-                    if (!(setNameUpper in bySetBest) || idx < bySetBest[setNameUpper].idx) {
-                        bySetBest[setNameUpper] = { idx: idx, option: opt };
-                    }
-                }
-                if (Object.keys(bySetBest).length) {
-                    var filtered = [];
-                    var chosenIds = {};
-                    for (var r2 = 0; r2 < results.length; r2++) {
-                        var opt2 = results[r2];
-                        if (opt2.set) {
-                            var setUpper = opt2.set.toUpperCase();
-                            if (bySetBest[setUpper]) {
-                                var bestOpt = bySetBest[setUpper].option;
-                                if (!chosenIds[setUpper]) {
-                                    filtered.push(bestOpt);
-                                    chosenIds[setUpper] = true;
-                                }
-                                // skip additional entries for this set
-                                continue;
-                            }
-                        }
-                        // keep non-set matches and headers as-is
-                        filtered.push(opt2);
-                    }
-                    results = filtered;
-                }
-            }
-            query.callback({
-                results: results.slice((query.page - 1) * pageSize, query.page * pageSize),
-                more: results.length >= query.page * pageSize
-            });
-        },
-        initSelection: function (element, callback) {
-            callback(getFirstValidSetOption());
-        }
-    });
+	$(".set-selector").select2({
+		formatResult: function (object) {
+			if ($("#randoms").prop("checked")) {
+				return object.pokemon;
+			} else {
+				return object.set ? ("&nbsp;&nbsp;&nbsp;" + object.set) : ("<b>" + object.text + "</b>");
+			}
+		},
+		query: function (query) {
+			var pageSize = 30;
+			var results = [];
+			var options = getSetOptions();
+			for (var i = 0; i < options.length; i++) {
+				var option = options[i];
+				var pokeName = option.pokemon.toUpperCase();
+				var setName = option.set ? option.set.toUpperCase() : "";
+				var tokens = query.term ? query.term.toUpperCase().split(" ") : [];
+				var matchesPoke = !tokens.length || tokens.every(function (term) {
+					return pokeName.indexOf(term) === 0 || pokeName.indexOf("-" + term) >= 0 || pokeName.indexOf(" " + term) >= 0;
+				});
+				var matchesSet = !!option.set && tokens.length && tokens.every(function (term) {
+					return setName.indexOf(term) === 0 || setName.indexOf("-" + term) >= 0 || setName.indexOf(" " + term) >= 0;
+				});
+				if (!query.term || matchesPoke || matchesSet) {
+					if ($("#randoms").prop("checked")) {
+						if (option.id) results.push(option);
+					} else {
+						results.push(option);
+					}
+				}
+			}
+			// If searching, deduplicate by set name when matching by set (trainer/party), and pick the first mon (smallest index)
+			if (query.term && !$("#randoms").prop("checked")) {
+				var tokens = query.term.toUpperCase().split(" ");
+				var bySetBest = {};
+				var seenBestId = {};
+				for (var r = 0; r < results.length; r++) {
+					var opt = results[r];
+					var setNameUpper = opt.set ? opt.set.toUpperCase() : "";
+					if (!opt.set || setNameUpper === "BLANK SET") continue; // don't dedupe headers or Blank Set
+					var matchesSet = tokens.every(function (term) {
+						return setNameUpper.indexOf(term) === 0 || setNameUpper.indexOf("-" + term) >= 0 || setNameUpper.indexOf(" " + term) >= 0;
+					});
+					if (!matchesSet) continue;
+					var idx = Infinity;
+					try {
+						if (window.setdex && setdex[opt.pokemon] && setdex[opt.pokemon][opt.set] && typeof setdex[opt.pokemon][opt.set].index !== 'undefined') {
+							idx = setdex[opt.pokemon][opt.set].index;
+						}
+					} catch (e) { /* ignore lookup issues */ }
+					if (!(setNameUpper in bySetBest) || idx < bySetBest[setNameUpper].idx) {
+						bySetBest[setNameUpper] = {idx: idx, option: opt};
+					}
+				}
+				if (Object.keys(bySetBest).length) {
+					var filtered = [];
+					var chosenIds = {};
+					for (var r2 = 0; r2 < results.length; r2++) {
+						var opt2 = results[r2];
+						if (opt2.set) {
+							var setUpper = opt2.set.toUpperCase();
+							if (bySetBest[setUpper]) {
+								var bestOpt = bySetBest[setUpper].option;
+								if (!chosenIds[setUpper]) {
+									filtered.push(bestOpt);
+									chosenIds[setUpper] = true;
+								}
+								// skip additional entries for this set
+								continue;
+							}
+						}
+						// keep non-set matches and headers as-is
+						filtered.push(opt2);
+					}
+					results = filtered;
+				}
+			}
+			query.callback({
+				results: results.slice((query.page - 1) * pageSize, query.page * pageSize),
+				more: results.length >= query.page * pageSize
+			});
+		},
+		initSelection: function (element, callback) {
+			callback(getFirstValidSetOption());
+		}
+	});
 }
 
 function allPokemon(selector) {
@@ -1731,61 +1731,62 @@ function loadCustomList(id) {
 }
 
 function get_trainer_names() {
-	var all_poks = SETDEX_SS
-	var trainer_names = []
+	var all_poks = SETDEX_SS;
+	var trainer_names = [];
 
-	for (const [pok_name, poks] of Object.entries(all_poks)) {
+	for (const pok_name of Object.keys(all_poks)) {
+		var poks = all_poks[pok_name];
 		var pok_tr_names = Object.keys(poks);
 		var monName = pok_name;
 		if (pok_name.includes("Vivillon")) { monName = "Vivillon"; }
-		for (i in pok_tr_names) {
-			var index = (poks[pok_tr_names[i]]["index"])
-			var trainer_name = pok_tr_names[i]
-			trainer_names.push(`[${index}]${monName} (${trainer_name})`)
+		for (var i in pok_tr_names) {
+			var index = (poks[pok_tr_names[i]]["index"]);
+			var trainer_name = pok_tr_names[i];
+			trainer_names.push(`[${index}]${monName} (${trainer_name})`);
 		}
 	}
-	return trainer_names
+	return trainer_names;
 }
 function addBoxed(poke) {
 	if (document.getElementById(`${poke.name}${poke.nameProp}`)) {
 		//nothing to do it already exist
-		return
+		return;
 	}
 	var newPoke = document.createElement("img");
-	newPoke.id = `${poke.name}${poke.nameProp}`
+	newPoke.id = `${poke.name}${poke.nameProp}`;
 	newPoke.className = "trainer-pok left-side";
 	newPoke.src = getSrcImgPokemon(poke);
-	newPoke.dataset.id = `${poke.name} (${poke.nameProp})`
+	newPoke.dataset.id = `${poke.name} (${poke.nameProp})`;
 	newPoke.addEventListener("dragstart", dragstart_handler);
-	$('#box-poke-list')[0].appendChild(newPoke)
+	$('#box-poke-list')[0].appendChild(newPoke);
 }
 
 function getSrcImgPokemon(poke) {
 	//edge case
 	if (!poke) {
-		return
+		return;
 	}
 	if (poke.name == "Aegislash-Shield") {
-		return `https://raw.githubusercontent.com/May8th1995/sprites/master/Aegislash.png`
+		return `https://raw.githubusercontent.com/May8th1995/sprites/master/Aegislash.png`;
 	} else {
-		return `https://raw.githubusercontent.com/May8th1995/sprites/master/${poke.name}.png`
+		return `https://raw.githubusercontent.com/May8th1995/sprites/master/${poke.name}.png`;
 	}
 }
 
 function get_trainer_poks(trainer_name) {
-	var true_name = trainer_name.split("(")[1].split("\n")[0].trim()
-	window.CURRENT_TRAINER = true_name.substring(0, true_name.length -1);
-	var matches = []
-	for (i in TR_NAMES) {
+	var true_name = trainer_name.split("(")[1].split("\n")[0].trim();
+	window.CURRENT_TRAINER = true_name.substring(0, true_name.length - 1);
+	var matches = [];
+	for (var i in TR_NAMES) {
 		if (TR_NAMES[i].includes(true_name)) {
-			matches.push(TR_NAMES[i])
+			matches.push(TR_NAMES[i]);
 		}
 	}
-	return matches
+	return matches;
 }
 
 function topPokemonIcon(fullname, node) {
-	var mon = { name: fullname.split(" (")[0] };
+	var mon = {name: fullname.split(" (")[0]};
 	var src = getSrcImgPokemon(mon);
 	node.src = src;
 	// The card's title and sprite: the Pokémon's name (no set or trainer), linking to its Smogon page.
@@ -1795,7 +1796,7 @@ function topPokemonIcon(fullname, node) {
 }
 
 function isNamed(moveName, ...names) {
-    return names.includes(moveName);
+	return names.includes(moveName);
 }
 
 function hasMove(affectedMoves, aiMoves) {
@@ -1807,7 +1808,7 @@ function hasMove(affectedMoves, aiMoves) {
 
 function getMoveNames(side) {
 	let moveNames = [];
-	$(`#${side} .i-f-o-move div.move-selector a.select2-choice span.select2-chosen`).each(function() { moveNames.push($(this).text())}); // trust the process
+	$(`#${side} .i-f-o-move div.move-selector a.select2-choice span.select2-chosen`).each(function () { moveNames.push($(this).text());}); // trust the process
 	return moveNames;
 }
 
@@ -1820,7 +1821,7 @@ function setAiOptionAndDisclaimVisibility(side) {
 function setAiOptionVisibility(moveNames) {
 	// console.log(moveNames);
 	hideAiOptions();
-	
+
 	// if Stealth Rocks, Spikes, Toxic Spikes, Sticky Web, Fake Out, Or Encore
 	// first turn out checkbox needs made available
 	if (hasMove(["Stealth Rock", "Spikes", "Toxic Spikes", "Sticky Web", "Fake Out", "Encore", "First Impression"], moveNames)) {
@@ -1839,7 +1840,7 @@ function setAiOptionVisibility(moveNames) {
 		if (!isNamed("Memento", ...moveNames)) {
 			$("#playerLastMonOpt").show();
 		}
-		
+
 		showAiOptionsDiv();
 		$("#lastMonOpt").show();
 	}
@@ -1892,7 +1893,7 @@ function setAiOptionVisibility(moveNames) {
 		$("#protectDisincentiveOpt").show();
 		$("#protectLastOpt").show();
 		$("#protectLastTwoOpt").show();
-	}	
+	}
 }
 
 function setDisclaimVisibility(moveNames) {
@@ -1952,7 +1953,7 @@ $(document).on('click', '.right-side', function () {
 	$('.opposing').val(set);
 	$('input.opposing').prop('title', $(this).prop('title').split("]")[0].slice(1));
 	$('.opposing').change();
-	topPokemonIcon(baseName ? baseName + " (" + set.substring(set.indexOf("(") + 1) : set, $("#p2mon")[0])
+	topPokemonIcon(baseName ? baseName + " (" + set.substring(set.indexOf("(") + 1) : set, $("#p2mon")[0]);
 	var displayName = baseName ? baseName + " (" + set.substring(set.indexOf("(") + 1) : set;
 	$('.opposing').siblings('.select2-container').find('.select2-chosen').text(displayName);
 	setAiOptionAndDisclaimVisibility('p2');
@@ -1973,38 +1974,37 @@ $(document).on('click', '.right-side', function () {
 		var trainerName = set.substring(set.indexOf("(") + 1, set.lastIndexOf(")"));
 		if (trainerName.includes("Trainer Rival")) { trainerName = "Pokemon Trainer May"; }
 		var mbaKey = Object.keys(MEGA_BASE_ABILITIES).find(k => trainerName.includes(k)) || trainerName;
-		var baseAbility = (MEGA_BASE_ABILITIES[mbaKey] && MEGA_BASE_ABILITIES[mbaKey][baseName])
-			|| (basePokemon && basePokemon.ab)
-			|| "";
+		var baseAbility = (MEGA_BASE_ABILITIES[mbaKey] && MEGA_BASE_ABILITIES[mbaKey][baseName]) ||
+			(basePokemon && basePokemon.ab) ||
+			"";
 		pokeObj.find(".ability").val(baseAbility).keyup();
 	}
 	window.NO_CALC = prevNoCalc;
 	if (!prevNoCalc && typeof performCalculations === 'function') performCalculations();
-})
+});
 
 $(document).on('click', '.left-side', function () {
 	var set = $(this).attr('data-id');
-	topPokemonIcon(set, $("#p1mon")[0])
+	topPokemonIcon(set, $("#p1mon")[0]);
 	$('.player').val(set);
 	$('.player').change();
 	$('.player .select2-chosen').text(set);
-})
+});
 
 $(document).on('change', '#p2 .i-f-o-move select.move-selector', function () {
 	setAiOptionAndDisclaimVisibility('p2');
-})
+});
 
-$(document).on('change', '#p1, #fieldInfo, #p2', function() {
-	setDisclaimVisibility(getMoveNames('p2'), );
-})
+$(document).on('change', '#p1, #fieldInfo, #p2', function () {
+	setDisclaimVisibility(getMoveNames('p2'),);
+});
 
 //select first mon of the box when loading
 
 
-
 function selectFirstMon() {
 	var pMons = document.getElementsByClassName("trainer-pok left-side");
-	let set = pMons[i].getAttribute("data-id");
+	let set = pMons[0].getAttribute("data-id");
 	$('.player').val(set);
 	$('.player').change();
 	$('.player .select2-chosen').text(set);
@@ -2012,19 +2012,20 @@ function selectFirstMon() {
 
 function selectTrainer(value) {
 	localStorage.setItem("lasttimetrainer", value);
-	all_poks = SETDEX_SS;
+	var all_poks = SETDEX_SS;
 
 	var prevNoCalc = window.NO_CALC;
 	window.NO_CALC = true;
 
-	// if ai option for display 
+	// if ai option for display
 
-	for (const [pok_name, poks] of Object.entries(all_poks)) {
-		var pok_tr_names = Object.keys(poks)
+	for (const pok_name of Object.keys(all_poks)) {
+		var poks = all_poks[pok_name];
+		var pok_tr_names = Object.keys(poks);
 		var monName = pok_name;
 		if (pok_name.includes("Vivillon")) { monName = "Vivillon"; }
-		for (i in pok_tr_names) {
-			var index = (poks[pok_tr_names[i]]["index"])
+		for (var i in pok_tr_names) {
+			var index = (poks[pok_tr_names[i]]["index"]);
 			if (index == value) {
 				var set = `${monName} (${pok_tr_names[i]})`;
 				$('.opposing').val(set);
@@ -2038,35 +2039,35 @@ function selectTrainer(value) {
 }
 
 function nextTrainer() {
-	var string = ($(".trainer-pok-list-opposing")).html()
-	var initialSplit = string.split("[")
-	if (initialSplit.length < 2) return
-	var value = parseInt(initialSplit[initialSplit.length - 2].split("]")[0]) + 1
-	selectTrainer(value)
+	var string = ($(".trainer-pok-list-opposing")).html();
+	var initialSplit = string.split("[");
+	if (initialSplit.length < 2) return;
+	var value = parseInt(initialSplit[initialSplit.length - 2].split("]")[0]) + 1;
+	selectTrainer(value);
 }
 
 function previousTrainer() {
 	var string = ($(".trainer-pok-list-opposing")).html();
 	if (!string.includes("[")) return;
 	var value = parseInt(string.split("]")[0].split("[")[1]) - 1;
-	selectTrainer(value)
+	selectTrainer(value);
 }
 
 function resetTrainer() {
-	if (confirm(`Are you sure you want to reset? This will clear all imported sets and change your current trainer back to Younger Calvin. This cannot be undone.`)){
+	if (confirm(`Are you sure you want to reset? This will clear all imported sets and change your current trainer back to Younger Calvin. This cannot be undone.`)) {
 		selectTrainer(1);
 		localStorage.removeItem("customsets");
 		$(allPokemon("#importedSetsOptions")).hide();
 		loadDefaultLists();
-		for (let zone of document.getElementsByClassName("dropzone")){
-			zone.innerHTML="";
+		for (let zone of document.getElementsByClassName("dropzone")) {
+			zone.innerHTML = "";
 		}
 	}
-	
+
 }
 
 
-function HideShowCCSettings(){
+function HideShowCCSettings() {
 	$('#show-cc')[0].toggleAttribute("hidden");
 	$('#hide-cc')[0].toggleAttribute("hidden");
 	$('#refr-cc')[0].toggleAttribute("hidden");
@@ -2074,11 +2075,11 @@ function HideShowCCSettings(){
 	$('#cc-sets')[0].toggleAttribute("hidden");
 }
 
-function colorCodeUpdate(){
+function colorCodeUpdate() {
 	var speCheck = document.getElementById("cc-spe-border").checked;
 	var ohkoCheck = document.getElementById("cc-ohko-color").checked;
-	if (!speCheck && !ohkoCheck){
-		return
+	if (!speCheck && !ohkoCheck) {
+		return;
 	}
 	var pMons = document.getElementsByClassName("trainer-pok left-side");
 	// i calc here to alleviate some calculation
@@ -2087,13 +2088,11 @@ function colorCodeUpdate(){
 	for (let i = 0; i < pMons.length; i++) {
 		let set = pMons[i].getAttribute("data-id");
 		let idColor = calculationsColors(set, p2);
-		if (speCheck && ohkoCheck){
+		if (speCheck && ohkoCheck) {
 			pMons[i].className = `trainer-pok left-side mon-speed-${idColor.speed} mon-dmg-${idColor.code}`;
-		}
-		else if (speCheck){
+		} else if (speCheck) {
 			pMons[i].className = `trainer-pok left-side mon-speed-${idColor.speed}`;
-		}
-		else if (ohkoCheck){
+		} else if (ohkoCheck) {
 			pMons[i].className = `trainer-pok left-side mon-dmg-${idColor.code}`;
 		}
 
@@ -2104,26 +2103,26 @@ function colorCodeUpdate(){
 	if (p1monEl && p1monEl.src && colorCodeMonHeader && colorCodeMonHeader.checked) {
 		try {
 			var p1Color = calculationsColors($("#p1"), p2);
-			if (speCheck && ohkoCheck){
+			if (speCheck && ohkoCheck) {
 				p1monEl.className = `mon-speed-${p1Color.speed} mon-dmg-${p1Color.code}`;
-			} else if (speCheck){
+			} else if (speCheck) {
 				p1monEl.className = `mon-speed-${p1Color.speed}`;
-			} else if (ohkoCheck){
+			} else if (ohkoCheck) {
 				p1monEl.className = `mon-dmg-${p1Color.code}`;
 			}
-		} catch(e) {}
+		} catch (e) {}
 	}
 }
-function showColorCodes(){
+function showColorCodes() {
 	colorCodeUpdate();
 	HideShowCCSettings();
 }
 
-function refreshColorCode(){
+function refreshColorCode() {
 	colorCodeUpdate();
 }
 
-function hideColorCodes(){
+function hideColorCodes() {
 	var pMons = document.getElementsByClassName("trainer-pok left-side");
 	for (let i = 0; i < pMons.length; i++) {
 		pMons[i].className = "trainer-pok left-side";
@@ -2133,35 +2132,32 @@ function hideColorCodes(){
 	HideShowCCSettings();
 }
 
-function toggleInfoColorCode(){
+function toggleInfoColorCode() {
 	document.getElementById("info-cc-field").toggleAttribute("hidden");
 }
 
 function TrashPokemon() {
 	var maybeMultiple = document.getElementById("trash-box").getElementsByClassName("trainer-pok");
-	if (maybeMultiple.length == 0){
+	if (maybeMultiple.length == 0) {
 		return; //nothing to delete
 	}
-	var numberPKM = maybeMultiple.length > 1 ? `${maybeMultiple.length} Pokemon(s)` : "this Pokemon"; 
+	var numberPKM = maybeMultiple.length > 1 ? `${maybeMultiple.length} Pokemon(s)` : "this Pokemon";
 	var yes = confirm(`do you really want to remove ${numberPKM}?`);
 	if (!yes) {
 		return;
 	}
 	var customSets = JSON.parse(localStorage.customsets);
-	var length= maybeMultiple.length;
-	for( let i = 0; i<length; i++){
+	var length = maybeMultiple.length;
+	for (let i = 0; i < length; i++) {
 		var pokeTrashed = maybeMultiple[i];
 		var name = pokeTrashed.getAttribute("data-id").split(" (")[0];
 		delete customSets[name];
 	}
-	document.getElementById("trash-box").innerHTML="";
+	document.getElementById("trash-box").innerHTML = "";
 	localStorage.setItem("customsets", JSON.stringify(customSets));
 	$('#box-poke-list')[0].click();
 	//switch to the next pokemon automatically
-	
-}
-function RemoveAllPokemon() {
-	document.getEle
+
 }
 function allowDrop(ev) {
 	ev.preventDefault();
@@ -2176,20 +2172,16 @@ function drop(ev) {
 	ev.preventDefault();
 	if (ev.target.classList.contains("dropzone")) {
 		pokeDragged.parentNode.removeChild(pokeDragged);
-		ev.target.appendChild(pokeDragged);	
-	}
-	// if it's a pokemon
-	else if(ev.target.classList.contains("left-side")) {
+		ev.target.appendChild(pokeDragged);
+	} else if (ev.target.classList.contains("left-side")) { // if it's a pokemon
 		//And if a sibling switch them
-		if(ev.target.parentNode == pokeDragged.parentNode){
+		if (ev.target.parentNode == pokeDragged.parentNode) {
 			let prev1 = ev.target.previousSibling || ev.target;
 			let prev2 = pokeDragged.previousSibling || pokeDragged;
 
 			prev1.after(pokeDragged);
 			prev2.after(ev.target);
-		}
-		//if not just append to the box it belongs
-		else{
+		} else { // if not, just append to the box it belongs
 			let prev1 = ev.target.previousSibling || ev.target;
 			prev1.after(pokeDragged);
 		}
@@ -2205,15 +2197,15 @@ function handleDragLeave(ev) {
 	ev.target.classList.remove('over');
 }
 
-function SpeedBorderSetsChange(ev){
+function SpeedBorderSetsChange(ev) {
 	var monImgs = document.getElementsByClassName("left-side");
-	if (ev.target.checked){
-		for (let monImg of monImgs){
-			monImg.classList.remove("mon-speed-none")
+	if (ev.target.checked) {
+		for (let monImg of monImgs) {
+			monImg.classList.remove("mon-speed-none");
 		}
-	}else{
-		for (let monImg of monImgs){
-			monImg.classList.add("mon-speed-none")
+	} else {
+		for (let monImg of monImgs) {
+			monImg.classList.add("mon-speed-none");
 		}
 	}
 	var p1monEl = document.getElementById("p1mon");
@@ -2226,15 +2218,15 @@ function SpeedBorderSetsChange(ev){
 	}
 }
 
-function ColorCodeSetsChange(ev){
+function ColorCodeSetsChange(ev) {
 	var monImgs = document.getElementsByClassName("left-side");
-	if (ev.target.checked){
-		for (let monImg of monImgs){
-			monImg.classList.remove("mon-dmg-none")
+	if (ev.target.checked) {
+		for (let monImg of monImgs) {
+			monImg.classList.remove("mon-dmg-none");
 		}
-	}else{
-		for (let monImg of monImgs){
-			monImg.classList.add("mon-dmg-none")
+	} else {
+		for (let monImg of monImgs) {
+			monImg.classList.add("mon-dmg-none");
 		}
 	}
 	var p1monEl = document.getElementById("p1mon");
@@ -2246,22 +2238,22 @@ function ColorCodeSetsChange(ev){
 		}
 	}
 }
-function setupSideCollapsers(){
-	var applyF = (btns) => {
+function setupSideCollapsers() {
+	var applyF = btns => {
 		for (var i = 0; i < btns.length; i++) {
 			let btn = btns[i];
 			btn.cum = btn.offsetHeight;
 			btn.sisterEl = document.getElementsByClassName(btn.getAttribute("data-set"))[0];
-			btn.prevEl = btns[i-1] || null;
-			if (btn.prevEl){
-				btn.cum += btn.prevEl.cum
-			}else{
+			btn.prevEl = btns[i - 1] || null;
+			if (btn.prevEl) {
+				btn.cum += btn.prevEl.cum;
+			} else {
 				btn.cum = 0;
 			}
-			btn.nextEl = btns[i+1] || null;
-			btn.onclick = sideCollapsersCorrection
+			btn.nextEl = btns[i + 1] || null;
+			btn.onclick = sideCollapsersCorrection;
 		}
-	}
+	};
 	var leftBtns = document.getElementsByClassName("l-side-button");
 	var rigtBtns = document.getElementsByClassName("r-side-button");
 	applyF(leftBtns);
@@ -2270,68 +2262,67 @@ function setupSideCollapsers(){
 		readjust the left buttons
 		Because i couldn't find a proper way to do it with css
 	*/
-	for(let btn of leftBtns){
+	for (let btn of leftBtns) {
 		btn.style.left = "-" + btn.offsetWidth + "px";
 	}
 	leftBtns[0].onclick();
 	rigtBtns[0].onclick();
 }
-function sideCollapsersCorrection(ev){
-	if (ev){
+function sideCollapsersCorrection(ev) {
+	if (ev) {
 		var arrow = ev.target.children[0] || ev.target.parentNode.children[0];
 		collapseArrow(arrow);
 	}
 	var node = this;
-	if (node.tagName != "BUTTON"){
+	if (node.tagName != "BUTTON") {
 		node = this.target.parentNode;
 	}
 	var prev = node.prevEl;
 	var offset = node.sisterEl.offsetTop;
 	var relativeHeight = node.parentNode.offsetTop;
-	if(prev){
+	if (prev) {
 		//since the position is absolute, this will prevent from eating fellows.
-		var prevLowPos = prev.offsetTop + prev.offsetHeight; - relativeHeight ;
-		if(offset==0){// collapsed
+		var prevLowPos = prev.offsetTop + prev.offsetHeight;
+		if (offset == 0) {// collapsed
 			offset = prevLowPos;
-		}else{// standing
+		} else {// standing
 			offset = offset - relativeHeight;
-			if (offset < prevLowPos){
+			if (offset < prevLowPos) {
 				offset = prevLowPos;
 			}
 		}
-	}else{
-		if(offset==0){// collapsed
+	} else {
+		if (offset == 0) {// collapsed
 			offset = node.offsetTop;
-		}else{// standing
+		} else {// standing
 			offset = offset - relativeHeight;
 		}
 	}
-	node.style.top = offset + "px"
+	node.style.top = offset + "px";
 	//propagate to next buttons
-	if(node.nextEl){
-		node.nextEl.onclick()
+	if (node.nextEl) {
+		node.nextEl.onclick();
 	}
 }
-function collapseArrow(arrow){
+function collapseArrow(arrow) {
 	var arrBtn = arrow.parentNode;
 	var target = arrBtn.getAttribute("data-set");
-	for (let div of document.getElementsByClassName(target)){
+	for (let div of document.getElementsByClassName(target)) {
 		div.toggleAttribute("hidden");
 	}
-	if (arrBtn.classList.contains("l-side-button")){
-		if (arrow.classList.contains("arrowdown")){
+	if (arrBtn.classList.contains("l-side-button")) {
+		if (arrow.classList.contains("arrowdown")) {
 			arrow.classList.remove("arrowdown");
 			arrow.classList.add("arrowright");
-		}else{
+		} else {
 			arrow.classList.remove("arrowright");
 			arrow.classList.add("arrowdown");
 		}
-	}
-	else if (arrBtn.classList.contains("r-side-button")){
-		if (arrow.classList.contains("arrowdown")){
+	} else if (arrBtn.classList.contains("r-side-button")) {
+		if (arrow.classList.contains("arrowdown")) {
 			arrow.classList.remove("arrowdown");
 			arrow.classList.add("arrowleft");
-		}else{
+		} else {
 			arrow.classList.remove("arrowleft");
 			arrow.classList.add("arrowdown");
 		}
@@ -2365,7 +2356,7 @@ function showAiOptionsDiv() {
 	if ($("#disableAiMovePercentage").is(":checked")) {
 		return;
 	}
-	
+
 	$("#aiOptions").show();
 	$("#aiOptions .row").show();
 }
@@ -2443,8 +2434,8 @@ $(document).ready(function () {
 	$('#trash-pok').click(TrashPokemon);
 	$('#cc-spe-border').change(SpeedBorderSetsChange);
 	$('#cc-ohko-color').change(ColorCodeSetsChange);
-	$('#cc-spe-border')[0].checked=true;
-	$('#cc-ohko-color')[0].checked=true;
+	$('#cc-spe-border')[0].checked = true;
+	$('#cc-ohko-color')[0].checked = true;
 	$(document).on("change", "#colorCodeMonHeader", function () {
 		if (!this.checked) {
 			document.getElementById("p1mon").className = "";
@@ -2455,10 +2446,10 @@ $(document).ready(function () {
 	$('#singles-format').click(updateSingleDoublesIcon);
 	$('#doubles-format').click(updateSingleDoublesIcon);
 	for (let dropzone of document.getElementsByClassName("dropzone")) {
-		dropzone.ondragenter=handleDragEnter;
-		dropzone.ondragleave=handleDragLeave;
-		dropzone.ondrop=drop;
-		dropzone.ondragover=allowDrop;
+		dropzone.ondragenter = handleDragEnter;
+		dropzone.ondragleave = handleDragLeave;
+		dropzone.ondrop = drop;
+		dropzone.ondragover = allowDrop;
 	}
 
 	// right-click a mon to toggle between team and box
@@ -2473,12 +2464,12 @@ $(document).ready(function () {
 	//select last trainer
 	let last = localStorage.getItem("lasttimetrainer");
 	if (last != "") {
-		selectTrainer(parseInt(last, 10));
-	};
+		selectTrainer(parseInt(last));
+	}
 
 	// set crit checkboxes to align their values
 	/* Crits on the top of the screen */
-	$(".top-crit").change(function() {
+	$(".top-crit").change(function () {
 		const idSuffix = this.id.substr(this.id.length - 2);
 		if ($(`#crit${idSuffix}`).is(":checked") != this.checked) {
 			$(`#crit${idSuffix}`).click();
@@ -2488,7 +2479,7 @@ $(document).ready(function () {
 		$(`#resultMove${idSuffix}`).click();
 	});
 
-	$(".move-crit").change(function() {
+	$(".move-crit").change(function () {
 		const idSuffix = this.id.substr(this.id.length - 2);
 		if ($(`#critTop${idSuffix}`).is(":checked") != this.checked) {
 			$(`#critTop${idSuffix}`).click();
@@ -2501,7 +2492,7 @@ $(document).ready(function () {
 	// set changelog text
 	for (var changeLogLine of CHANGELOG) {
 		$("#changelog-content-list")
-		.prepend(`<li><strong>v${changeLogLine.majorVersion}.${changeLogLine.minorVersion}.${changeLogLine.patchVersion}</strong> - ${changeLogLine.desc}</li>`)
+			.prepend(`<li><strong>v${changeLogLine.majorVersion}.${changeLogLine.minorVersion}.${changeLogLine.patchVersion}</strong> - ${changeLogLine.desc}</li>`);
 	}
 
 	const latestChangelogVersion = `${changeLogLine.majorVersion}.${changeLogLine.minorVersion}.${changeLogLine.patchVersion}`;
@@ -2513,8 +2504,8 @@ $(document).ready(function () {
 	}
 
 	$('#show-changelog').on('click', function () {
-      	showChangelog();
-    });
+		showChangelog();
+	});
 
 	$('.about-tab').on('click', function () {
 		showAboutTab(this.id);
@@ -2535,22 +2526,22 @@ $(document).ready(function () {
 		$('#fork-changelog').html('Couldn\'t load the changelog here. It\'s on GitHub: <a href="https://github.com/mfborman/syl-rnb-calc-refresh/blob/main/CHANGELOG.md" class="links-lighten" target="_blank" rel="noopener">CHANGELOG.md</a>');
 	});
 
-    $('#changelog-close, #changelog-overlay').on('click', function (e) {
-      if (e.target.id === 'changelog-close' || e.target.id === 'changelog-overlay') {
-        $('#changelog-overlay').fadeOut(200);
-      }
+	$('#changelog-close, #changelog-overlay').on('click', function (e) {
+		if (e.target.id === 'changelog-close' || e.target.id === 'changelog-overlay') {
+			$('#changelog-overlay').fadeOut(200);
+		}
 	  if (localStorage.getItem("lastChangelogVersion") !== latestChangelogVersion) {
-		localStorage.setItem("lastChangelogVersion", latestChangelogVersion);
+			localStorage.setItem("lastChangelogVersion", latestChangelogVersion);
 	  }
-    });
+	});
 
-    $('#massExport-close, #massExport-overlay').on('click', function (e) {
-      if (e.target.id === 'massExport-close' || e.target.id === 'massExport-overlay') {
-        $('#massExport-overlay').fadeOut(200);
-      }
-    });
+	$('#massExport-close, #massExport-overlay').on('click', function (e) {
+		if (e.target.id === 'massExport-close' || e.target.id === 'massExport-overlay') {
+			$('#massExport-overlay').fadeOut(200);
+		}
+	});
 
-	$("#showGauntlets").change(function() {
+	$("#showGauntlets").change(function () {
 		var $oppSel = $(".set-selector.opposing");
 		drawTrainers($oppSel.val(), true);
 	});

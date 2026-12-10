@@ -3,15 +3,15 @@ var RNB_HP_TYPES = ['Fighting', 'Flying', 'Poison', 'Ground', 'Rock', 'Bug', 'Gh
 var RNB_CURVE_FNS = {
 	0: function (n) { return Math.pow(n, 3); },
 	1: function (n) {
-		return n <= 50 ? Math.floor(((100 - n) * Math.pow(n, 3)) / 50)
-			: n <= 68 ? Math.floor(((150 - n) * Math.pow(n, 3)) / 100)
-			: n <= 98 ? Math.floor(Math.floor((1911 - 10 * n) / 3) * Math.pow(n, 3) / 500)
-			: Math.floor((160 - n) * Math.pow(n, 3) / 100);
+		return n <= 50 ? Math.floor(((100 - n) * Math.pow(n, 3)) / 50) :
+			n <= 68 ? Math.floor(((150 - n) * Math.pow(n, 3)) / 100) :
+				n <= 98 ? Math.floor(Math.floor((1911 - 10 * n) / 3) * Math.pow(n, 3) / 500) :
+					Math.floor((160 - n) * Math.pow(n, 3) / 100);
 	},
 	2: function (n) {
-		return n < 15 ? Math.floor((Math.floor((n + 1) / 3) + 24) * Math.pow(n, 3) / 50)
-			: n <= 36 ? Math.floor((n + 14) * Math.pow(n, 3) / 50)
-			: Math.floor((Math.floor(n / 2) + 32) * Math.pow(n, 3) / 50);
+		return n < 15 ? Math.floor((Math.floor((n + 1) / 3) + 24) * Math.pow(n, 3) / 50) :
+			n <= 36 ? Math.floor((n + 14) * Math.pow(n, 3) / 50) :
+				Math.floor((Math.floor(n / 2) + 32) * Math.pow(n, 3) / 50);
 	},
 	3: function (n) { return Math.floor((6 * Math.pow(n, 3)) / 5) - 15 * n * n + 100 * n - 140; },
 	4: function (n) { return Math.floor((4 * Math.pow(n, 3)) / 5); },
@@ -117,7 +117,7 @@ function parseSave(bytes) {
 	for (var p = 0; p < Math.floor(bytes.length / 0x1000); p++) {
 		var base = p * 0x1000;
 		if ((view.getUint32(base + 0xFF8, true) >>> 0) === 0x8012025) {
-			sectors.push({ id: view.getUint16(base + 0xFF4, true) >>> 0, counter: view.getUint32(base + 0xFFC, true) >>> 0, base: base });
+			sectors.push({id: view.getUint16(base + 0xFF4, true) >>> 0, counter: view.getUint32(base + 0xFFC, true) >>> 0, base: base});
 		}
 	}
 	if (!sectors.length) return null;
@@ -141,7 +141,7 @@ function parseSave(bytes) {
 	var storage = saveImportConcatBlocks(storageArr);
 	var sv = new DataView(sb1.buffer), st = new DataView(storage.buffer);
 
-	var mons = { party: [], box: [] };
+	var mons = {party: [], box: []};
 	var partyCount = Math.min(sv.getUint32(0x234, true) >>> 0, 6);
 	for (i = 0; i < partyCount; i++) {
 		var m = saveImportDecodeBoxMon(sv, 0x238 + i * 100);
@@ -167,8 +167,8 @@ function monToShowdown(m) {
 		'Ability: ' + ability,
 		'Level: ' + level,
 		nature + ' Nature',
-		'IVs: ' + m.ivs[0] + ' HP / ' + m.ivs[1] + ' Atk / ' + m.ivs[2] + ' Def / '
-			+ m.ivs[3] + ' SpA / ' + m.ivs[4] + ' SpD / ' + m.ivs[5] + ' Spe',
+		'IVs: ' + m.ivs[0] + ' HP / ' + m.ivs[1] + ' Atk / ' + m.ivs[2] + ' Def / ' +
+			m.ivs[3] + ' SpA / ' + m.ivs[4] + ' SpD / ' + m.ivs[5] + ' Spe',
 	];
 	for (var j = 0; j < 4; j++) {
 		var mv = RNB_MOVES[m.moves[j]];

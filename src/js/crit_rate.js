@@ -8,15 +8,15 @@ var highCritRatioMoveNames = [
 
 var critBlockingAbilities = [
 	"Shell Armor", "Battle Armor", "Magma Armor"
-]
+];
 
 var highCritRatioItems = [
 	"Razor Claw", "Scope Lens"
-]
+];
 
 function strMatch(s, ...matches) {
 	var match = false;
-	matches.forEach(function(m) {
+	matches.forEach(function (m) {
 		if (s == m) { match = true; }
 	});
 	return match;
@@ -32,9 +32,9 @@ function getCritRate(attacker, defender, aField, dField, moveIndex, honorCritFla
 	if (attackerNotInitialized || critBlocking || calc.getMoveIsStatus(moveName, move.bp)) { return 0; }
 	if (move.isCrit && honorCritFlag) { return 1; }
 
-	stages = [0.0625, 0.125, 0.5, 1];
+	const stages = [0.0625, 0.125, 0.5, 1];
 
-	boosts = 0;
+	let boosts = 0;
 
 	if (strMatch(move.originalName, ...highCritRatioMoveNames)) {
 		boosts++;
@@ -46,8 +46,8 @@ function getCritRate(attacker, defender, aField, dField, moveIndex, honorCritFla
 	if (attacker.name == "Chansey" && attacker.item == "Lucky Punch") { boosts += 2; }
 	if (aField.attackerSide.isFocusEnergy) { boosts += 2; }
 
-	boosts = Math.min(boosts, stages.length-1);
-	
+	boosts = Math.min(boosts, stages.length - 1);
+
 	// console.log(`returning ${stages[boosts]}`);
 	return stages[boosts];
 }
