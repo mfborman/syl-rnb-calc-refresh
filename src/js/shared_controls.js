@@ -2597,3 +2597,34 @@ $(document).on("mouseenter focusin", ".i-f-move, .i-f-o-move", function () {
 	if (info) link.attr("href", info.url);
 	else link.removeAttr("href");
 });
+// Field button hover text, keyed by the id of the input each button is a label for.
+// Multipliers are the ones the calc applies (e.g. terrain is 1.5x here); the rest is from Bulbapedia.
+var FIELD_TIPS = {
+	electric: "Grounded Pokémon's Electric moves do 1.5× damage.\nGrounded Pokémon can't fall asleep.\nRising Voltage has 2× power against grounded targets; Terrain Pulse turns Electric with 2× power.\nActivates Surge Surfer (2× Speed) and Quark Drive.",
+	grassy: "Grounded Pokémon's Grass moves do 1.5× damage.\nEarthquake, Bulldoze and Magnitude do half damage to grounded targets.\nGrounded Pokémon heal 1/16 of max HP each turn.\nGrassy Glide gets +1 priority; Terrain Pulse turns Grass with 2× power; Grass Pelt gives 1.5× Defense.",
+	misty: "Dragon moves do half damage to grounded targets.\nGrounded Pokémon can't get a status condition or be confused.\nMisty Explosion has 1.5× power; Terrain Pulse turns Fairy with 2× power.",
+	psychic: "Grounded Pokémon's Psychic moves do 1.5× damage.\nGrounded Pokémon can't be hit by priority moves.\nExpanding Force has 1.5× power and hits all foes; Terrain Pulse turns Psychic with 2× power.",
+	beads: "Lowers the Sp. Def of every Pokémon without Beads of Ruin by 25% (Defense under Wonder Room).",
+	tablets: "Lowers the Attack of every Pokémon without Tablets of Ruin by 25%.",
+	sword: "Lowers the Defense of every Pokémon without Sword of Ruin by 25% (Sp. Def under Wonder Room).",
+	vessel: "Lowers the Sp. Atk of every Pokémon without Vessel of Ruin by 25%.",
+	sun: "Fire moves do 1.5× damage; Water moves do half.\nSolar Beam and Solar Blade skip their charge turn; Weather Ball turns Fire with 2× power.\nThunder and Hurricane drop to 50% accuracy; nobody can be frozen.\nActivates Chlorophyll (2× Speed), Solar Power, Flower Gift, Protosynthesis, Leaf Guard and Dry Skin.\nSynthesis, Moonlight and Morning Sun heal 2/3 of max HP.",
+	rain: "Water moves do 1.5× damage; Fire moves do half.\nThunder and Hurricane never miss; Solar Beam and Solar Blade have half power; Weather Ball turns Water with 2× power.\nActivates Swift Swim (2× Speed), Rain Dish, Dry Skin and Hydration.\nSynthesis, Moonlight and Morning Sun heal 1/4 of max HP.",
+	sand: "Rock types get 1.5× Sp. Def (Gen 4 on).\nDeals 1/16 of max HP each turn, except to Rock, Ground and Steel types, Sand Veil, Sand Rush, Sand Force, Magic Guard, Overcoat and Safety Goggles.\nSolar Beam and Solar Blade have half power; Weather Ball turns Rock with 2× power.\nActivates Sand Rush (2× Speed), Sand Force (1.3× Rock, Ground and Steel moves) and Sand Veil.",
+	hail: "Deals 1/16 of max HP each turn, except to Ice types, Ice Body, Snow Cloak, Magic Guard, Overcoat and Safety Goggles.\nBlizzard never misses; Aurora Veil can be used.\nSolar Beam and Solar Blade have half power; Weather Ball turns Ice with 2× power.\nActivates Slush Rush (2× Speed), Ice Body (heals 1/16 each turn), Snow Cloak and Ice Face.",
+	snow: "Ice types get 1.5× Defense. Unlike hail, it deals no damage.\nBlizzard never misses; Aurora Veil can be used.\nSolar Beam and Solar Blade have half power; Weather Ball turns Ice with 2× power.\nActivates Slush Rush (2× Speed), Ice Body (heals 1/16 each turn), Snow Cloak and Ice Face.",
+	"harsh-sunshine": "Desolate Land's sun: does everything Sun does, but Water-type attacks fail instead of doing half damage.\nNo other weather can replace it: Sunny Day, Rain Dance, Sandstorm, Hail, Drizzle and the like fail.",
+	"heavy-rain": "Primordial Sea's rain: does everything Rain does, but Fire-type attacks fail instead of doing half damage.\nNo other weather can replace it: Sunny Day, Rain Dance, Sandstorm, Hail, Drought and the like fail.",
+	"strong-winds": "Delta Stream's winds: moves that would be super effective on Flying types (Electric, Ice, Rock) hit them for neutral damage.\nWeather Ball stays Normal-type at normal power.\nNo other weather can replace it.",
+	gscSun: "Fire moves do 1.5× damage; Water moves do half.\nSolar Beam skips its charge turn.\nThunder drops to 50% accuracy; Synthesis, Moonlight and Morning Sun heal twice as much.",
+	gscRain: "Water moves do 1.5× damage; Fire moves and Solar Beam do half.\nThunder never misses.",
+	gscSand: "Deals 1/8 of max HP each turn, except to Rock, Ground and Steel types.",
+	magicroom: "Every held item stops working: no Choice boosts, Life Orb, Eviolite, berries, Air Balloon and so on.\nFling and Natural Gift fail. Mega Stones still work.",
+	wonderroom: "Every Pokémon's Defense and Sp. Def stats swap; stat boosts and drops stay where they were.\nAlso swaps which stat Sword of Ruin and Beads of Ruin lower.",
+	trickroom: "Slower Pokémon move first within each priority bracket; higher-priority moves still go first.",
+	gravity: "Every move's accuracy is multiplied by 5/3 (about 1.67), except one-hit KO moves.\nEverything is grounded: Flying types, Levitate and Air Balloon lose their Ground immunity, and terrain affects them.\nFly, Bounce, Sky Drop, Jump Kick, High Jump Kick, Flying Press, Splash, Magnet Rise and Telekinesis can't be used.\nGrav Apple has 1.5× power."
+};
+$.each(FIELD_TIPS, function (id, tip) {
+	// [id=...] also catches the weather inputs index.html repeats per gen; the input's title is read out as its description.
+	$('[id="' + id + '"], label[for="' + id + '"]').attr("title", tip);
+});
