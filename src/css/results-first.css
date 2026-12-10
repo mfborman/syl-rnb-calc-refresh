@@ -44,6 +44,9 @@
     --rf-dmg-sure: #7B61E6;
     --rf-dmg-roll: #CBBFF7;
     --rf-wx-k: 1.2;            /* weather texture strength on the summary card */
+    --rf-speed-faster: #CDEFC9; /* Show Speed circles behind team sprites */
+    --rf-speed-tie: #DCE0E6;
+    --rf-speed-slower: #F8CBCB;
 
     --rf-font: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     --rf-data: Bahnschrift, "DIN Alternate", "Barlow", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
@@ -716,6 +719,14 @@ body.rf {
 .rf .trainer-pok:hover { outline-color: var(--rf-p2); }
 .rf .trainer-pok.left-side:hover { outline-color: var(--rf-p1); }
 .rf #opp-trainer-mons button { margin-right: .3rem; }
+/* Show Speed: a pale circle behind each sprite (data-speed set by paintSpeedCompare) while its panel's box is ticked */
+.rf .show-speed { margin-left: .8rem; font: 400 12.5px var(--rf-font); color: var(--rf-ink-2); white-space: nowrap; cursor: pointer; }
+.rf .show-speed input { margin: 0 .25rem 0 0; vertical-align: -2px; }
+/* the 4px top and bottom make the 40x30 icon's box square enough for a circle wider than the icon is tall */
+.rf fieldset:has(.show-speed :checked) .trainer-pok[data-speed] { padding: 4px 0; background: radial-gradient(circle closest-side, var(--speed-circle) 94%, transparent 100%); }
+.rf .trainer-pok[data-speed=F] { --speed-circle: var(--rf-speed-faster); }
+.rf .trainer-pok[data-speed=T] { --speed-circle: var(--rf-speed-tie); }
+.rf .trainer-pok[data-speed=S] { --speed-circle: var(--rf-speed-slower); }
 .rf .import-team-text, .rf .import-name-text { box-sizing: border-box; width: 100%; min-width: 0; display: block; }
 .rf .import-team-text { margin-top: .4rem; min-height: 9em; font: 12.5px/1.45 Consolas, "Cascadia Mono", monospace; }
 .rf #import-1_wrapper .bs-btn { margin: .5rem .25rem 0; }

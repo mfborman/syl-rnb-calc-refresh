@@ -241,6 +241,26 @@ function performCalculations() {
 	$("#resultHeaderR").text(p2.name + "'s moves vs. " + p1.name);
 	$("#resultHealthL").text("Foe " + p2.name + "'s Health");
 	$("#resultHealthR").text("Foe " + p1.name + "'s Health");
+	paintSpeedCompare(p1, p2, p1field, p2field);
+}
+
+// "Show Speed": each Team/Box sprite gets data-speed F, T or S against the active AI Pokémon, and each
+// opposing team sprite against the active player Pokémon. The CSS draws the circle while the box is ticked.
+function paintSpeedCompare(p1, p2, p1field, p2field) {
+	[["#trainer-mons", p2, p1field], ["#opp-trainer-mons", p1, p2field]].forEach(function (side) {
+		var foe = side[1], field = side[2];
+		if (!$(side[0] + " .show-speed input").is(":checked")) return;
+		$(side[0] + " img.trainer-pok").each(function () {
+			try {
+				var mon = createPokemon(this.dataset.id);
+				if (mon.hasAbility("Unburden")) mon.abilityOn = false; // its item isn't used up yet
+				var spe = calc.calculate(gen, mon, foe, new calc.Move(gen, "(No Move)"), field).attacker.stats.spe;
+				this.dataset.speed = spe > foe.stats.spe ? "F" : spe < foe.stats.spe ? "S" : "T";
+			} catch (e) {
+				delete this.dataset.speed; // no circle for a sprite whose set can't be built
+			}
+		});
+	});
 }
 
 // calc colors
