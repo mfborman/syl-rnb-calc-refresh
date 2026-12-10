@@ -1,12 +1,13 @@
 {
     "root": true,
     "parserOptions": {
-        "ecmaVersion": 5,
+        "ecmaVersion": 2020,
         "sourceType": "script"
     },
     "env": {
         "jquery": true,
-        "browser": true
+        "browser": true,
+        "es2020": true
     },
     "globals": {
         "calc": false,
@@ -49,7 +50,39 @@
         "loadDefaultLists": false,
         "pokedex": true,
         "createField": false,
-        "createPokemon": false
+        "createPokemon": false,
+        "calcHP": false,
+        "calcStats": false,
+        "LEGACY_STATS_GSC": false,
+        "performCalculations": false,
+        "calculationsColors": false,
+        "critRateLabelsVisible": false,
+        "updateCritRateLabelsFromPokemon": false,
+        "moveTip": false,
+        "hideAiOptionsAndDisclaimers": false,
+        "showAiOptionsAndDisclaimers": false,
+        "setAiOptionAndDisclaimVisibility": false,
+        "showMassExport": false,
+        "addBoxed": false,
+        "selectFirstMon": false,
+        "setupSideCollapsers": false,
+        "ensureAddButtons": false,
+        "getOverrides": false,
+        "overrideButtonVisibility": false,
+        "parseSaveToShowdownText": false,
+        "renderForkChangelog": false,
+        "NAME_SEARCH_OVERRIDES": false,
+        "MEGA_BASE_ABILITIES": false,
+        "CHANGELOG": false,
+        "ABILITY_INFO": false,
+        "ITEM_INFO": false,
+        "MOVE_INFO": false,
+        "RNB_MONS": false,
+        "RNB_MOVES": false,
+        "RNB_ITEMS": false,
+        "RNB_NATURES": false,
+        "RNB_ABILITIES": false,
+        "RNB_CURVES": false
     },
     "extends": "eslint:recommended",
     "rules": {
