@@ -4,6 +4,18 @@ This project is a fork of https://github.com/SylmarDev/syl-rnb-calc/tree/main cr
 
 View CHANGELOG.md for a complete chronological list of updates made in this project
 
+## Browser support
+
+This version of the calculator requires a Chromium-based browser, such as:
+
+- Google Chrome
+- Microsoft Edge
+- Brave
+- Opera
+- Vivaldi
+
+Firefox and Safari aren't Chromium-based and aren't supported.
+
 **All information below this point is readme info from the forked project. This project maintains the same MIT License as listed below**
 
 # Syl R&B Calc
