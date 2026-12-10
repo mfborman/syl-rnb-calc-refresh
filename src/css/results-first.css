@@ -170,6 +170,7 @@ body.rf {
     font: inherit;
 }
 .rf .rf-plate-sprite { width: 40px; height: 40px; object-fit: contain; margin: -6px 0; }
+.rf .rf-plate-link { display: flex; }
 .rf #resultHeaderL, .rf #resultHeaderR { font: 600 17px/1.2 var(--rf-data); padding: 0; }
 .rf #resultHeaderL { color: var(--rf-board-p1); }
 .rf #resultHeaderR { color: var(--rf-board-p2); }
@@ -605,6 +606,9 @@ body.rf {
 }
 .rf #p2 .rf-side-tag { background: var(--rf-p2); }
 .rf #p1mon, .rf #p2mon, .rf #monSingle, .rf #monDouble { margin-left: auto; max-height: 40px; }
+.rf .rf-mon-link { display: flex; margin-left: auto; }
+.rf .rf-mon-name { color: inherit; text-decoration: none; }
+.rf .rf-mon-name:hover { text-decoration: underline; }
 .rf #monSingle + #monDouble { margin-left: 0; }
 
 /* chips: field toggles, crit, colour coding */
@@ -727,6 +731,7 @@ body.rf {
 .rf .import-team-text, .rf .import-name-text { box-sizing: border-box; width: 100%; min-width: 0; display: block; }
 .rf .import-team-text { margin-top: .4rem; min-height: 9em; font: 12.5px/1.45 Consolas, "Cascadia Mono", monospace; }
 .rf #import-1_wrapper .bs-btn { margin: .5rem .25rem 0; }
+.rf .poke-import .export-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin-top: .5rem; }
 
 /* ---------- range compare ---------- */
 .rf .range-compare fieldset { width: auto; }

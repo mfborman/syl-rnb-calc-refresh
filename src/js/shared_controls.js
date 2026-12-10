@@ -556,7 +556,9 @@ $(".item").change(function () {
 
 function smogonAnalysis(pokemonName) {
 	var generation = ["rb", "gs", "rs", "dp", "bw", "xy", "sm", "ss", "sv"][gen - 1];
-	return "https://smogon.com/dex/" + generation + "/pokemon/" + pokemonName.toLowerCase() + "/";
+	// Smogon's slugs: "Mr. Mime" -> mr-mime, "Type: Null" -> type-null, "Flabébé" -> flabebe
+	var slug = pokemonName.toLowerCase().normalize("NFD").replace(/ /g, "-").replace(/[^a-z0-9-]/g, "");
+	return "https://smogon.com/dex/" + generation + "/pokemon/" + slug + "/";
 }
 
 function sortmons(a, b) {
@@ -663,7 +665,6 @@ $(".set-selector").change(function () {
 			stickyMoves.clearStickyMove();
 		}
 		pokeObj.find(".teraToggle").prop("checked", false);
-		pokeObj.find(".analysis").attr("href", smogonAnalysis(pokemonName));
 		pokeObj.find(".type1").val(pokemon.types[0]);
 		pokeObj.find(".type2").val(pokemon.types[1]);
 		pokeObj.find(".hp .base").val(pokemon.bs.hp);
@@ -1787,6 +1788,10 @@ function topPokemonIcon(fullname, node) {
 	var mon = { name: fullname.split(" (")[0] };
 	var src = getSrcImgPokemon(mon);
 	node.src = src;
+	// The card's title and sprite: the Pokémon's name (no set or trainer), linking to its Smogon page.
+	$(node).closest("legend").find(".rf-mon-name, .rf-mon-link").attr({href: smogonAnalysis(mon.name), title: mon.name + " on Smogon"})
+		.filter(".rf-mon-name").text(mon.name);
+	$(node.id === "p1mon" ? "#fieldSideL" : "#fieldSideR").text(mon.name + "'s side");
 }
 
 function isNamed(moveName, ...names) {

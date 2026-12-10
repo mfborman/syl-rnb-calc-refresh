@@ -23,10 +23,15 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - Ticking an AI move's ignore checkbox now greys out that move's whole row on the results board, not just its AI %.
 - Who moves first is now shown in a small Speed capsule at the top centre of the results board, holding both Pokémon's Speed. The half for the Pokémon that moves first is filled in its side's colour, and a **Trick Room** tag appears under it when Trick Room is on. It replaces the Speed number and "Moves first" tag in each side's header on windows at least 1280px wide; narrower windows, where the two move lists stack, keep the old tag.
 - Clicking the Speed capsule selects the strongest move of the Pokémon that moves first, the same move picked when you choose a new Pokémon. It also unlocks any move you had locked. Hovering it outlines the whole capsule in the colour of the side that moves first.
+- The **Export**, **Export** and **Export All** buttons have moved from the bottom of the **Field** panel into the **Import / Export** box, under the import text. The two Export buttons are now labelled **Export Pokémon 1** and **Export Pokémon 2**.
+- The Pokémon cards are titled with the Pokémon's name instead of "Pokémon 1" and "Pokémon 2", leaving out the set or trainer: "Roselia (Custom Set)" shows as Roselia. The name opens the Pokémon's Smogon page, and replaces the "Smogon analysis" link that sat next to its types. The **Field** panel's "Pokémon 1's side" and "Pokémon 2's side" headings use the names too.
+- Clicking a Pokémon's sprite on its card, or next to its moves on the results board, also opens its Smogon page.
 
 ### Fixed
 - The **Moves** button in a Pokémon card's "Show" filter now hides and shows that card's moves, like Type, Stats and HP do. Before, the moves stayed visible.
 - Importing a save file or a pasted team could give a Pokémon the ability of the Pokémon listed after it, and with only one move its level too, whenever it knew two or fewer moves. For example, a Budew followed by a Salandit was imported with Corrosion instead of Poison Point.
+- **Export All** now opens its window even when you have no saved sets. Before, clicking it did nothing.
+- Smogon links for Pokémon with spaces, dots or accents in their names, such as Mr. Mime, Type: Null and Flabébé, now open the right page instead of a broken one.
 - Covet's tooltip now says "No additional effect." instead of describing item stealing.
 
 ## 2026-12-07: UI redesign ([#2](https://github.com/mfborman/syl-rnb-calc-refresh/pull/2))
