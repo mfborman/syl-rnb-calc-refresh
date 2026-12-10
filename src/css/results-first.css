@@ -399,7 +399,7 @@ body.rf {
 .rf .main-result-group[data-sev="chip"] { --sev: var(--rf-sev-chip); }
 /* Weather texture (data-wx, set by result_view.js): a faint pattern on a layer between the card's background and its
    text. It starts right of the 6px severity stripe, so the stripe never changes, and fades out towards the text. */
-.rf .main-result-group[data-wx] { position: relative; isolation: isolate; }
+.rf .main-result-group[data-wx], .rf .main-result-group[data-terrain] { position: relative; isolation: isolate; }
 .rf .main-result-group[data-wx]::before {
     content: "";
     position: absolute;
@@ -443,6 +443,39 @@ body.rf {
         repeating-conic-gradient(from 0deg at 93% -30%, rgba(var(--wx), calc(var(--wx-ray) * var(--rf-wx-k))) 0deg var(--wx-ray-w), transparent 0deg var(--wx-ray-period));
     -webkit-mask-image: radial-gradient(circle at 93% -30%, #000 10%, transparent var(--wx-reach));
     mask-image: radial-gradient(circle at 93% -30%, #000 10%, transparent var(--wx-reach));
+}
+/* Terrain (data-terrain, set by result_view.js): a rim up the card's right side and along its bottom, fading out
+   towards the left, with a soft glow inside the corner. Like the weather, it is its own layer right of the 6px
+   severity stripe, so the stripe never changes. */
+.rf .main-result-group[data-terrain="electric"] { --tr: 240, 192, 20; }
+.rf .main-result-group[data-terrain="grassy"] { --tr: 80, 190, 90; }
+.rf .main-result-group[data-terrain="misty"] { --tr: 105, 165, 255; }
+.rf .main-result-group[data-terrain="psychic"] { --tr: 170, 110, 255; }
+.rf .main-result-group[data-terrain]::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 6px;
+    z-index: -1;
+    border-radius: 0 0 12px 0;
+    pointer-events: none;
+    box-shadow:
+        inset -4px 0 0 rgb(var(--tr)),
+        inset 0 -2px 0 rgb(var(--tr)),
+        inset -22px -16px 26px -16px rgba(var(--tr), calc(.32 * var(--rf-wx-k)));
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
+    mask-image: linear-gradient(90deg, transparent, #000 40%);
+}
+/* Room effects and Gravity: grey tags at the end of the key row */
+.rf .rf-field-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+.rf .rf-field-tags:empty { display: none; }
+.rf .rf-field-tag {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font: 600 11px/1.2 var(--rf-font);
+    white-space: nowrap;
+    color: var(--rf-board-ink-2);
+    background: var(--rf-board);
+    box-shadow: inset 0 0 0 1px var(--rf-board-line);
 }
 .rf .big-text { margin: 0 0 .3rem; font: 600 17px/1.4 var(--rf-data); }
 .rf .big-text #mainResult:hover, .rf .small-text #damageValues:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
