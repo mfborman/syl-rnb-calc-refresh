@@ -24,6 +24,24 @@ To build locally, run ``node build`` in the root directory (alternatively, run `
 
 Feel free to make a branch and target your pull requests to ``dev``. I can't promise I'll accept changes, but as this project is [MIT Licensed](LICENSE.md) you are free to make your own modifications. I value configurability, and ease of use to make this project usable for all players regardless of how many features they want to use.
 
+## Tests
+
+The calc's tests live in `calc/src/test/`. Install with `cd calc && npm ci --ignore-scripts`, then run jest directly with `node node_modules/jest/bin/jest.js <pattern>`. `npm test` rebuilds `calc/dist` and lints first, and `npx jest` can fail on Windows.
+
+### Golden tests
+
+`ai.golden.test.ts` locks in what the Run & Bun AI move choice (`calc/src/ai.ts`) and the damage calc output today: damage rolls, descriptions and "AI chooses" percentages for 41 real trainer sets against six player Pokémon, plus cases for each AI option, field condition and HP, status or boost state. They don't say the numbers are right, only that they haven't changed. CI runs them on every pull request to `main`.
+
+```
+node node_modules/jest/bin/jest.js ai.golden
+```
+
+If one fails and you didn't mean to change AI or damage behaviour, the diff shows what moved. If you did mean to, check the diff shows only what you intended, rerun with `-u`, and commit the updated snapshot in `calc/src/test/__snapshots__/`.
+
+### Upstream tests
+
+The other test files come from Smogon's damage-calc. On `main`, 74 of their 150 tests fail, all in `calc.test.ts` and `data.test.ts`. That's the fork's deliberate changes, not bugs: descriptions show IVs where upstream shows EVs ("31 SpA" where upstream expects "0 SpA"), and the fork changed species and move data and some mechanics, so some damage numbers differ too. They're left as upstream wrote them and CI doesn't run them. Don't change calc logic to make them pass.
+
 ## Contact
 
 You can reach me on discord or twitch at ``PrincessSylmar`` if you'd like to talk more about contributing, the calculator, or have any questions.
