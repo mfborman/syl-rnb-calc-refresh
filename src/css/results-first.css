@@ -219,6 +219,9 @@ body.rf {
         cursor: pointer;
     }
     .rf .rf-speed:hover { box-shadow: inset 0 0 0 1.5px var(--rf-board-ink-2); }
+    /* the filled half paints over the ring, so on hover the ring takes that half's colour and the pill reads as one */
+    .rf .rf-speed[data-first="L"]:hover { box-shadow: inset 0 0 0 1.5px var(--rf-board-p1); }
+    .rf .rf-speed[data-first="R"]:hover { box-shadow: inset 0 0 0 1.5px var(--rf-board-p2); }
     .rf .rf-speed-num { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
     .rf .rf-speed-num[data-side="L"] { border-radius: 999px 0 0 999px; }
     .rf .rf-speed-num[data-side="R"] { border-radius: 0 999px 999px 0; }

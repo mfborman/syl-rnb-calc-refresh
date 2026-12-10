@@ -22,7 +22,7 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - On the results board, recoil, recovery and crash-damage notes now sit in smaller text under a move's damage instead of after it, and the AI's ignore checkbox no longer has an "Ignore" label. That leaves much more room for the health bars, mostly on the AI side (on a 1400px-wide window they go from about 53px to 140px).
 - Ticking an AI move's ignore checkbox now greys out that move's whole row on the results board, not just its AI %.
 - Who moves first is now shown in a small Speed capsule at the top centre of the results board, holding both Pokémon's Speed. The half for the Pokémon that moves first is filled in its side's colour, and a **Trick Room** tag appears under it when Trick Room is on. It replaces the Speed number and "Moves first" tag in each side's header on windows at least 1280px wide; narrower windows, where the two move lists stack, keep the old tag.
-- Clicking the Speed capsule selects the strongest move of the Pokémon that moves first, the same move picked when you choose a new Pokémon. It also unlocks any move you had locked.
+- Clicking the Speed capsule selects the strongest move of the Pokémon that moves first, the same move picked when you choose a new Pokémon. It also unlocks any move you had locked. Hovering it outlines the whole capsule in the colour of the side that moves first.
 
 ### Fixed
 - The **Moves** button in a Pokémon card's "Show" filter now hides and shows that card's moves, like Type, Stats and HP do. Before, the moves stayed visible.
