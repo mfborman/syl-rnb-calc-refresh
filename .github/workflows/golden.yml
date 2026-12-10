@@ -1,0 +1,27 @@
+name: Golden tests
+
+# Runs only calc/src/test/ai.golden.test.ts. The upstream Smogon tests in calc/src/test fail on the fork's
+# deliberate changes (see CONTRIBUTING.md), and test.yml only triggers on master, which this repo doesn't have.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  golden:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: calc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: calc/package-lock.json
+      # --ignore-scripts skips the prepare step, which builds calc/dist and isn't needed to run jest.
+      - run: npm ci --ignore-scripts
+      - run: npx jest ai.golden --ci
