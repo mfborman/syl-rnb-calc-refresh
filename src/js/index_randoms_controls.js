@@ -417,6 +417,12 @@ $(".notation").change(function () {
 	performCalculations();
 });
 
+// Speed capsule on the results board: drop any locked move and recalc, which picks the faster side's strongest move as choosing a Pokémon does.
+$("#rfSpeed").click(function () {
+	stickyMoves.clearStickyMove();
+	performCalculations();
+});
+
 $(document).ready(function () {
 	var params = new URLSearchParams(window.location.search);
 	var m = params.get('mode');
