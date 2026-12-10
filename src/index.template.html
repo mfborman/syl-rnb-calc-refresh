@@ -168,7 +168,7 @@
     <div aria-label="Move selection" class="move-result-group" role="region" title="Select a move to show detailed results.">
         <div  aria-labelledby="resultHeaderL" class="move-result-subgroupL" id="move-result-subgroupL" role="radiogroup">
             <div class="result-move-header">
-                <img class="rf-plate-sprite" alt="">
+                <a class="rf-plate-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="rf-plate-sprite" alt=""></a>
                 <span id="resultHeaderL">Pok&eacute;mon 1's moves</span>
                 <span class="rf-plate">
                     <span class="rf-plate-hp" title="Current HP"><span class="rf-hpbar"><span></span></span><span class="rf-plate-hptext"></span></span>
@@ -212,7 +212,7 @@
         </div>
         <div aria-labelledby="resultHeaderR" class="move-result-subgroupR" id="move-result-subgroupR" role="radiogroup">
             <div class="result-move-header">
-                <img class="rf-plate-sprite" alt="">
+                <a class="rf-plate-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="rf-plate-sprite" alt=""></a>
                 <span id="resultHeaderR">Pok&eacute;mon 2's moves</span>
                 <span class="rf-plate">
                     <span class="rf-plate-hp" title="Current HP"><span class="rf-hpbar"><span></span></span><span class="rf-plate-hptext"></span></span>
@@ -412,8 +412,8 @@
         </div>
         <div aria-label="Pok&eacute;mon 1" role="region">
             <fieldset class="poke-info" id="p1">
-                <legend align="center">Pok&eacute;mon 1 <span class="rf-side-tag">Player</span>
-                    <img id="p1mon" src="" alt="">
+                <legend align="center"><a class="rf-mon-name" target="_blank" rel="noopener">Pok&eacute;mon 1</a> <span class="rf-side-tag">Player</span>
+                    <a class="rf-mon-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img id="p1mon" src="" alt=""></a>
                 </legend>
                 <input type="text" class="set-selector calc-trigger player" />
                 <span id="importedSetsOptions" style="width:auto; display:none">
@@ -424,7 +424,6 @@
                         <label>Type</label>
                         <select aria-label="type1" class="type1 terrain-trigger calc-trigger"></select>
                         <select aria-label="type2" class="type2 terrain-trigger calc-trigger"></select>
-                        <small class="right">(<a class="analysis links-lighten" target="_blank" href="">Smogon&nbsp;analysis</a>)</small>
                     </div>
                     <div class="gen-specific g9">
                         <label>Tera Type</label>
@@ -1116,8 +1115,8 @@
                 <table class="field">
                     <thead>
                         <tr>
-                            <th scope="col"><div class="visually-hidden">Pok&eacute;mon 1's side</div></th>
-                            <th scope="col"><div class="visually-hidden">Pok&eacute;mon 2's side</div></th>
+                            <th scope="col"><div class="visually-hidden" id="fieldSideL">Pok&eacute;mon 1's side</div></th>
+                            <th scope="col"><div class="visually-hidden" id="fieldSideR">Pok&eacute;mon 2's side</div></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1355,15 +1354,6 @@
                                 <label class="btn btn-xxwide" for="switchingR">Switching Out</label>
                             </div></td>
                         </tr>
-                        <tr>
-                            <td><div class="left" title="Export the leftmost Pok&eacute;mon set">
-                                <button id="exportL">Export</button>
-                                <button id="massExport">Export All</button>
-                            </div></td>
-                            <td><div class="right" title="Export the rightmost Pok&eacute;mon set">
-                                <button id="exportR">Export</button>
-                            </div></td>
-                        </tr>
                     </tbody>
                 </table>
             </fieldset>
@@ -1377,6 +1367,11 @@
                         <textarea class="import-team-text"></textarea>
                         <!--<button style='position:absolute' class='bs-btn bs-btn-default'>Import</button>-->
                     </form>
+                </div>
+                <div class="export-buttons">
+                    <button type="button" id="exportL" title="Export the leftmost Pok&eacute;mon set">Export Pok&eacute;mon 1</button>
+                    <button type="button" id="exportR" title="Export the rightmost Pok&eacute;mon set">Export Pok&eacute;mon 2</button>
+                    <button type="button" id="massExport" title="Export all your custom sets">Export All</button>
                 </div>
             </fieldset>
         </div>
@@ -1402,8 +1397,8 @@
         </div>
         <div aria-label="Pok&eacute;mon 2" role="region">
             <fieldset class="poke-info" id="p2">
-                <legend align="center">Pok&eacute;mon 2 <span class="rf-side-tag">AI</span>
-                    <img id="p2mon" src="" alt="">
+                <legend align="center"><a class="rf-mon-name" target="_blank" rel="noopener">Pok&eacute;mon 2</a> <span class="rf-side-tag">AI</span>
+                    <a class="rf-mon-link" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img id="p2mon" src="" alt=""></a>
                 </legend>
                 <input type="text" class="set-selector calc-trigger opposing" />
                 <span id="importedSetsOptions" style="width:auto; display:none">
@@ -1414,7 +1409,6 @@
                         <label>Type</label>
                         <select aria-label="Type 1" class="type1 terrain-trigger calc-trigger"></select>
                         <select aria-label="Type 2" class="type2 terrain-trigger calc-trigger"></select>
-                        <small class="right">(<a class="analysis links-lighten" target="_blank" href="">Smogon&nbsp;analysis</a>)</small>
                     </div>
                     <div class="gen-specific g9">
                         <label>Tera Type</label>

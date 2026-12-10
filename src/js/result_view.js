@@ -53,7 +53,8 @@
 		head.find(".rf-plate-spe").text("Spe " + $(poke + " .sp .totalMod").text());
 		head.find(".rf-plate-first").text(first);
 		var src = $(s === "L" ? "#p1mon" : "#p2mon").attr("src");
-		head.find(".rf-plate-sprite").attr("src", src || "").toggle(!!src);
+		head.find(".rf-plate-sprite").attr("src", src || "");
+		head.find(".rf-plate-link").attr({href: $(poke + " .rf-mon-link").attr("href"), title: $(poke + " .rf-mon-link").attr("title")}).toggle(!!src);
 	}
 
 	// The Speed capsule at the top of the board: both Speed stats, the side that moves first filled in.

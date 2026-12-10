@@ -158,7 +158,7 @@ $("#exportR").click(function () {
 
 $("#massExport").click(function () {
 	// parse all sets from custom sets
-	exportAll = parseSetsFromCustomSets(JSON.parse(localStorage.customsets));
+	exportAll = parseSetsFromCustomSets(JSON.parse(localStorage.customsets || "{}"));
 
 	// create window that displays all player exported sets
 	$("#massExport-text").text(exportAll);
