@@ -10,6 +10,7 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 ### Added
 - Move tooltips: hovering a move on a Pokémon card, or a move button on the results board, shows Smogon's Sword/Shield short description of that move. The descriptions cover all 846 moves in the calc (`src/js/data/move_info.js`).
 - A **Details** link next to each move on the Pokémon cards, opening the move's Smogon dex page.
+- Field tooltips: hovering a terrain, weather, room, Gravity or Ruin ability button in the **Field** panel explains what it does, such as damage boosts, who takes chip damage, which moves change and which abilities it activates. Multipliers match what the calc applies, so terrains say 1.5×.
 - An ignore checkbox next to each of the AI's moves in the "AI chooses" column (hover it for "Ignore Move in AI calculation"). When it is ticked, the AI move % is worked out as if that move were (No Move); the move's damage is still shown. The tick clears itself if the move in that slot changes.
 - This changelog, and a **Changelog** check on PRs that fails unless `CHANGELOG.md` is updated or the PR has the `skip-changelog` label.
 
