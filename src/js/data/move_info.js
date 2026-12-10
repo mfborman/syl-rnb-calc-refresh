@@ -124,7 +124,7 @@ var MOVE_INFO = {
 	"Cotton Spore": {"url": "https://www.smogon.com/dex/ss/moves/cotton-spore/", "desc": "Lowers the target's Speed by 2."},
 	"Counter": {"url": "https://www.smogon.com/dex/ss/moves/counter/", "desc": "If hit by physical attack, returns double damage."},
 	"Court Change": {"url": "https://www.smogon.com/dex/ss/moves/court-change/", "desc": "Swaps user's field effects with the opposing side."},
-	"Covet": {"url": "https://www.smogon.com/dex/ss/moves/covet/", "desc": "If the user has no item, it steals the target's."},
+	"Covet": {"url": "https://www.smogon.com/dex/ss/moves/covet/", "desc": "No additional effect."},
 	"Crabhammer": {"url": "https://www.smogon.com/dex/ss/moves/crabhammer/", "desc": "High critical hit ratio."},
 	"Crafty Shield": {"url": "https://www.smogon.com/dex/ss/moves/crafty-shield/", "desc": "Protects allies from Status moves this turn."},
 	"Cross Chop": {"url": "https://www.smogon.com/dex/ss/moves/cross-chop/", "desc": "High critical hit ratio."},

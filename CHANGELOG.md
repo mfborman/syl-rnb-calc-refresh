@@ -23,6 +23,7 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 ### Fixed
 - The **Moves** button in a Pokémon card's "Show" filter now hides and shows that card's moves, like Type, Stats and HP do. Before, the moves stayed visible.
 - Importing a save file or a pasted team could give a Pokémon the ability of the Pokémon listed after it, and with only one move its level too, whenever it knew two or fewer moves. For example, a Budew followed by a Salandit was imported with Corrosion instead of Poison Point.
+- Covet's tooltip now says "No additional effect." instead of describing item stealing.
 
 ## 2026-12-07: UI redesign ([#2](https://github.com/mfborman/syl-rnb-calc-refresh/pull/2))
 
