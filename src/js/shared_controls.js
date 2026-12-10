@@ -2633,3 +2633,25 @@ $.each(FIELD_TIPS, function (id, tip) {
 	// [id=...] also catches the weather inputs index.html repeats per gen; the input's title is read out as its description.
 	$('[id="' + id + '"], label[for="' + id + '"]').attr("title", tip);
 });
+
+// Weather works like terrain: clicking the selected weather turns it off by checking the hidden #clear radio.
+// A radio is already checked when its click runs, so whether it was on is noted at mouse down.
+// Space on a checked radio fires no click, so it is handled on keydown.
+var weatherWasOn = null;
+function clearWeather(input) {
+	$("#clear").prop("checked", true);
+	$(input).change();
+}
+$(document).on("mousedown", "label", function () {
+	var input = this.control;
+	weatherWasOn = input && input.name === "weather" && input.checked ? input : null;
+});
+$("input:radio[name='weather']").on("keydown", function (e) {
+	if (e.key === " " && this.checked) {
+		e.preventDefault(); // or releasing Space selects it again
+		clearWeather(this);
+	}
+}).on("click", function () {
+	if (weatherWasOn === this) clearWeather(this);
+	weatherWasOn = null;
+});

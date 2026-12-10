@@ -61,7 +61,7 @@
 	function paintSpeed(spe, first) {
 		var box = $("#rfSpeed"), tr = $("#trickroom").is(":checked");
 		var name = function (s) { return $("#resultHeader" + s).text().split("'s moves")[0]; };
-		box.attr("data-first", first).attr("data-tr", tr ? "on" : null);
+		box.attr("data-first", first);
 		box.children("[data-side=L]").text(spe[0]);
 		box.children("[data-side=R]").text(spe[1]);
 		box.attr("aria-label", "Speed: " + name("L") + " " + spe[0] + ", " + name("R") + " " + spe[1] + (tr ? ", Trick Room" : "") + ". " +
@@ -85,7 +85,7 @@
 		var terrain = $("input:checkbox[name='terrain']:checked").val(); // "Electric", "Grassy", "Misty" or "Psychic"
 		$(".main-result-group").attr("data-sev", picked.attr("data-sev") || "none").attr("data-wx", wx ? wx.toLowerCase().replace(/ /g, "-") : null)
 			.attr("data-terrain", terrain ? terrain.toLowerCase() : null);
-		// Room effects and Gravity: a grey tag each at the end of the card's key row.
+		// Room effects and Gravity: a grey tag each under the Speed capsule.
 		$("#rfFieldTags").html($.map(FIELD_TAGS, function (name, id) {
 			return $("#" + id).is(":checked") ? '<span class="rf-field-tag">' + name + "</span>" : null;
 		}).join(""));
