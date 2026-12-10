@@ -231,21 +231,9 @@ body.rf {
     .rf .rf-speed[data-first="R"] [data-side="R"] { background: var(--rf-board-p2); color: var(--rf-side-ink); font-weight: 700; }
     .rf .rf-speed[data-first="L"] [data-side="L"]::before { content: "\25C0"; font-size: 8px; }
     .rf .rf-speed[data-first="R"] [data-side="R"]::after { content: "\25B6"; font-size: 8px; }
-    /* sits on the header's bottom line */
-    .rf .rf-speed[data-tr]::after {
-        content: "Trick Room";
-        position: absolute;
-        top: calc(100% + 4px);
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 2px 7px;
-        border-radius: 999px;
-        font: 600 10px/1 var(--rf-font);
-        white-space: nowrap;
-        color: var(--rf-board-ink-2);
-        background: var(--rf-board);
-        box-shadow: inset 0 0 0 1px var(--rf-board-line);
-    }
+    /* room and Gravity tags sit just under the capsule (its top + 26px height + 4px), wrapping within its width: the headers keep only that band clear */
+    .rf .move-result-group .rf-field-tags { position: absolute; top: calc(1rem + 1px + 26px + 4px); left: 50%; transform: translateX(-50%); width: var(--speed-w); justify-content: center; gap: 4px; }
+    .rf .move-result-group .rf-field-tag { padding: 2px 7px; font: 600 10px/1 var(--rf-font); }
 }
 
 /* column captions: own row under the header, same height on both lists */
@@ -474,8 +462,8 @@ body.rf {
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%);
     mask-image: linear-gradient(90deg, transparent, #000 40%);
 }
-/* Room effects and Gravity: grey tags at the end of the key row */
-.rf .rf-field-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+/* Room effects and Gravity: grey tags under the Speed capsule, or across the board under the stacked move lists */
+.rf .rf-field-tags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; }
 .rf .rf-field-tags:empty { display: none; }
 .rf .rf-field-tag {
     padding: 3px 9px;

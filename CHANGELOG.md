@@ -26,6 +26,9 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - The **Export**, **Export** and **Export All** buttons have moved from the bottom of the **Field** panel into the **Import / Export** box, under the import text. The two Export buttons are now labelled **Export Pokémon 1** and **Export Pokémon 2**.
 - The Pokémon cards are titled with the Pokémon's name instead of "Pokémon 1" and "Pokémon 2", leaving out the set or trainer: "Roselia (Custom Set)" shows as Roselia. The name opens the Pokémon's Smogon page, and replaces the "Smogon analysis" link that sat next to its types. The **Field** panel's "Pokémon 1's side" and "Pokémon 2's side" headings use the names too.
 - Clicking a Pokémon's sprite on its card, or next to its moves on the results board, also opens its Smogon page.
+- The **Trick Room**, **Magic Room**, **Wonder Room** and **Gravity** tags now all show under the Speed capsule at the top of the results board, two to a row when several are on, instead of at the bottom corner of the summary card. Before, only Trick Room had a tag there. On windows narrower than 1280px, where there's no Speed capsule, they show in a row under the move lists.
+- The weather buttons work like the terrain buttons: there's no **None** button any more, clicking the selected weather turns it off, and clicking another weather switches to it. The calc still starts with no weather.
+- In the **Field** panel, Magic Room, Wonder Room, Trick Room and Gravity sit under their own divider line, below the weather.
 
 ### Fixed
 - The **Moves** button in a Pokémon card's "Show" filter now hides and shows that card's moves, like Type, Stats and HP do. Before, the moves stayed visible.

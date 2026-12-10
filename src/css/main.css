@@ -373,6 +373,9 @@ button svg {
 .visually-hidden[type="radio"]:checked + .btn {
     cursor: default;
 }
+.visually-hidden[name="weather"]:checked + .btn { /* clicking the selected weather turns it off */
+    cursor: pointer;
+}
 
 .numbersOnly {
     width: 70px;
