@@ -66,9 +66,9 @@ function overrideButtonVisibility() {
 	$("#reset-override").prop("hidden", !hasOverride);
 }
 
-$("#p1 input.base, #p1 select.type1, #p1 select.type2").on('change keyup', function() {
+$("#p1 input.base, #p1 select.type1, #p1 select.type2").on('change keyup', function () {
 	overrideButtonVisibility();
-})
+});
 
 $("#save-override").click(function () {
 	var fullSetName = $("#p1 input.set-selector").val();

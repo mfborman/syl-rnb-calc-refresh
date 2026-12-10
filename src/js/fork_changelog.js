@@ -34,4 +34,5 @@ function renderForkChangelog(md) {
 	return html + (inList ? "</ul>" : "");
 }
 
+/* global module */ // scripts/test_fork_changelog.js loads this file in Node
 if (typeof module !== "undefined") module.exports = renderForkChangelog;

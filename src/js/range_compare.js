@@ -10,7 +10,7 @@ window.RangeCompare = {
 	itemId: 0, // 0=None, 1=Oran, 2=Sitrus, 3=Leftovers, 4=Iapapa
 	rangeHPVal: 0,
 	rangeComparator: "<=",
-    chart: null
+	chart: null
 };
 
 var getCritRate = window.getCritRate;
@@ -20,7 +20,7 @@ LINEBREAK_REGEX = '(\r\n|\r|\n)';
 function removeAllOccurrences(str, substring) {
 	if (!substring) return str;
 	return str.split(substring).join('');
-  }
+}
 
 // Ensure "+" buttons exist for all 8 moves and reflect Add Move Mode state
 function ensureAddButtons() {
@@ -34,13 +34,13 @@ function ensureAddButtons() {
         </button>
 		`, LINEBREAK_REGEX);
 	}
-	
+
 	for (var i = 1; i <= 4; i++) {
 		// left
 		var $lRow = $('#resultMoveL' + i).closest('div');
 		if ($lRow.length) {
 			var $btnL = $lRow.find('.btn-range-add');
-			
+
 			if ($btnL.length === 0) {
 				$(btnHtml('L', i)).insertAfter($lRow.find('label.btn').last());
 			} else {
@@ -243,7 +243,7 @@ function renderHealthDistChart(healthDist) {
 
 	// Normalize to percentage and store for range comparator
 	var total = 0;
-	for (var k in healthDist) { total += healthDist[k] };
+	for (var k in healthDist) { total += healthDist[k]; }
 
 	RangeCompare.lastHealthDist = $.extend(true, {}, healthDist);
 	RangeCompare.lastTotal = total;
@@ -254,11 +254,11 @@ function renderHealthDistChart(healthDist) {
 	} */
 
 	var ctx = document.getElementById('range-chart');
-    if (RangeCompare.chart != null) {
-        RangeCompare.chart.destroy();
-    }
+	if (RangeCompare.chart != null) {
+		RangeCompare.chart.destroy();
+	}
 
-    var delayed;
+	var delayed;
 
 	RangeCompare.chart = new Chart(ctx, {
 		type: 'bar',
@@ -308,17 +308,13 @@ function calculateRangeProbability(dist, total, op, hp) {
 	var sum = 0;
 	for (var k in dist) {
 		var h = parseInt(k, 10);
-		if (op === '=') { if (h === hp) sum += dist[k]; }
-		else if (op === '<') { if (h < hp) sum += dist[k]; }
-		else if (op === '<=') { if (h <= hp) sum += dist[k]; }
-		else if (op === '>') { if (h > hp) sum += dist[k]; }
-		else if (op === '>=') { if (h >= hp) sum += dist[k]; }
+		if (op === '=') { if (h === hp) sum += dist[k]; } else if (op === '<') { if (h < hp) sum += dist[k]; } else if (op === '<=') { if (h <= hp) sum += dist[k]; } else if (op === '>') { if (h > hp) sum += dist[k]; } else if (op === '>=') { if (h >= hp) sum += dist[k]; }
 	}
 	return sum / (total || 1);
 }
 
 function getGaugeColor(value) {
-	if (value == 100) return 'rgb(140, 214, 16)' ; // green
+	if (value == 100) return 'rgb(140, 214, 16)'; // green
 	if (value >= 85) return 'rgb(135, 206, 250)'; // light blue
 	if (value >= 50) return 'rgb(136, 166, 255)'; // blue
 	if (value >= 10) return 'rgb(239, 198, 0)'; // yellow
@@ -329,15 +325,15 @@ function renderMeters(healthDist) {
 	var $meters = $('#range-meters');
 
 	if ($meters.find('.rc-range-ui').length === 0) {
-		 $meters.empty(); 
-	} else { 
+		 $meters.empty();
+	} else {
 		// Remove old meter displays but keep range-ui
 		$meters.find('.rc-meter-display').remove();
 	}
 
 	if (!healthDist) { return; }
 
-	var total = 0; 
+	var total = 0;
 	for (var k in healthDist) { total += healthDist[k]; }
 
 	var survival = 1 - calculateRangeProbability(healthDist, total, '=', 0);
@@ -348,15 +344,15 @@ function renderMeters(healthDist) {
 		 "";
 
 	var meterContainer = $('<div class="rc-meter-display"></div>');
-	
+
 	var survivalColor = getGaugeColor(survivalPercent);
 	var survivalDiv = $('<div class="rc-survival-display" style="color: ' + survivalColor + ';"><b>' + targetStr + ' Survival: ' + survivalPercent.toFixed(3) + '%</b></div>');
 	meterContainer.append(survivalDiv);
-	
+
 	// Create range comparison display (hidden until range is submitted)
 	var rangeDiv = $('<div class="rc-range-display" style="display: none;"></div>');
 	meterContainer.append(rangeDiv);
-	
+
 	$meters.prepend(meterContainer);
 }
 
@@ -364,24 +360,24 @@ function renderMeters(healthDist) {
 function assignTargetFromForm(side) {
 	var pokeInfo = side === 'L' ? $('#p1') : $('#p2');
 	var setName = pokeInfo.find('input.set-selector').val();
-	
+
 	if (!setName || setName.trim() === '') {
 		$('#range-target').addClass('rc-need-target');
 		setTimeout(function () { $('#range-target').removeClass('rc-need-target'); }, 600);
 		return;
 	}
-	
+
 	RangeCompare.targetId = setName;
 	RangeCompare.targetSide = side === 'L' ? 'PLAYER' : 'OPPONENT';
-	
+
 	// Get sprite from the pokemon image
 	var spriteSrc = side === 'L' ? $('#p1mon').attr('src') : $('#p2mon').attr('src');
 	if (spriteSrc) {
 		$('#targetSpr').attr('src', spriteSrc);
 	}
-	
+
 	$('#range-target label').eq(1).text(RangeCompare.targetSide);
-	
+
 	try {
 		var def;
 		if (setName.indexOf('(') !== -1) {
@@ -402,7 +398,7 @@ function assignTargetFromForm(side) {
 			console.error('Error creating pokemon for target:', e2);
 		}
 	}
-	
+
 	refreshMoveDisplays();
 }
 
@@ -465,27 +461,27 @@ function recalcEntry(entry) {
 
 		// Get the move from the attacker's moves array
 		var move = attacker.moves[entry.moveIdx];
-		
+
 		// Calculate normal damage
 		var result = calc.calculate(gen, attacker, defender, move, field);
-		
+
 		// Calculate crit damage by setting isCrit and recalculating
 		var critMove = move.clone();
 		critMove.isCrit = true;
 		var critResult = calc.calculate(gen, attacker, defender, critMove, field);
-		
+
 		// Normalize damage rolls (handles multi-hit moves)
 		var rolls = result.damage;
 		var critRolls = critResult.damage;
-		
+
 		entry.damageRolls = rolls;
 		entry.critRolls = critRolls;
 		entry.critRate = getCritRate(attacker, defender, field, p2field, entry.moveIdx);
-		
+
 		entry.damageRollsStr = entry.damageRolls.join(', ');
 		entry.critRollsStr = entry.critRolls.join(', ');
 		entry.critRateStr = String(entry.critRate);
-		
+
 		entry.label = attacker.name + ' ' + move.name;
 	} catch (e) {
 		console.error(e);
@@ -508,7 +504,7 @@ function createMoveDisplays() {
 		var move = RangeCompare.moves[i];
 		var id = move.id;
 
-		var attackerName = move.attacker  ?? "";
+		var attackerName = move.attacker ?? "";
 		var moveName = move.moveName.split(" ").map(x => x[0]).join("") ?? "";
 
 		// console.log(move); // DEBUG
@@ -552,8 +548,8 @@ function createMoveDisplays() {
 					</button>
 				</div>
 			</div>
-		`
-		html.push(removeAllOccurrences(moveHtml, LINEBREAK_REGEX))
+		`;
+		html.push(removeAllOccurrences(moveHtml, LINEBREAK_REGEX));
 	}
 
 	$("#range-moves").append(html.join('\n'));
@@ -568,7 +564,7 @@ function refreshMoveDisplays() {
 $(function () {
 	ensureAddButtons();
 	ensureTargetControls();
-	
+
 	// Set initial target buttons visibility based on Range Compare state
 	var rangeCompareEnabled = $('#rangeCompare').is(':checked');
 	$("#targetLeft, #targetRight").toggle(rangeCompareEnabled);
@@ -614,7 +610,7 @@ $(function () {
 			// Create a copy with a new ID
 			var copiedMove = JSON.parse(JSON.stringify(originalMove));
 			copiedMove.id = Date.now() + '-' + Math.random().toString(36).slice(2, 7);
-			
+
 			// Find the index of the original move and insert the copy after it
 			var originalIndex = RangeCompare.moves.findIndex(function (m) { return m.id === id; });
 			if (originalIndex !== -1) {
@@ -689,7 +685,7 @@ $(function () {
 		}
 
 		var out = rcCalculateDistributions(RangeCompare.moves, RangeCompare.currentHP, RangeCompare.maxHP, RangeCompare.itemId, null);
-		
+
 		renderHealthDistChart(out.health);
 		renderMeters(out.health);
 	});
@@ -704,12 +700,12 @@ $(function () {
 		RangeCompare.rangeHPVal = parseInt($('#rc-range-hp').val() || '0', 10);
 		RangeCompare.rangeComparator = $('#rc-range-op').val();
 		var p = calculateRangeProbability(RangeCompare.lastHealthDist, RangeCompare.lastTotal, RangeCompare.rangeComparator, RangeCompare.rangeHPVal);
-		
+
 		// log range compare event here
 		if (window.umami) {
 			window.umami.track('Range Compare');
 		}
-		
+
 		// Update and show range display
 		if (RangeCompare.lastHealthDist) {
 			var rangeLabel = 'HP ' + RangeCompare.rangeComparator + ' ' + RangeCompare.rangeHPVal;
@@ -721,13 +717,13 @@ $(function () {
 		}
 	});
 
-	$(document).on('keypress', '#rc-range-hp', function(e) {
+	$(document).on('keypress', '#rc-range-hp', function (e) {
 		if (e.which === 13) { // enter
 			$('#rc-range-submit').click();
 		}
 	});
 
-	$(document).on('keypress', '#rc-currentHP, #rc-maxHP', function(e) {
+	$(document).on('keypress', '#rc-currentHP, #rc-maxHP', function (e) {
 		if (e.which === 13) { // enter
 			$('#rc-calc').click();
 		}
@@ -756,15 +752,15 @@ function syncFormToEntries() {
 	});
 }
 
-$('.numbersOnly').on('input', function() { 
-    this.value = this.value.replace(/[^0-9]/g, '');
+$('.numbersOnly').on('input', function () {
+	this.value = this.value.replace(/[^0-9]/g, '');
 });
 
 // Target button click handlers
-$("#targetLeft").on('click', function() {
+$("#targetLeft").on('click', function () {
 	assignTargetFromForm('L');
 });
 
-$("#targetRight").on('click', function() {
+$("#targetRight").on('click', function () {
 	assignTargetFromForm('R');
 });
