@@ -12,6 +12,7 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - A **Details** link next to each move on the Pokémon cards, opening the move's Smogon dex page.
 - An ignore checkbox next to each of the AI's moves in the "AI chooses" column (hover it for "Ignore Move in AI calculation"). When it is ticked, the AI move % is worked out as if that move were (No Move); the move's damage is still shown. The tick clears itself if the move in that slot changes.
 - This changelog, and a **Changelog** check on PRs that fails unless `CHANGELOG.md` is updated or the PR has the `skip-changelog` label.
+- When weather is set, the summary card under the move lists shows a faint texture for it: sun rays for Sun (denser and hotter for Harsh Sunshine), rain streaks for Rain and Heavy Rain, blowing sand for Sand, hailstones for Hail, and gusts for Strong Winds. It fades out behind the text, and the coloured bar on the card's left edge stays as it was. With no weather the card looks the same as before.
 
 ### Changed
 - In the light theme, the results board (both move lists and the result line under them) is now light too, instead of staying dark navy. The dark theme looks the same as before.

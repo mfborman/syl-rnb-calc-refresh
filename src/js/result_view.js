@@ -77,7 +77,9 @@
 		paintPlate("R", tie ? "Speed tie" : p1First ? "" : "Moves first");
 		paintSpeed(spe, tie ? "tie" : p1First ? "L" : "R");
 		var picked = $("input[name=resultMove]:checked").closest(".rf-row");
-		$(".main-result-group").attr("data-sev", picked.attr("data-sev") || "none");
+		// "Harsh Sunshine" -> data-wx="harsh-sunshine"; no weather drops the attribute and the card's texture.
+		var wx = $("input:radio[name='weather']:checked").val();
+		$(".main-result-group").attr("data-sev", picked.attr("data-sev") || "none").attr("data-wx", wx ? wx.toLowerCase().replace(/ /g, "-") : null);
 	}
 
 	var queued = false;
