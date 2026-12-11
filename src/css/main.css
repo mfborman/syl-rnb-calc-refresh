@@ -212,7 +212,7 @@ th {
     cursor: pointer;
     opacity: 0.7;
 }
-.small-text #damageValues:hover {  /* indicates the presence of click-to-copy function */
+.small-text #damageValues .dmg-label:hover {  /* indicates the presence of click-to-copy function */
     cursor: pointer;
     opacity: 0.7;
 }
@@ -230,6 +230,19 @@ th {
 .small-text {
     font-size: 0.8em;
 }
+/* clickable damage rolls: (0,2,0)/(0,3,0) beat the results board's ".rf button" chrome */
+.small-text .dmg-roll, .small-text .dmg-roll:hover {
+    font: inherit;
+    font-size: 1.2em;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 3px;
+    padding: 0 2px;
+    cursor: pointer;
+}
+.small-text .dmg-roll:hover { background: rgba(127, 127, 127, 0.25); }
+.small-text .dmg-concise { float: right; margin: 0; font-weight: normal; cursor: pointer; }
 .panel {
     float: left;
     display: inline-block; /* required for honkaculate to work */
