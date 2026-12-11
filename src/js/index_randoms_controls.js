@@ -27,7 +27,7 @@ for (var i = 0; i < 4; i++) {
 // create object for all ai options
 function createAiOptionsDict() {
 	var dict = {};
-	$("#aiOptions :input, .credits input[type='checkbox'], #cc-sets input[type='checkbox']").each(function () {
+	$("#aiOptions :input, .credits input[type='checkbox']").each(function () {
 		var id = $(this).attr('id');
 		if (id) {
 			dict[id] = $(this).is(":checked");
@@ -71,8 +71,8 @@ function applyAiOptionsDict(dict, triggerChange) {
 		}
 	});
 
-	// Apply any checkboxes in the credits section or color coding section of index.template.html
-	$(".credits input[type='checkbox'], #cc-sets input[type='checkbox']").each(function () {
+	// Apply any checkboxes in the credits section of index.template.html
+	$(".credits input[type='checkbox']").each(function () {
 		var id = $(this).attr('id');
 		if (id && Object.hasOwn(dict, id)) {
 			$(this).prop('checked', !!dict[id]);
@@ -92,7 +92,7 @@ function initAiOptionsPersistence() {
 	}
 
 	// Keep storage in sync on any checkbox change within AI options or in the credits section (index.template.html)
-	$("#aiOptions :input, .credits input[type='checkbox'], #cc-sets input[type='checkbox']").on('change', function () {
+	$("#aiOptions :input, .credits input[type='checkbox']").on('change', function () {
 		saveAiOptionsToStorage();
 	});
 }
@@ -241,120 +241,58 @@ function performCalculations() {
 	$("#resultHeaderR").text(p2.name + "'s moves vs. " + p1.name);
 	$("#resultHealthL").text("Foe " + p2.name + "'s Health");
 	$("#resultHealthR").text("Foe " + p1.name + "'s Health");
-	paintSpeedCompare(p1, p2, p1field, p2field);
+	paintMatchups(p1, p2, p1field, p2field);
 }
 
-// "Show Speed": each Team/Box sprite gets data-speed F, T or S against the active AI Pokémon, and each
-// opposing team sprite against the active player Pokémon. The CSS draws the circle while the box is ticked.
-function paintSpeedCompare(p1, p2, p1field, p2field) {
-	[["#trainer-mons", p2, p1field], ["#opp-trainer-mons", p1, p2field]].forEach(function (side) {
-		var foe = side[1], field = side[2];
-		if (!$(side[0] + " .show-speed input").is(":checked")) return;
-		$(side[0] + " img.trainer-pok").each(function () {
+// "Matchups": while a panel's box is ticked, each sprite in it is marked from your side: in Team/Box each of your
+// Pokémon vs the AI's active one, in Opposing team your active one vs each of theirs. data-you / data-it are "sure"
+// (an OHKO on every roll) or "might" (on some rolls); data-it is "wall" when its best roll can't 3HKO you and you hit
+// harder. data-speed is F, T or S (Trick Room ignored). The hover title gets each side's best hit and both Speeds.
+function paintMatchups(p1, p2, p1field, p2field) {
+	[["#trainer-mons", true], ["#opp-trainer-mons", false]].forEach(function (panel) {
+		var on = $(panel[0] + " .matchups input").is(":checked");
+		$(panel[0] + " img.trainer-pok").each(function () {
+			if (this.dataset.title === undefined) this.dataset.title = this.title;
+			this.title = this.dataset.title;
+			delete this.dataset.you;
+			delete this.dataset.it;
+			delete this.dataset.speed;
+			if (!on) return;
 			try {
 				var mon = createPokemon(this.dataset.id);
 				if (mon.hasAbility("Unburden")) mon.abilityOn = false; // its item isn't used up yet
-				var spe = calc.calculate(gen, mon, foe, new calc.Move(gen, "(No Move)"), field).attacker.stats.spe;
-				this.dataset.speed = spe > foe.stats.spe ? "F" : spe < foe.stats.spe ? "S" : "T";
+				var you = panel[1] ? bestHit(mon, p2, p1field) : bestHit(p1, mon, p1field);
+				var it = panel[1] ? bestHit(p2, mon, p2field) : bestHit(mon, p1, p2field);
 			} catch (e) {
-				delete this.dataset.speed; // no circle for a sprite whose set can't be built
+				return; // no marks for a sprite whose set can't be built
 			}
+			var ko = function (h) { return h.sure ? "sure" : h.might ? "might" : ""; };
+			if (ko(you)) this.dataset.you = ko(you);
+			if (it.no3HKO && you.hi > it.hi) this.dataset.it = "wall";
+			else if (ko(it)) this.dataset.it = ko(it);
+			this.dataset.speed = you.spe > it.spe ? "F" : you.spe < it.spe ? "S" : "T";
+			var line = function (who, h) { return who + ": " + h.move + " " + h.lo + " - " + h.hi + "%"; };
+			this.title = [this.title, line("You", you), line("It", it), "Speed: " + you.spe + " vs " + it.spe].filter(Boolean).join("\n");
 		});
 	});
 }
 
-// calc colors
-function calculationsColors(p1info, p2) {
-	if (!p2) {
-		var p2info = $("#p2");
-		var p2 = createPokemon(p2info);
-	}
-	var p1 = createPokemon(p1info);
-	var p1field = createField();
-	var p2field = p1field.clone().swap();
-
-	damageResults = calculateAllMoves(gen, p1, p1field, p2, p2field);
-	p1 = damageResults[0][0].attacker;
-	p2 = damageResults[1][0].attacker;
-	p1.maxDamages = [];
-	p2.maxDamages = [];
-	var p1s = p1.stats.spe;
-	var p2s = p2.stats.spe;
-
-	// unburden change
-	var p1AbilityToggle = $("#p1").find(".abilityToggle").is(":checked");
-
-	if (p1.ability == "Unburden" && !p1AbilityToggle) {
-		p1s = p1s / 2;
-	}
-
-	//Faster Tied Slower
-	var fastest = p1s > p2s ? "F" : p1s < p2s ? "S" : p1s === p2s ? "T" : undefined;
-	var result, highestRoll, lowestRoll, damage = 0;
-	//goes from the most optimist to the least optimist
-	var p1KO = 0, p2KO = 0;
-	//Highest damage
-	var p1HD = 0, p2HD = 0;
-	for (var i = 0; i < 4; i++) {
-		// P1
-		result = damageResults[0][i];
-		//lowest rolls in %
-		damage = result.damage[0] ? result.damage[0] : result.damage;
-		lowestRoll = damage * p1.moves[i].hits / p2.stats.hp * 100;
-		damage = result.damage[15] ? result.damage[15] : result.damage;
-		highestRoll = damage * p1.moves[i].hits / p2.stats.hp * 100;
-		if (highestRoll > p1HD) {
-			p1HD = highestRoll;
-		}
-		if (lowestRoll >= 100) {
-			p1KO = 1;
-		} else { //if lowest kill obviously highest will
-			//highest rolls in %
-			if (highestRoll >= 100) {
-				if (p1KO == 0) {
-					p1KO = 2;
-				}
-			}
-		}
-
-		// P2
-		result = damageResults[1][i];
-		//some damage like sonic boom acts a bit weird.
-		damage = result.damage[0] ? result.damage[0] : result.damage;
-		lowestRoll = damage * p2.moves[i].hits / p1.stats.hp * 100;
-		damage = result.damage[15] ? result.damage[15] : result.damage;
-		highestRoll = damage * p2.moves[i].hits / p1.stats.hp * 100;
-		if (highestRoll > p2HD) {
-			p2HD = highestRoll;
-		}
-		if (lowestRoll >= 100) {
-			p2KO = 4;
-		} else {
-			if (highestRoll >= 100) {
-				if (p2KO < 3) {
-					p2KO = 3;
-				}
-			}
-		}
-	}
-	// Checks if the pokemon walls it
-	// i wouldn't mind change this algo for a smarter one.
-
-	// if the adversary don't three shots our pokemon
-	if (Math.round(p2HD * 3) < 100) {
-		// And if our pokemon does more damage
-		if (p1HD > p2HD) {
-			if (p1HD > 100) {
-				// Then i consider it a wall that may OHKO
-				return {speed: fastest, code: "WMO"};
-			}
-			// if not Then i consider it a good wall
-			return {speed: fastest, code: "W"};
-		}
-	}
-	p1KO = p1KO > 0 ? p1KO.toString() : "";
-	p2KO = p2KO > 0 ? p2KO.toString() : "";
-	return {speed: fastest, code: p1KO + p2KO};
+// The attacker's strongest move against the defender: lo / hi in % of max HP, rounded as the results board does.
+// sure / might: some move OHKOs from the defender's current HP on every roll / on its best roll. no3HKO: no move 3HKOs.
+function bestHit(attacker, defender, field) {
+	var best = {move: "(No Move)", lo: 0, hi: 0, sure: false, might: false, no3HKO: true, spe: 0};
+	attacker.moves.forEach(function (move) {
+		var r = calc.calculate(gen, attacker, defender, move, field);
+		var cur = r.defender.curHP(), max = r.defender.maxHP(), range = r.range();
+		var lo = range[0] * move.hits, hi = range[1] * move.hits;
+		var pct = function (d) { return Math.floor(d * 1000 / max) / 10; };
+		if (pct(hi) > best.hi) Object.assign(best, {move: move.name, lo: pct(lo), hi: pct(hi)});
+		best.sure = best.sure || lo >= cur;
+		best.might = best.might || hi >= cur;
+		best.no3HKO = best.no3HKO && hi * 3 < cur;
+		best.spe = r.attacker.stats.spe;
+	});
+	return best;
 }
 
 // when different move selected, change strings
@@ -595,10 +533,6 @@ $(document).ready(function () {
 		*/
 		if (window.NO_CALC) {
 			return;
-		}
-
-		if (document.getElementById("cc-auto-refr").checked) {
-			window.refreshColorCode();
 		}
 
 		performCalculations();

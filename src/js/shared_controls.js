@@ -2071,75 +2071,6 @@ function resetTrainer() {
 }
 
 
-function HideShowCCSettings() {
-	$('#show-cc')[0].toggleAttribute("hidden");
-	$('#hide-cc')[0].toggleAttribute("hidden");
-	$('#refr-cc')[0].toggleAttribute("hidden");
-	$('#info-cc')[0].toggleAttribute("hidden");
-	$('#cc-sets')[0].toggleAttribute("hidden");
-}
-
-function colorCodeUpdate() {
-	var speCheck = document.getElementById("cc-spe-border").checked;
-	var ohkoCheck = document.getElementById("cc-ohko-color").checked;
-	if (!speCheck && !ohkoCheck) {
-		return;
-	}
-	var pMons = document.getElementsByClassName("trainer-pok left-side");
-	// i calc here to alleviate some calculation
-	var p2info = $("#p2");
-	var p2 = createPokemon(p2info);
-	for (let i = 0; i < pMons.length; i++) {
-		let set = pMons[i].getAttribute("data-id");
-		let idColor = calculationsColors(set, p2);
-		if (speCheck && ohkoCheck) {
-			pMons[i].className = `trainer-pok left-side mon-speed-${idColor.speed} mon-dmg-${idColor.code}`;
-		} else if (speCheck) {
-			pMons[i].className = `trainer-pok left-side mon-speed-${idColor.speed}`;
-		} else if (ohkoCheck) {
-			pMons[i].className = `trainer-pok left-side mon-dmg-${idColor.code}`;
-		}
-
-
-	}
-	var p1monEl = document.getElementById("p1mon");
-	var colorCodeMonHeader = document.getElementById("colorCodeMonHeader");
-	if (p1monEl && p1monEl.src && colorCodeMonHeader && colorCodeMonHeader.checked) {
-		try {
-			var p1Color = calculationsColors($("#p1"), p2);
-			if (speCheck && ohkoCheck) {
-				p1monEl.className = `mon-speed-${p1Color.speed} mon-dmg-${p1Color.code}`;
-			} else if (speCheck) {
-				p1monEl.className = `mon-speed-${p1Color.speed}`;
-			} else if (ohkoCheck) {
-				p1monEl.className = `mon-dmg-${p1Color.code}`;
-			}
-		} catch (e) {}
-	}
-}
-function showColorCodes() {
-	colorCodeUpdate();
-	HideShowCCSettings();
-}
-
-function refreshColorCode() {
-	colorCodeUpdate();
-}
-
-function hideColorCodes() {
-	var pMons = document.getElementsByClassName("trainer-pok left-side");
-	for (let i = 0; i < pMons.length; i++) {
-		pMons[i].className = "trainer-pok left-side";
-	}
-	document.getElementById("p1mon").className = "";
-	document.getElementById("cc-auto-refr").checked = false;
-	HideShowCCSettings();
-}
-
-function toggleInfoColorCode() {
-	document.getElementById("info-cc-field").toggleAttribute("hidden");
-}
-
 function TrashPokemon() {
 	var maybeMultiple = document.getElementById("trash-box").getElementsByClassName("trainer-pok");
 	if (maybeMultiple.length == 0) {
@@ -2201,47 +2132,6 @@ function handleDragLeave(ev) {
 	ev.target.classList.remove('over');
 }
 
-function SpeedBorderSetsChange(ev) {
-	var monImgs = document.getElementsByClassName("left-side");
-	if (ev.target.checked) {
-		for (let monImg of monImgs) {
-			monImg.classList.remove("mon-speed-none");
-		}
-	} else {
-		for (let monImg of monImgs) {
-			monImg.classList.add("mon-speed-none");
-		}
-	}
-	var p1monEl = document.getElementById("p1mon");
-	if (p1monEl && p1monEl.className) {
-		if (ev.target.checked) {
-			p1monEl.classList.remove("mon-speed-none");
-		} else {
-			p1monEl.classList.add("mon-speed-none");
-		}
-	}
-}
-
-function ColorCodeSetsChange(ev) {
-	var monImgs = document.getElementsByClassName("left-side");
-	if (ev.target.checked) {
-		for (let monImg of monImgs) {
-			monImg.classList.remove("mon-dmg-none");
-		}
-	} else {
-		for (let monImg of monImgs) {
-			monImg.classList.add("mon-dmg-none");
-		}
-	}
-	var p1monEl = document.getElementById("p1mon");
-	if (p1monEl && p1monEl.className) {
-		if (ev.target.checked) {
-			p1monEl.classList.remove("mon-dmg-none");
-		} else {
-			p1monEl.classList.add("mon-dmg-none");
-		}
-	}
-}
 function setupSideCollapsers() {
 	var applyF = btns => {
 		for (var i = 0; i < btns.length; i++) {
@@ -2431,22 +2321,7 @@ $(document).ready(function () {
 	$("#previous-trainer").click(previousTrainer);
 	$("#next-trainer").click(nextTrainer);
 	$("#reset-trainer").click(resetTrainer);
-	$('#show-cc').click(showColorCodes);
-	$('#hide-cc').click(hideColorCodes);
-	$('#refr-cc').click(refreshColorCode);
-	$('#info-cc').click(toggleInfoColorCode);
 	$('#trash-pok').click(TrashPokemon);
-	$('#cc-spe-border').change(SpeedBorderSetsChange);
-	$('#cc-ohko-color').change(ColorCodeSetsChange);
-	$('#cc-spe-border')[0].checked = true;
-	$('#cc-ohko-color')[0].checked = true;
-	$(document).on("change", "#colorCodeMonHeader", function () {
-		if (!this.checked) {
-			document.getElementById("p1mon").className = "";
-		} else {
-			colorCodeUpdate();
-		}
-	});
 	$('#singles-format').click(updateSingleDoublesIcon);
 	$('#doubles-format').click(updateSingleDoublesIcon);
 	for (let dropzone of document.getElementsByClassName("dropzone")) {

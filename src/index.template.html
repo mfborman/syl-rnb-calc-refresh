@@ -388,11 +388,20 @@
             <fieldset class="poke-info" id="trainer-mons">
                 <legend class="team-legend">
                     <span id="team-box-legend">Team/Box</span>
-                    <label class="show-speed" title="Green: Faster than current foe&#10;Grey: Equal speed to current foe&#10;Red: Slower than current foe"><input type="checkbox" class="calc-trigger"> Show Speed</label>
+                    <label class="matchups" title="Mark each Pokémon here with how it matches up against the other side&#39;s active Pokémon"><input type="checkbox" class="calc-trigger"> Matchups</label> <label class="matchups-key-toggle" title="Show or hide the Matchups key"><input type="checkbox" checked> Key</label>
                     <span id="search-inline" class="search-inline">
                         <input type="text" id="search" placeholder="Search" />
                     </span>
                 </legend>
+                <div class="matchups-key">
+                    <span><i class="mu-sw" data-you="sure"></i>You OHKO it</span>
+                    <span><i class="mu-sw" data-it="sure"></i>It OHKOs you</span>
+                    <span><i class="mu-sw" data-it="wall"></i>You wall it: it 4HKOs you at worst, and you hit harder</span>
+                    <span><i class="mu-sw" data-you="might" data-it="might"></i>Stripes: only on some rolls</span>
+                    <span><i class="mu-sw" data-speed="F"></i>You&#39;re faster</span>
+                    <span><i class="mu-sw" data-speed="T"></i>Speed tie (no badge: slower)</span>
+                    <span>Hover a Pokémon for the numbers</span>
+                </div>
                 <div>
                     <legend align="center">Team</legend>
                     <div id="team-poke-list" class="box-poke dropzone">
@@ -971,48 +980,6 @@
                     <br>
                     <button class="deadzone" id="clearSets">Remove Pokémon from all boxes</button>
                 </div>
-                <hr>
-                <div>
-                    <legend align="center">Color Coding</legend>
-                    <button id="show-cc">Show</button>
-                    <button id="hide-cc" hidden>Hide</button>
-                    <button id="refr-cc" hidden>Refresh</button>
-                    <button id="info-cc" hidden>Color Code Explanation</button>
-                    <div id="info-cc-field" class="info-paragraph" hidden>
-                        <h5>Speed Borders</h5>
-                        <b class="mon-speed-F">Blue</b> Outspeeds
-                        <b class="mon-speed-T">Purple</b> Speed Tie
-                        <b class="mon-speed-S">Black</b> Slower
-                        <h5>OHKO Colors</h5>
-                        <b class="mon-dmg-WMO">Hard Counter</b> (Gets 4HKO'd at worse and may OHKO)
-                        <br>
-                        <b class="mon-dmg-W">Walls</b> (Gets 4HKO'd at worse and does more damage)
-                        <br>
-                        <b class="mon-dmg-1">Always OHKOs</b>
-                        <br>
-                        <b class="mon-dmg-2">Might OHKO</b>
-                        <br>
-                        <b class="mon-dmg-3">Might get OHKO'd</b>
-                        <br>
-                        <b class="mon-dmg-4">Always gets OHKO'd</b>
-                        <br>
-                        <b class="mon-dmg-14">Both sides OHKO each other</b>
-                        <br>
-                        <b class="mon-dmg-23">Both sides might OHKO each other</b>
-                        <br>
-                        <b class="mon-dmg-13">Always OHKOs but may get OHKO'd</b>
-                        <br>
-                        <b class="mon-dmg-24">Might OHKO but always gets OHKO'd</b>
-                        <p>
-                            Note: Color coding is intended to help, though some caveats and quirks are missed
-                        </p>
-                    </div>
-                    <div id ="cc-sets" hidden>
-                        <input type="checkbox" name="cc-spe-border" id="cc-spe-border" checked>Speed Border
-                        <input type="checkbox" name="cc-ohko-color" id="cc-ohko-color" checked>OHKO Color
-                        <input type="checkbox" name="cc-auto-refr" id="cc-auto-refr" autocomplete="off">Auto-Refresh
-                    </div>
-                </div>
             
             </fieldset>
         </div> 
@@ -1379,7 +1346,16 @@
     <div class="panel rf-right">
         <div aria-label="trainer-poks" role="region">
             <fieldset class="poke-info" id="opp-trainer-mons">
-                <legend align="center">Opposing team <label class="show-speed" title="Green: Faster than current foe&#10;Grey: Equal speed to current foe&#10;Red: Slower than current foe"><input type="checkbox" class="calc-trigger"> Show Speed</label></legend>
+                <legend align="center">Opposing team <label class="matchups" title="Mark each Pokémon here with how it matches up against the other side&#39;s active Pokémon"><input type="checkbox" class="calc-trigger"> Matchups</label> <label class="matchups-key-toggle" title="Show or hide the Matchups key"><input type="checkbox" checked> Key</label></legend>
+                <div class="matchups-key">
+                    <span><i class="mu-sw" data-you="sure"></i>You OHKO it</span>
+                    <span><i class="mu-sw" data-it="sure"></i>It OHKOs you</span>
+                    <span><i class="mu-sw" data-it="wall"></i>You wall it: it 4HKOs you at worst, and you hit harder</span>
+                    <span><i class="mu-sw" data-you="might" data-it="might"></i>Stripes: only on some rolls</span>
+                    <span><i class="mu-sw" data-speed="F"></i>You&#39;re faster</span>
+                    <span><i class="mu-sw" data-speed="T"></i>Speed tie (no badge: slower)</span>
+                    <span>Hover a Pokémon for the numbers</span>
+                </div>
                 <div class="trainer-poks">
                     <div class="trainer-pok-list-opposing">
                         <div class="trainer-pok-container"> 
@@ -2066,10 +2042,6 @@
         <li>
             <label class="unselectable" for="showCritPercentages">Show Crit Percentages</label>
             <input class="" type="checkbox" name="showCritPercentages" id="showCritPercentages" aria-describedby="aiOption" checked />
-        </li>
-        <li>
-            <label class="unselectable" for="colorCodeMonHeader">Color Coding Mon Header</label>
-            <input class="" type="checkbox" name="colorCodeMonHeader" id="colorCodeMonHeader" aria-describedby="aiOption" checked />
         </li>
         <li>
             <label class="unselectable" for="showGauntlets">Show Gauntlets Together</label>
