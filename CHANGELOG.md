@@ -38,6 +38,7 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - **Export All** now opens its window even when you have no saved sets. Before, clicking it did nothing.
 - Smogon links for Pokémon with spaces, dots or accents in their names, such as Mr. Mime, Type: Null and Flabébé, now open the right page instead of a broken one.
 - Covet's tooltip now says "No additional effect." instead of describing item stealing.
+- Move tooltips now describe Run & Bun's versions of changed moves instead of the vanilla Sword/Shield ones. Effect chances: Charge Beam and Rock Smash are 100%, Smog always poisons, Leaf Tornado, Night Daze and Octazooka are 30%, and Mirror Shot and Mud Bomb are 20%. Effects: Thief no longer steals items, Defend Order works like Protect, Dark Void isn't limited to Darkrai, Destiny Bond doesn't fail when used in a row, and Thunder Wave can't miss when an Electric type uses it. Explosion, Self-Destruct and Misty Explosion say they halve the target's Defense, Return and Frustration say they're always 102 power, and Hidden Power says it's always 60. Damage numbers don't change: the calc already used these values.
 
 ## 2026-12-07: UI redesign ([#2](https://github.com/mfborman/syl-rnb-calc-refresh/pull/2))
 
