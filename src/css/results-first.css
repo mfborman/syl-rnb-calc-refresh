@@ -719,6 +719,12 @@ body.rf {
 .rf .trainer-pok:hover { outline-color: var(--rf-p2); }
 .rf .trainer-pok.left-side:hover { outline-color: var(--rf-p1); }
 .rf #opp-trainer-mons button { margin-right: .3rem; }
+/* Show Gauntlets Together: one labelled block per fight, the fight you're on marked in the foe colour */
+.rf .gauntlet-note { flex-basis: 100%; font: 600 12px/1.3 var(--rf-font); color: var(--rf-ink-2); }
+.rf .gauntlet-fight { flex-basis: 100%; padding: 3px 0 3px 8px; border-left: 3px solid var(--rf-line-strong); }
+.rf .gauntlet-fight.current { border-left-color: var(--rf-p2); }
+.rf .gauntlet-label { font: 400 12px/1.3 var(--rf-font); color: var(--rf-ink-2); }
+.rf .gauntlet-fight.current .gauntlet-label { font-weight: 600; color: var(--rf-ink); }
 /* Show Speed: a pale circle behind each sprite (data-speed set by paintSpeedCompare) while its panel's box is ticked */
 .rf .show-speed { margin-left: .8rem; font: 400 12.5px var(--rf-font); color: var(--rf-ink-2); white-space: nowrap; cursor: pointer; }
 .rf .show-speed input { margin: 0 .25rem 0 0; vertical-align: -2px; }
