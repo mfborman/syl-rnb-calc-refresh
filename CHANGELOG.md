@@ -31,6 +31,7 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - The **Trick Room**, **Magic Room**, **Wonder Room** and **Gravity** tags now all show under the Speed capsule at the top of the results board, two to a row when several are on, instead of at the bottom corner of the summary card. Before, only Trick Room had a tag there. On windows narrower than 1280px, where there's no Speed capsule, they show in a row under the move lists.
 - The weather buttons work like the terrain buttons: there's no **None** button any more, clicking the selected weather turns it off, and clicking another weather switches to it. The calc still starts with no weather.
 - In the **Field** panel, Magic Room, Wonder Room, Trick Room and Gravity sit under their own divider line, below the weather.
+- The browser tab is now titled "Refreshed RnB Calc" instead of "RnB Damage Calculator".
 
 ### Fixed
 - The **Moves** button in a Pokémon card's "Show" filter now hides and shows that card's moves, like Type, Stats and HP do. Before, the moves stayed visible.
