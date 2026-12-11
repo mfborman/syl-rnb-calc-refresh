@@ -634,9 +634,13 @@ function drawTrainers(fullSetName, isOpposing) {
 		var showGauntlets = $("#showGauntlets").is(':checked');
 		var gauntletKey = positionInTwoDList(trName, GAUNTLETS);
 		if (showGauntlets && gauntletKey != -1) {
-			for (var i = 0; i < GAUNTLETS[gauntletKey].length; i++) {
-				var trainer = GAUNTLETS[gauntletKey][i];
-				trpok_html += createOppTrPokRow('Mon (' + trainer + ')');
+			var fights = GAUNTLETS[gauntletKey];
+			// no "[" in these labels: nextTrainer/previousTrainer parse the set ids out of this box's HTML
+			trpok_html += `<div class="gauntlet-note">Gauntlet: ${fights.length} fights in a row, no break</div>`;
+			for (var i = 0; i < fights.length; i++) {
+				var current = fights[i] === trName ? " current" : "";
+				trpok_html += `<div class="gauntlet-fight${current}"><div class="gauntlet-label">Fight ${i + 1}: ${fights[i]}</div>`
+					+ createOppTrPokRow('Mon (' + fights[i] + ')') + '</div>';
 			}
 		} else {
 			trpok_html += createOppTrPokRow(fullSetName);
