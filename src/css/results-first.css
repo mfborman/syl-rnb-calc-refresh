@@ -186,7 +186,8 @@ body.rf {
     color: var(--rf-board-ink);
     font-variant-numeric: tabular-nums;
 }
-.rf .rf-plate-hp { display: inline-flex; align-items: center; gap: .45rem; }
+.rf .rf-plate-hp, .rf .rf-plate-hp:hover { display: inline-flex; align-items: center; gap: .45rem; font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+.rf .rf-plate-hp:hover .rf-hpbar { box-shadow: 0 0 0 2px var(--rf-ink-2); }
 .rf .rf-hpbar { display: inline-block; width: 92px; height: 10px; border-radius: 5px; background: var(--rf-track); overflow: hidden; }
 .rf .rf-hpbar > span { display: block; height: 100%; width: 100%; background: var(--rf-hp-high); }
 .rf .rf-hpbar > span[data-hp="mid"] { background: var(--rf-hp-mid); }
@@ -478,7 +479,7 @@ body.rf {
     box-shadow: inset 0 0 0 1px var(--rf-board-line);
 }
 .rf .big-text { margin: 0 0 .3rem; font: 600 17px/1.4 var(--rf-data); }
-.rf .big-text #mainResult:hover, .rf .small-text #damageValues:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.rf .big-text #mainResult:hover, .rf .small-text #damageValues .dmg-label:hover { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
 .rf .small-text { font: 12.5px/1.5 var(--rf-font); color: var(--rf-board-ink-2); font-variant-numeric: tabular-nums; }
 .rf .rf-key {
     display: flex;

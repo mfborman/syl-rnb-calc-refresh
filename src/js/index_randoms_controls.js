@@ -303,23 +303,47 @@ $(".result-move").change(function () {
 			var desc = result.fullDesc(notation, false);
 			if (desc.indexOf('--') === -1) desc += ' -- possibly the worst move ever';
 			$("#mainResult").text(desc);
-			$("#damageValues").text("Possible damage amounts: (" + displayDamageHits(result.damage) + ")");
+			$("#damageValues").html('<span class="dmg-label" title="Click to copy.">Possible damage amounts:</span> (' + displayDamageHits(result.damage) + ")");
 		}
 	}
 });
 
+// Each roll is a button that takes that much off the defender's HP; "Concise" drops repeated rolls.
 function displayDamageHits(damage) {
-	// Fixed Damage
-	if (typeof damage === 'number') return damage;
-	// Standard Damage
-	if (damage.length > 2) return damage.join(', ');
-	// Fixed Parental Bond Damage
-	if (typeof damage[0] === 'number' && typeof damage[1] === 'number') {
-		return '1st Hit: ' + damage[0] + '; 2nd Hit: ' + damage[1];
+	var concise = $("#concise-damage").is(":checked");
+	function rolls(list) {
+		if (typeof list === 'number') list = [list];
+		if (concise) list = list.filter(function (n, i) { return list.indexOf(n) === i; });
+		return list.map(function (n) {
+			return '<button type="button" class="dmg-roll" data-dmg="' + n + '" title="Subtract from HP">' + n + '</button>';
+		}).join(', ');
 	}
-	// Parental Bond Damage
-	return '1st Hit: ' + damage[0].join(', ') + '; 2nd Hit: ' + damage[1].join(', ');
+	// Fixed or Standard Damage
+	if (typeof damage === 'number' || damage.length > 2) return rolls(damage);
+	// Parental Bond Damage (fixed or rolled)
+	return '1st Hit: ' + rolls(damage[0]) + '; 2nd Hit: ' + rolls(damage[1]);
 }
+
+// Same as typing the HP in, but keeps the selected move instead of jumping to the best one.
+function setCurrentHP(poke, hp) {
+	var picked = $("input[name=resultMove]:checked");
+	$(poke + " .current-hp").val(hp).keyup(); // the keyup handler clamps to 0..max and recalcs
+	picked.prop("checked", true).change();
+	stickyMoves.setSelectedMove(picked.attr("id"));
+}
+
+$("#damageValues").on("click", ".dmg-roll", function () {
+	var defender = $("input[name=resultMove]:checked").attr("id").indexOf("resultMoveL") === 0 ? "#p2" : "#p1";
+	setCurrentHP(defender, $(defender + " .current-hp").val() - $(this).data("dmg"));
+});
+$("#concise-damage").change(function () {
+	$("input[name=resultMove]:checked").change();
+});
+// Clicking a summary plate's HP bar heals that side back to full.
+$(".rf-plate-hp").click(function () {
+	var poke = $(this).closest("#move-result-subgroupL").length ? "#p1" : "#p2";
+	setCurrentHP(poke, $(poke + " .max-hp").first().text());
+});
 
 function findDamageResult(resultMoveObj) {
 	var selector = "#" + resultMoveObj.attr("id");
@@ -551,7 +575,7 @@ $("#mainResult").click(function () {
 	});
 });
 
-$("#damageValues").click(function () {
+$("#damageValues").on("click", ".dmg-label", function () {
 	navigator.clipboard.writeText(`(${$("#damageValues").text().split('(')[1]}`).then(function () {
 		document.getElementById('smallTooltipText').style.visibility = 'visible';
 		setTimeout(function () {
