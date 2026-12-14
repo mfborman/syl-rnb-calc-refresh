@@ -153,12 +153,23 @@ function parseSave(bytes) {
 		m = saveImportDecodeBoxMon(st, off);
 		if (saveImportIsReal(m)) { m.src = 'box'; mons.box.push(m); }
 	}
+	// Items the player owns: held by a party or box Pokémon, or in the bag. The bag is item slots (u16 item id,
+	// u16 encrypted count) in all pockets, from just after the 20 PC item slots to 0xD54. Counts are ignored.
+	mons.owned = mons.party.concat(mons.box).map(function (mon) { return saveImportItemName(mon.item); });
+	for (i = 0x4E8; i < 0xD54; i += 4) mons.owned.push(saveImportItemName(sv.getUint16(i, true)));
+	mons.owned = mons.owned.filter(Boolean);
 	return mons;
+}
+
+function saveImportItemName(id) {
+	var item = RNB_ITEMS[id - 1];
+	// RNB_ITEMS fills the ids the calc has no use for (Potions, Exp. Share, TMs...) with "Poke Ball"; only id 1 is real.
+	return item && (id === 1 || item !== 'Poke Ball') ? item : null;
 }
 
 function monToShowdown(m) {
 	var name = RNB_MONS[m.species - 1] !== undefined ? RNB_MONS[m.species - 1] : '#' + m.species;
-	var item = m.item && RNB_ITEMS[m.item - 1] ? ' @ ' + RNB_ITEMS[m.item - 1] : '';
+	var item = saveImportItemName(m.item) ? ' @ ' + saveImportItemName(m.item) : '';
 	var level = m.src === 'party' ? m.partyLevel : saveImportCalcLevel(m.exp, m.species);
 	var nature = saveImportGetNature(m.hiddenNature, m.pid);
 	var ability = saveImportGetAbility(m.species, m.abilitySlot);
@@ -178,9 +189,7 @@ function monToShowdown(m) {
 	return lines.join('\n');
 }
 
-function parseSaveToShowdownText(bytes) {
-	var mons = parseSave(bytes);
-	if (!mons) return null;
+function saveToShowdownText(mons) {
 	var all = mons.party.concat(mons.box);
 	if (!all.length) return '';
 	return all.map(monToShowdown).join('\n\n') + '\n\n';

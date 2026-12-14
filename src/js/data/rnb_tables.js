@@ -331,7 +331,7 @@ var RNB_ITEMS = [
 	"Grass Memory", "Ice Memory", "Fighting Memory", "Poison Memory", "Ground Memory",
 	"Flying Memory", "Psychic Memory", "Bug Memory", "Rock Memory", "Ghost Memory", "Dragon Memory",
 	"Dark Memory", "Steel Memory", "Fairy Memory", "Rusted Sword", "Rusted Shield", "Red Orb",
-	"Blue Orb", "Venusaurite 84 Venusaur", "Charizardite X", "Charizardite Y", "Blastoisinite",
+	"Blue Orb", "Venusaurite", "Charizardite X", "Charizardite Y", "Blastoisinite",
 	"Beedrillite", "Pidgeotite", "Alakazite", "Slowbronite", "Gengarite", "Kangaskhanite",
 	"Pinsirite", "Gyaradosite", "Aerodactylite", "Mewtwonite X", "Mewtwonite Y", "Ampharosite",
 	"Steelixite", "Scizorite", "Heracronite", "Houndoominite", "Tyranitarite", "Sceptilite",
