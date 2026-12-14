@@ -195,7 +195,8 @@ body.rf {
 .rf .rf-hpbar > span[data-hp="mid"] { background: var(--rf-hp-mid); }
 .rf .rf-hpbar > span[data-hp="low"] { background: var(--rf-hp-low); }
 .rf .rf-plate-first:empty { display: none; }
-.rf .rf-plate-first { padding: 3px 8px; border-radius: 999px; font-size: 12px; border: 1px solid currentColor; }
+.rf .rf-plate-first, .rf .rf-plate-first:hover { padding: 3px 8px; border-radius: 999px; font: inherit; font-size: 12px; border: 1px solid currentColor; background: none; }
+.rf .rf-plate-first:hover { box-shadow: inset 0 0 0 1px currentColor; }
 .rf #move-result-subgroupL .rf-plate-first { color: var(--rf-board-p1); }
 .rf #move-result-subgroupR .rf-plate-first { color: var(--rf-board-p2); }
 
