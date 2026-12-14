@@ -667,7 +667,8 @@ $(".set-selector").change(function () {
 		var pokeObj = $(this).closest(".poke-info");
 		// Each side remembers the outgoing set's HP and "item deactivated" box for this page session.
 		var memory = pokeObj.data("memory") || {};
-		if (pokeObj.data("set")) memory[pokeObj.data("set")] = {hp: ~~pokeObj.find(".current-hp").val(), itemOff: pokeObj.find(".item-off").prop("checked")};
+		var prevHP = ~~pokeObj.find(".current-hp").val();
+		if (pokeObj.data("set")) memory[pokeObj.data("set")] = {hp: prevHP, itemOff: pokeObj.find(".item-off").prop("checked")};
 		pokeObj.data({memory: memory, set: fullSetName});
 		var remembered = memory[fullSetName];
 		if (stickyMoves.getSelectedSide() === pokeObj.prop("id")) {
@@ -841,9 +842,10 @@ $(".set-selector").change(function () {
 		} else {
 			formeObj.hide();
 		}
-		// A set not seen before on this side starts at full HP with its item on.
+		// "HP Persist" on: the set's remembered HP, full if not seen before. Off: the outgoing HP number carries over.
+		// Either way a set not seen before starts with its item on.
 		var maxHP = calcHP(pokeObj);
-		var hp = remembered ? Math.min(remembered.hp, maxHP) : maxHP;
+		var hp = Math.min(maxHP, !$("#hpPersist").is(":checked") ? prevHP : remembered ? remembered.hp : maxHP);
 		pokeObj.find(".current-hp").val(hp);
 		calcPercentHP(pokeObj, maxHP, hp);
 		pokeObj.find(".item-off").prop("checked", !!remembered && remembered.itemOff);
