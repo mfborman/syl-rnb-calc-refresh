@@ -1365,8 +1365,7 @@ $(".gen").change(function () {
 	$("select.move-selector").find("option").remove().end().append(moveOptions);
 	var abilityOptions = getSelectOptions(abilities, true);
 	$("select.ability").find("option").remove().end().append("<option value=\"\">(other)</option>" + abilityOptions);
-	var itemOptions = getSelectOptions(items, true);
-	$("select.item").find("option").remove().end().append("<option value=\"\">(none)</option>" + itemOptions);
+	$("select.item").find("option").remove().end().append(getItemOptions());
 
 	$(".set-selector").val(getFirstValidSetOption().id);
 	$(".set-selector").change();
@@ -1489,6 +1488,13 @@ function getSelectOptions(arr, sort, defaultOption) {
 		r += '<option value="' + arr[i] + '" ' + (defaultOption === i ? 'selected' : '') + '>' + arr[i] + '</option>';
 	}
 	return r;
+}
+// Item list: (none), the items in the bag of the last imported .sav, a divider, then the rest, each part A-Z.
+function getItemOptions() {
+	var bag = JSON.parse(localStorage.savBagItems || "[]"), inBag = [], rest = [];
+	items.sort().forEach(function (item) { (bag.indexOf(item) !== -1 ? inBag : rest).push(item); });
+	return "<option value=\"\">(none)</option>" + getSelectOptions(inBag) +
+		(inBag.length ? "<option disabled>──────────</option>" : "") + getSelectOptions(rest);
 }
 var stickyMoves = (function () {
 	var lastClicked = 'resultMoveL1';

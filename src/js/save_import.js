@@ -153,6 +153,13 @@ function parseSave(bytes) {
 		m = saveImportDecodeBoxMon(st, off);
 		if (saveImportIsReal(m)) { m.src = 'box'; mons.box.push(m); }
 	}
+	// The bag: item slots (u16 item id, u16 encrypted count) from just after the 20 PC item slots to 0xD54, all pockets.
+	mons.bag = [];
+	for (i = 0x4E8; i < 0xD54; i += 4) {
+		var id = sv.getUint16(i, true), item = RNB_ITEMS[id - 1];
+		// RNB_ITEMS fills the ids the calc has no use for (Potions, TMs...) with "Poke Ball"; only id 1 is a real one.
+		if (item && (id === 1 || item !== 'Poke Ball')) mons.bag.push(item);
+	}
 	return mons;
 }
 
@@ -178,9 +185,7 @@ function monToShowdown(m) {
 	return lines.join('\n');
 }
 
-function parseSaveToShowdownText(bytes) {
-	var mons = parseSave(bytes);
-	if (!mons) return null;
+function saveToShowdownText(mons) {
 	var all = mons.party.concat(mons.box);
 	if (!all.length) return '';
 	return all.map(monToShowdown).join('\n\n') + '\n\n';

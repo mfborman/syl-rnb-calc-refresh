@@ -15,11 +15,18 @@ function placeBsBtn() {
 		if (!file) return;
 		var reader = new FileReader();
 		reader.onload = function () {
-			var text = parseSaveToShowdownText(new Uint8Array(reader.result));
-			if (text === null) {
+			var save = parseSave(new Uint8Array(reader.result));
+			if (!save) {
 				alert("Not a recognizable save file.");
 				return;
 			}
+			// Bag items go to the top of the item lists, now and after a reload.
+			localStorage.savBagItems = JSON.stringify(save.bag);
+			$("select.item").each(function () {
+				var item = $(this).val();
+				$(this).html(getItemOptions()).val(item);
+			});
+			var text = saveToShowdownText(save);
 			if (text === "") {
 				alert("Save decoded but no Pokémon found in party or box.");
 				return;
