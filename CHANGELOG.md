@@ -45,6 +45,8 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - On windows narrower than 1280px, where the two move lists stack and there's no Speed capsule, clicking the **Moves first** tag does what clicking the capsule does: it selects the strongest move of the Pokémon that moves first and unlocks any move you had locked.
 
 ### Fixed
+- Importing a save file now keeps names with an apostrophe: King's Rock, King's Shield, Forest's Curse, Land's Wrath, Nature's Madness, Dragon's Maw and Oricorio-Pa'u. Before, they were cut off at the apostrophe ("King", "Land"), so the Pokémon lost that item, move or ability, or wasn't found.
+- Importing a save file now keeps Soft-Boiled and Zygarde-10%. Before, they came through as "Soft Boiled" and "Zygarde-10", so the Pokémon lost Soft-Boiled and a 10% Zygarde wasn't found.
 - The **Moves** button in a Pokémon card's "Show" filter now hides and shows that card's moves, like Type, Stats and HP do. Before, the moves stayed visible.
 - Importing a save file or a pasted team could give a Pokémon the ability of the Pokémon listed after it, and with only one move its level too, whenever it knew two or fewer moves. For example, a Budew followed by a Salandit was imported with Corrosion instead of Poison Point.
 - **Export All** now opens its window even when you have no saved sets. Before, clicking it did nothing.
