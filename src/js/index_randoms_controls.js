@@ -324,10 +324,11 @@ function displayDamageHits(damage) {
 	return '1st Hit: ' + rolls(damage[0]) + '; 2nd Hit: ' + rolls(damage[1]);
 }
 
-// Same as typing the HP in, but keeps the selected move instead of jumping to the best one.
-function setCurrentHP(poke, hp) {
+// Same as typing the HP into the panel's box (".current-hp" by default, or ".percent-hp"), but keeps the
+// selected move instead of jumping to the best one.
+function setCurrentHP(poke, hp, box) {
 	var picked = $("input[name=resultMove]:checked");
-	$(poke + " .current-hp").val(hp).keyup(); // the keyup handler clamps to 0..max and recalcs
+	$(poke + " " + (box || ".current-hp")).val(hp).keyup(); // the keyup handler clamps, fills in the other box and recalcs
 	picked.prop("checked", true).change();
 	stickyMoves.setSelectedMove(picked.attr("id"));
 }
@@ -340,9 +341,14 @@ $("#concise-damage").change(function () {
 	$("input[name=resultMove]:checked").change();
 });
 // Clicking a summary plate's HP bar heals that side back to full.
-$(".rf-plate-hp").click(function () {
+$(".rf-plate-heal").click(function () {
 	var poke = $(this).closest("#move-result-subgroupL").length ? "#p1" : "#p2";
 	setCurrentHP(poke, $(poke + " .max-hp").first().text());
+});
+// Typing HP or % on a summary plate fills in the same box on that side's Pokémon panel.
+$(".rf-plate-cur, .rf-plate-pct").on("focus", function () { $(this).select(); }).on("input", function () {
+	var poke = $(this).closest("#move-result-subgroupL").length ? "#p1" : "#p2";
+	setCurrentHP(poke, $(this).val(), $(this).hasClass("rf-plate-pct") ? ".percent-hp" : ".current-hp");
 });
 
 function findDamageResult(resultMoveObj) {

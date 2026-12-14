@@ -638,6 +638,12 @@ $(".set-selector").change(function () {
 	var pokemon = pokedex[pokemonName];
 	if (pokemon) {
 		var pokeObj = $(this).closest(".poke-info");
+		// Each side remembers the outgoing set's HP and "item deactivated" box for this page session.
+		var memory = pokeObj.data("memory") || {};
+		var prevHP = ~~pokeObj.find(".current-hp").val();
+		if (pokeObj.data("set")) memory[pokeObj.data("set")] = {hp: prevHP, itemOff: pokeObj.find(".item-off").prop("checked")};
+		pokeObj.data({memory: memory, set: fullSetName});
+		var remembered = memory[fullSetName];
 		if (stickyMoves.getSelectedSide() === pokeObj.prop("id")) {
 			stickyMoves.clearStickyMove();
 		}
@@ -807,7 +813,13 @@ $(".set-selector").change(function () {
 		} else {
 			formeObj.hide();
 		}
-		calcHP(pokeObj);
+		// "HP Persist" on: the set's remembered HP, full if not seen before. Off: the outgoing HP number carries over.
+		// Either way a set not seen before starts with its item on.
+		var maxHP = calcHP(pokeObj);
+		var hp = Math.min(maxHP, !$("#hpPersist").is(":checked") ? prevHP : remembered ? remembered.hp : maxHP);
+		pokeObj.find(".current-hp").val(hp);
+		calcPercentHP(pokeObj, maxHP, hp);
+		pokeObj.find(".item-off").prop("checked", !!remembered && remembered.itemOff);
 		calcStats(pokeObj);
 		abilityObj.change();
 		itemObj.change();
@@ -1098,7 +1110,8 @@ function createPokemon(pokeInfo) {
 		if (gen === 1) baseStats.spd = baseStats.spa;
 
 		var ability = pokeInfo.find(".ability").val();
-		var item = pokeInfo.find(".item").val();
+		// "Item deactivated" (knocked off, used up...): calc with no item, which also drops its Speed and stat effects.
+		var item = pokeInfo.find(".item-off").is(":checked") ? "" : pokeInfo.find(".item").val();
 		var isDynamaxed = pokeInfo.find(".max").prop("checked");
 		var teraType = pokeInfo.find(".teraToggle").is(":checked") ? pokeInfo.find(".teraType").val() : undefined;
 		pokeInfo.isDynamaxed = isDynamaxed;
@@ -1244,6 +1257,7 @@ function calcHP(poke) {
 	calcPercentHP(poke, total, newCurrentHP);
 
 	$currentHP.attr('data-set', true);
+	return total;
 }
 
 function calcStat(poke, StatID) {
