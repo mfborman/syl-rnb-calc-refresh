@@ -405,8 +405,8 @@ $(".notation").change(function () {
 	performCalculations();
 });
 
-// Speed capsule on the results board: drop any locked move and recalc, which picks the faster side's strongest move as choosing a Pokémon does.
-$("#rfSpeed").click(function () {
+// Speed capsule (or the stacked board's "Moves first"): drop any locked move and recalc, which picks the faster side's strongest move as choosing a Pokémon does.
+$("#rfSpeed, .rf-plate-first").click(function () {
 	stickyMoves.clearStickyMove();
 	performCalculations();
 });
