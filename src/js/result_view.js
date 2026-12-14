@@ -49,7 +49,9 @@
 		var head = $("#move-result-subgroup" + s + " .result-move-header");
 		var h = hp(poke);
 		head.find(".rf-hpbar > span").css("width", h.pct + "%").attr("data-hp", band(h.pct));
-		head.find(".rf-plate-hptext").text(h.cur + " / " + h.max + " HP");
+		head.find(".rf-plate-cur").val(h.cur);
+		head.find(".rf-plate-max").text(h.max);
+		head.find(".rf-plate-pct").val($(poke + " .percent-hp").val());
 		head.find(".rf-plate-spe").text("Spe " + $(poke + " .sp .totalMod").text());
 		head.find(".rf-plate-first").text(first);
 		var src = $(s === "L" ? "#p1mon" : "#p2mon").attr("src");

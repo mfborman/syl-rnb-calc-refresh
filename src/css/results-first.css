@@ -186,8 +186,10 @@ body.rf {
     color: var(--rf-board-ink);
     font-variant-numeric: tabular-nums;
 }
-.rf .rf-plate-hp, .rf .rf-plate-hp:hover { display: inline-flex; align-items: center; gap: .45rem; font: inherit; color: inherit; background: none; border: 0; padding: 0; }
-.rf .rf-plate-hp:hover .rf-hpbar { box-shadow: 0 0 0 2px var(--rf-ink-2); }
+.rf .rf-plate-hp { display: inline-flex; align-items: center; gap: .45rem; }
+.rf .rf-plate-heal, .rf .rf-plate-heal:hover { display: inline-flex; background: none; border: 0; padding: 0; }
+.rf .rf-plate-heal:hover .rf-hpbar { box-shadow: 0 0 0 2px var(--rf-ink-2); }
+.rf .rf-plate-hptext input { width: 2.6em; font: inherit; text-align: right; }
 .rf .rf-hpbar { display: inline-block; width: 92px; height: 10px; border-radius: 5px; background: var(--rf-track); overflow: hidden; }
 .rf .rf-hpbar > span { display: block; height: 100%; width: 100%; background: var(--rf-hp-high); }
 .rf .rf-hpbar > span[data-hp="mid"] { background: var(--rf-hp-mid); }
@@ -646,6 +648,8 @@ body.rf {
 .rf #p2 .totalMod { background: var(--rf-p2); }
 .rf .info-group { margin: .8rem 0; }
 .rf .info-link { color: var(--rf-link); }
+.rf .item-off-label { white-space: nowrap; color: var(--rf-ink-2); }
+.rf div:has(> .item-off-label .item-off:checked) > .item { opacity: .45; }
 .rf .i-f-hp, .rf .i-f-o-hp { color: var(--rf-ink-2); }
 .rf .poke-info .current-hp, .rf .poke-info .percent-hp { font-weight: 600; color: var(--rf-ink); }
 .rf .poke-info .max-hp { width: auto; font-weight: 600; color: var(--rf-ink); }
