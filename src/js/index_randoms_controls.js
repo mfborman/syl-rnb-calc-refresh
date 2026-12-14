@@ -180,7 +180,7 @@ function performCalculations() {
 		p1.maxDamages.sort(function (firstMove, secondMove) {
 			return secondMove.maxDamage - firstMove.maxDamage;
 		});
-		$(resultLocations[0][i].move + " + label").text(p1.moves[i].name.replace("Hidden Power", "HP")).attr("title", moveTip(p1.moves[i].name));
+		$(resultLocations[0][i].move + " + label").text(p1.moves[i].name.replace(/Hidden Power.*/, "HP " + p1.moves[i].type)).attr("title", moveTip(p1.moves[i].name));
 		setDamageText(resultLocations[0][i].damage, result.moveDesc(notation));
 
 		// P2
@@ -194,7 +194,7 @@ function performCalculations() {
 		p2.maxDamages.sort(function (firstMove, secondMove) {
 			return secondMove.maxDamage - firstMove.maxDamage;
 		});
-		$(resultLocations[1][i].move + " + label").text(p2.moves[i].name.replace("Hidden Power", "HP")).attr("title", moveTip(p2.moves[i].name));
+		$(resultLocations[1][i].move + " + label").text(p2.moves[i].name.replace(/Hidden Power.*/, "HP " + p2.moves[i].type)).attr("title", moveTip(p2.moves[i].name));
 		//console.log(result); // debug
 		setDamageText(resultLocations[1][i].damage, result.moveDesc(notation));
 		//$(resultLocations[1][i].moveRate).text(result.moveRate(notation)); // TODO: one day....

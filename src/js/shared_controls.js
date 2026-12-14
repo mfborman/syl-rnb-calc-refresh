@@ -136,6 +136,9 @@ $(".sd .base, .sd .evs, .sd .ivs").bind("keyup change", function () {
 $(".sp .base, .sp .evs, .sp .ivs").bind("keyup change", function () {
 	calcStat($(this).closest(".poke-info"), 'sp');
 });
+$(".ivs").bind("keyup change", function () {
+	updateHiddenPower($(this).closest(".poke-info"));
+});
 $(".sl .base").keyup(function () {
 	calcStat($(this).closest(".poke-info"), 'sl');
 });
@@ -481,47 +484,8 @@ $(".move-selector").change(function () {
 	var move = moves[moveName] || moves['(No Move)'];
 	var moveGroupObj = $(this).parent();
 	moveGroupObj.children(".move-bp").val(moveName === 'Present' ? 40 : move.bp);
-	var m = moveName.match(HIDDEN_POWER_REGEX);
-	if (m) {
-		var pokeObj = $(this).closest(".poke-info");
-		var pokemon = createPokemon(pokeObj);
-		var actual = calc.Stats.getHiddenPower(GENERATION, pokemon.ivs);
-		if (actual.type !== m[1]) {
-			var hpIVs = calc.Stats.getHiddenPowerIVs(GENERATION, m[1]);
-			if (hpIVs && gen < 7) {
-				for (var i = 0; i < LEGACY_STATS[gen].length; i++) {
-					var legacyStat = LEGACY_STATS[gen][i];
-					var stat = legacyStatToStat(legacyStat);
-					pokeObj.find("." + legacyStat + " .ivs").val(hpIVs[stat] !== undefined ? hpIVs[stat] : 31);
-					pokeObj.find("." + legacyStat + " .dvs").val(hpIVs[stat] !== undefined ? calc.Stats.IVToDV(hpIVs[stat]) : 15);
-				}
-				if (gen < 3) {
-					var hpDV = calc.Stats.getHPDV({
-						atk: pokeObj.find(".at .ivs").val(),
-						def: pokeObj.find(".df .ivs").val(),
-						spe: pokeObj.find(".sp .ivs").val(),
-						spc: pokeObj.find(".sa .ivs").val()
-					});
-					pokeObj.find(".hp .ivs").val(calc.Stats.DVToIV(hpDV));
-					pokeObj.find(".hp .dvs").val(hpDV);
-				}
-				pokeObj.change();
-				moveGroupObj.children(".move-bp").val(gen >= 6 ? 60 : 70);
-			}
-		} else {
-			moveGroupObj.children(".move-bp").val(actual.power);
-		}
-	} else if (gen >= 2 && gen <= 6 && HIDDEN_POWER_REGEX.test($(this).attr('data-prev'))) {
-		// If this selector was previously Hidden Power but now isn't, reset all IVs/DVs to max.
-		var pokeObj = $(this).closest(".poke-info");
-		for (var i = 0; i < LEGACY_STATS[gen].length; i++) {
-			var legacyStat = LEGACY_STATS[gen][i];
-			pokeObj.find("." + legacyStat + " .ivs").val(31);
-			pokeObj.find("." + legacyStat + " .dvs").val(15);
-		}
-	}
-	$(this).attr('data-prev', moveName);
 	moveGroupObj.children(".move-type").val(move.type);
+	if (moveName === 'Hidden Power') updateHiddenPower($(this).closest(".poke-info"));
 	moveGroupObj.children(".move-cat").val(move.category);
 	moveGroupObj.children(".move-crit").prop("checked", move.willCrit === true).change();
 
@@ -543,6 +507,15 @@ $(".move-selector").change(function () {
 	}
 	moveGroupObj.children(".move-z").prop("checked", false);
 });
+
+// Hidden Power's type (and pre-Gen 6 power) comes from the IVs, as in game.
+function updateHiddenPower(pokeObj) {
+	var hpMoves = pokeObj.find("select.move-selector").filter(function () { return $(this).val() === 'Hidden Power'; });
+	if (!hpMoves.length) return;
+	var hp = calc.Stats.getHiddenPower(GENERATION, createPokemon(pokeObj).ivs);
+	hpMoves.siblings(".move-type").val(hp.type);
+	hpMoves.siblings(".move-bp").val(hp.power);
+}
 
 $(".item").change(function () {
 	var itemName = $(this).val();
@@ -774,8 +747,7 @@ $(".set-selector").change(function () {
 			var moves = selectMovesFromRandomOptions(setMoves);
 			for (i = 0; i < 4; i++) {
 				moveObj = pokeObj.find(".move" + (i + 1) + " select.move-selector");
-				moveObj.attr('data-prev', moveObj.val());
-				setSelectValueIfValid(moveObj, moves[i], "(No Move)");
+				setSelectValueIfValid(moveObj, moves[i] && moves[i].replace(HIDDEN_POWER_REGEX, 'Hidden Power'), "(No Move)");
 				moveObj.change();
 			}
 			if (randset) {
@@ -798,7 +770,6 @@ $(".set-selector").change(function () {
 			itemObj.val("");
 			for (i = 0; i < 4; i++) {
 				moveObj = pokeObj.find(".move" + (i + 1) + " select.move-selector");
-				moveObj.attr('data-prev', moveObj.val());
 				moveObj.val("(No Move)");
 				moveObj.change();
 			}
