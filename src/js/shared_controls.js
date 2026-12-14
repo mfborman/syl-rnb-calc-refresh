@@ -1489,12 +1489,27 @@ function getSelectOptions(arr, sort, defaultOption) {
 	}
 	return r;
 }
-// Item list: (none), the items in the bag of the last imported .sav, a divider, then the rest, each part A-Z.
+// Items that do nothing when held in battle, so holding one calcs like holding nothing (Fling, Natural Gift, Acrobatics
+// and Knock Off aside): Poké Balls, TRs, Z-Crystals (the calc has no Z-Moves), evolution items, fossils, valuables, Mail,
+// and the berries that only lower EVs or make Pokéblocks.
+var NO_BATTLE_EFFECT = new RegExp("^(" + [
+	"(?!Iron |Light ).* Ball", "TR\\d\\d", ".* Z", ".* Fossil", "Fossilized .*", "Old Amber", ".* Sweet",
+	"(Fire|Water|Thunder|Leaf|Ice|Moon|Sun|Shiny|Dusk|Dawn|Oval) Stone", "Dragon Scale", "Up-Grade", "Protector",
+	"Electirizer", "Magmarizer", "Dubious Disc", "Reaper Cloth", "Prism Scale", "Whipped Dream", "Sachet", "Sweet Apple",
+	"Tart Apple", "Cracked Pot", "Chipped Pot", "Galarica (Cuff|Wreath)", "(Gold )?Bottle Cap", "Rare Bone", "Mail",
+	"(Pomeg|Kelpsy|Qualot|Hondew|Grepa|Tamato|Razz|Bluk|Nanab|Wepear|Pinap|Cornn|Magost|Rabuta|Nomel|Spelon|Pamtre|" +
+		"Watmel|Durin|Belue) Berry",
+].join("|") + ")$");
+
+// Item list: (none), battle items you own (from the last imported .sav), the other battle items, then items with no
+// battle effect. Each part is A-Z, with a line between parts.
 function getItemOptions() {
-	var bag = JSON.parse(localStorage.savBagItems || "[]"), inBag = [], rest = [];
-	items.sort().forEach(function (item) { (bag.indexOf(item) !== -1 ? inBag : rest).push(item); });
-	return "<option value=\"\">(none)</option>" + getSelectOptions(inBag) +
-		(inBag.length ? "<option disabled>──────────</option>" : "") + getSelectOptions(rest);
+	var owned = JSON.parse(localStorage.savOwnedItems || "[]"), parts = [[], [], []];
+	items.sort().forEach(function (item) {
+		parts[NO_BATTLE_EFFECT.test(item) ? 2 : owned.indexOf(item) !== -1 ? 0 : 1].push(item);
+	});
+	return "<option value=\"\">(none)</option>" + parts.filter(function (part) { return part.length; })
+		.map(function (part) { return getSelectOptions(part); }).join("<option disabled>──────────</option>");
 }
 var stickyMoves = (function () {
 	var lastClicked = 'resultMoveL1';

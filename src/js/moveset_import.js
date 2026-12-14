@@ -20,8 +20,8 @@ function placeBsBtn() {
 				alert("Not a recognizable save file.");
 				return;
 			}
-			// Bag items go to the top of the item lists, now and after a reload.
-			localStorage.savBagItems = JSON.stringify(save.bag);
+			// Owned battle items go to the top of the item lists, now and after a reload.
+			localStorage.savOwnedItems = JSON.stringify(save.owned);
 			$("select.item").each(function () {
 				var item = $(this).val();
 				$(this).html(getItemOptions()).val(item);
