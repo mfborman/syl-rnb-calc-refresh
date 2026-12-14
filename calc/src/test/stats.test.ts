@@ -2,6 +2,7 @@ import {Generations} from '../data';
 import {GenerationNum, StatsTable, StatID} from '../data/interface';
 import {Stats} from '../stats';
 import {getModifiedStat} from '../mechanics/util';
+import {calculate, Move, Pokemon} from '../index';
 
 describe('Stats', () => {
   test('displayStat', () => {
@@ -44,6 +45,22 @@ describe('Stats', () => {
     expect(Stats.calcStat(Generations.get(8), 'hp', 1, 31, 252, 100, 'Jolly')).toBe(1);
     // no nature
     expect(Stats.calcStat(Generations.get(8), 'atk', 100, 31, 252, 100)).toBe(299);
+  });
+
+  test('hidden power type follows IVs', () => {
+    // Same formula as the mGBA export script: Speed is bit 3, then SpA, then SpD.
+    const gen = Generations.get(8);
+    const hp = (ivs: Partial<StatsTable>) =>
+      Stats.getHiddenPower(gen, {hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31, ...ivs}).type;
+    expect(hp({})).toBe('Dark');
+    expect(hp({atk: 30, spa: 30, spe: 30})).toBe('Fire');
+    expect(hp({hp: 30, spa: 30})).toBe('Grass');
+    expect(hp({spe: 30})).toBe('Ice');
+    expect(hp({spa: 30})).toBe('Electric');
+
+    const result = calculate(gen, new Pokemon(gen, 'Ampharos', {ivs: {spe: 30}}),
+      new Pokemon(gen, 'Dragonite'), new Move(gen, 'Hidden Power'));
+    expect(result.move.type).toBe('Ice');
   });
 
   test('dvs', () => {
