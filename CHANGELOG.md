@@ -40,6 +40,8 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - **Matchups** replaces the **Color Coding** section under the boxes and the **Color Coding Mon Header** setting. It covers the Opposing team too, and it updates on every calc, so there is no Refresh button. Its key shows under the heading while it is ticked instead of behind a button, and the 13 colours and borders are now three colours, stripes and two badges.
 - The browser tab is now titled "Refreshed RnB Calc" instead of "RnB Damage Calculator".
 - **Hidden Power** now takes its type from the Pokémon's IVs, worked out the same way the game does, and changes as soon as you edit an IV. The damage, the move's type box, the result line ("Hidden Power (Fire)") and the move button ("HP Fire") all use that type. Trainer sets, pasted sets and save imports that name a type, like "Hidden Power Fire", load as this Hidden Power with the type their IVs give. The typed moves (Hidden Power Fire, Hidden Power Ice and so on) are still in the move lists and keep their fixed type, for trying out a type before changing IVs to get it.
+- The **Matchups** key now starts hidden. Tick **Key** next to **Matchups** to show it.
+- On windows narrower than 1280px, where the two move lists stack and there's no Speed capsule, clicking the **Moves first** tag does what clicking the capsule does: it selects the strongest move of the Pokémon that moves first and unlocks any move you had locked.
 
 ### Fixed
 - The **Moves** button in a Pokémon card's "Show" filter now hides and shows that card's moves, like Type, Stats and HP do. Before, the moves stayed visible.
