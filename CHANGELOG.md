@@ -20,6 +20,9 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - Clicking a number in **Possible damage amounts** takes that much off the HP of the Pokémon the selected move hits, and the calc reruns with the new HP. The selected move stays selected. The numbers are a little larger, and clicking the "Possible damage amounts:" label still copies the list.
 - A **Concise** checkbox at the right end of the damage amounts line shows each damage number once instead of all 16 rolls.
 - Clicking a Pokémon's HP bar next to its moves on the results board heals it back to full HP.
+- Each Pokémon keeps its HP while the page is open. Lower Prinplup to 23 HP, switch to Spheal, and Prinplup is back at 23 HP when you pick it again. This works on both sides. A Pokémon you haven't picked yet starts at full HP, where before it took on the previous Pokémon's HP %.
+- You can type a Pokémon's HP next to its HP bar on the results board, as a number or a %. It stays in step with the **Current HP** boxes on the Pokémon cards. Clicking the HP bar still heals to full.
+- A **Deactivated** checkbox next to each Pokémon's item, for an item that has been knocked off or used up. When it's ticked, the item greys out and the calc runs as if the Pokémon held nothing, so Choice items, Life Orb, Eviolite, type-boosting items and damage-changing berries stop counting, and so does the Speed change from Choice Scarf or Iron Ball. Each Pokémon keeps its tick when you switch away and come back, like its HP.
 
 ### Changed
 - In the light theme, the results board (both move lists and the result line under them) is now light too, instead of staying dark navy. The dark theme looks the same as before.
