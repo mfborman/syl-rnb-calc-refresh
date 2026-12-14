@@ -23,6 +23,7 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - An **HP Persist** setting at the bottom of the page, on by default. While it's on, each Pokémon keeps its HP while the page is open: lower Prinplup to 23 HP, switch to Spheal, and Prinplup is back at 23 HP when you pick it again. This works on both sides, and a Pokémon you haven't picked yet starts at full HP. While it's off, the new Pokémon gets the same HP as the one you switched from, so 10 HP stays 10 HP (up to the new Pokémon's max HP). Before, the new Pokémon got the same HP % instead.
 - You can type a Pokémon's HP next to its HP bar on the results board, as a number or a %. It stays in step with the **Current HP** boxes on the Pokémon cards. Clicking the HP bar still heals to full.
 - A **Deactivated** checkbox next to each Pokémon's item, for an item that has been knocked off or used up. When it's ticked, the item greys out and the calc runs as if the Pokémon held nothing, so Choice items, Life Orb, Eviolite, type-boosting items and damage-changing berries stop counting, and so does the Speed change from Choice Scarf or Iron Ball. Each Pokémon keeps its tick when you switch away and come back, whatever the **HP Persist** setting.
+- **Import from .sav** now also reads your bag. Items you have (in any pocket, however many) move to the top of the **Item** dropdowns in A-Z order, with a line under them, and the rest follow in A-Z order. The calc remembers your bag after a reload, and importing another save replaces it.
 
 ### Changed
 - In the light theme, the results board (both move lists and the result line under them) is now light too, instead of staying dark navy. The dark theme looks the same as before.
@@ -48,6 +49,7 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - Smogon links for Pokémon with spaces, dots or accents in their names, such as Mr. Mime, Type: Null and Flabébé, now open the right page instead of a broken one.
 - Covet's tooltip now says "No additional effect." instead of describing item stealing.
 - Move tooltips now describe Run & Bun's versions of changed moves instead of the vanilla Sword/Shield ones. Effect chances: Charge Beam and Rock Smash are 100%, Smog always poisons, Leaf Tornado, Night Daze and Octazooka are 30%, and Mirror Shot and Mud Bomb are 20%. Effects: Thief no longer steals items, Defend Order works like Protect, Dark Void isn't limited to Darkrai, Destiny Bond doesn't fail when used in a row, and Thunder Wave can't miss when an Electric type uses it. Explosion, Self-Destruct and Misty Explosion say they halve the target's Defense, Return and Frustration say they're always 102 power, and Hidden Power says it's always 60. Damage numbers don't change: the calc already used these values.
+- Importing a save file with a Venusaurite in it now gives the Pokémon its Venusaurite. Before, the item came through with a garbled name and was left off.
 
 ## 2026-12-07: UI redesign ([#2](https://github.com/mfborman/syl-rnb-calc-refresh/pull/2))
 
