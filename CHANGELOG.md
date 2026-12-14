@@ -36,6 +36,7 @@ Everything from **Unreleased** down is shown in the calc's **Changelog & Credits
 - In the **Field** panel, Magic Room, Wonder Room, Trick Room and Gravity sit under their own divider line, below the weather.
 - **Matchups** replaces the **Color Coding** section under the boxes and the **Color Coding Mon Header** setting. It covers the Opposing team too, and it updates on every calc, so there is no Refresh button. Its key shows under the heading while it is ticked instead of behind a button, and the 13 colours and borders are now three colours, stripes and two badges.
 - The browser tab is now titled "Refreshed RnB Calc" instead of "RnB Damage Calculator".
+- There is now one **Hidden Power** in the move lists instead of one per type. Its type comes from the Pokémon's IVs, worked out the same way the game does, and changes as soon as you edit an IV. The damage, the move's type box, the result line ("Hidden Power (Fire)") and the move button ("HP Fire") all use that type. Trainer sets, pasted sets and save imports that name a type, like "Hidden Power Fire", load as Hidden Power with the type their IVs give.
 
 ### Fixed
 - The **Moves** button in a Pokémon card's "Show" filter now hides and shows that card's moves, like Type, Stats and HP do. Before, the moves stayed visible.
