@@ -14,6 +14,7 @@ import {Field} from '../field';
 import {Move} from '../move';
 import {Pokemon} from '../pokemon';
 import {Result} from '../result';
+import {Stats} from '../stats';
 import {
   chainMods,
   checkAirLock,
@@ -174,6 +175,9 @@ export function calculateSMSSSV(
     desc.moveType = type;
   } else if (move.named('Revelation Dance')) {
     type = attacker.types[0];
+  } else if (move.named('Hidden Power')) {
+    type = Stats.getHiddenPower(gen, attacker.ivs).type;
+    desc.moveType = type;
   } else if (move.named('Aura Wheel')) {
     if (attacker.named('Morpeko')) {
       type = 'Electric';
